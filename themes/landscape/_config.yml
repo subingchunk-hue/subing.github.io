@@ -42,11 +42,8 @@ copyright:
 sidebar: right
 # Widgets displaying in sidebar
 widgets:
+- profile
 - category
-- tag
-- tagcloud
-- archive
-- recent_posts
 
 # ===============
 # Widget behavior
