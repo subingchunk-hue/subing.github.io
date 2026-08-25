@@ -30,6 +30,8 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - html/**/*.html
+  - google*.html
+  - BingSiteAuth.xml
 # Writing
 new_post_name: :title.md
 default_layout: post
@@ -100,3 +102,9 @@ neat_css:
   enable: false
 neat_js:
   enable: false
+# Sitemap - 生成 sitemap.xml，用于搜索引擎抓取
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
