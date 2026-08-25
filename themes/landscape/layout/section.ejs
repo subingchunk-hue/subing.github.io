@@ -5,13 +5,32 @@
   return b.date - a.date;
 }); %>
 
-<section class="section-page-wrap">
-  <div class="section-page-header">
-    <h1 class="section-page-title"><%= section %></h1>
-  </div>
-  <div class="section-posts">
-    <% sectionPosts.forEach(function(post, i){ %>
-      <%- partial('_partial/archive-post', {post: post, even: i % 2 == 0}) %>
-    <% }) %>
-  </div>
-</section>
+<%
+// 按二级子目录分组，模拟主页分块展示
+var subdirs = {};
+var subdirOrder = [];
+sectionPosts.forEach(function(post){
+  var prefix = '_posts/' + section + '/';
+  var rest = post.source.slice(prefix.length);
+  var parts = rest.split('/');
+  var subdir = parts.length > 1 ? parts[0] : '';
+  if (!(subdir in subdirs)){
+    subdirs[subdir] = [];
+    subdirOrder.push(subdir);
+  }
+  subdirs[subdir].push(post);
+});
+%>
+
+<% subdirOrder.forEach(function(subdir){ %>
+  <section class="section-wrap">
+    <div class="section-header">
+      <h2 class="section-title"><%= subdir || section %></h2>
+    </div>
+    <div class="section-posts">
+      <% subdirs[subdir].forEach(function(post, i){ %>
+        <%- partial('_partial/archive-post', {post: post, even: i % 2 == 0}) %>
+      <% }) %>
+    </div>
+  </section>
+<% }) %>
