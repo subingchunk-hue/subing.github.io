@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据库系统 · 预推免面试复习问答</title>
+<style>
+:root{
+  --nav-bg:#0d1b2a;
+  --nav-bg2:#1b2a4a;
+  --blue:#2e86c1;
+  --blue-dark:#1a5276;
+  --blue-light:#3498db;
+  --green:#27ae60;
+  --green-dark:#1e8449;
+  --green-light:#2ecc71;
+  --text:#2c3e50;
+  --text-light:#566573;
+  --bg:#f4f7fa;
+  --card-bg:#ffffff;
+  --code-bg:#1e2b3a;
+  --code-text:#e8e8e8;
+  --border:#dce6ef;
+  --star:rgba(255,255,255,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15px;
+}
+/* 星空导航栏 */
+nav{
+  position:fixed;
+  left:0;top:0;
+  width:260px;height:100vh;
+  background:linear-gradient(180deg,var(--nav-bg) 0%,var(--nav-bg2) 100%);
+  overflow-y:auto;
+  padding:20px 0;
+  z-index:100;
+}
+nav::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,var(--star),transparent),
+    radial-gradient(1px 1px at 60px 70px,var(--star),transparent),
+    radial-gradient(1.5px 1.5px at 130px 40px,var(--star),transparent),
+    radial-gradient(1px 1px at 90px 120px,var(--star),transparent),
+    radial-gradient(2px 2px at 160px 90px,var(--star),transparent),
+    radial-gradient(1px 1px at 40px 160px,var(--star),transparent),
+    radial-gradient(1.5px 1.5px at 180px 200px,var(--star),transparent),
+    radial-gradient(1px 1px at 70px 250px,var(--star),transparent),
+    radial-gradient(2px 2px at 150px 300px,var(--star),transparent);
+  background-repeat:no-repeat;
+  opacity:0.5;pointer-events:none;
+}
+nav h1{
+  color:#7dd3fc;
+  font-size:17px;
+  text-align:center;
+  padding:0 16px 18px;
+  border-bottom:1px solid rgba(125,211,252,0.2);
+  margin-bottom:12px;
+  position:relative;
+}
+nav .nav-section{
+  color:#a8d8ea;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:10px 20px 4px;
+  font-weight:700;
+  position:relative;
+}
+nav a{
+  display:block;
+  color:#cbd5e1;
+  text-decoration:none;
+  padding:7px 20px;
+  font-size:13.5px;
+  transition:all .2s;
+  position:relative;
+  border-left:3px solid transparent;
+}
+nav a:hover{
+  color:#7dd3fc;
+  background:rgba(125,211,252,0.08);
+  border-left-color:var(--green-light);
+}
+nav a.active{
+  color:#7dd3fc;
+  border-left-color:var(--green-light);
+  background:rgba(125,211,252,0.1);
+}
+/* 主内容区 */
+main{
+  margin-left:260px;
+  padding:30px 40px 60px;
+  max-width:1000px;
+}
+section{
+  margin-bottom:48px;
+  scroll-margin-top:20px;
+}
+h2{
+  color:var(--blue-dark);
+  font-size:24px;
+  border-bottom:3px solid var(--green);
+  padding-bottom:8px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+h2 .icon{font-size:20px;}
+h3{
+  color:var(--blue);
+  font-size:18px;
+  margin:20px 0 12px;
+}
+/* 折叠问答 */
+details{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+details[open]{border-color:var(--blue-light);}
+summary{
+  cursor:pointer;
+  padding:13px 18px;
+  font-weight:600;
+  color:var(--blue-dark);
+  font-size:15px;
+  list-style:none;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  user-select:none;
+  transition:background .2s;
+}
+summary::-webkit-details-marker{display:none;}
+summary::before{
+  content:"▶";
+  font-size:11px;
+  color:var(--green);
+  margin-top:4px;
+  transition:transform .2s;
+}
+details[open] summary::before{transform:rotate(90deg);}
+summary:hover{background:#f0f6fc;}
+.answer{
+  padding:0 18px 16px 34px;
+  color:var(--text);
+  font-size:14.5px;
+}
+.answer p{margin:8px 0;}
+.answer ul,.answer ol{margin:8px 0 8px 20px;}
+.answer li{margin:4px 0;}
+.answer strong{color:var(--blue-dark);}
+.answer em{color:var(--green-dark);font-style:normal;font-weight:600;}
+/* 代码块 */
+pre{
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:6px;
+  margin:10px 0;
+  overflow-x:auto;
+  font-family:"Consolas","Fira Code",monospace;
+  font-size:13.5px;
+  line-height:1.6;
+}
+/* 无边框代码 */
+pre{border:none;}
+code{
+  font-family:"Consolas","Fira Code",monospace;
+  font-size:13.5px;
+}
+p code,li code,td code{
+  background:#eef5fb;
+  color:var(--blue-dark);
+  padding:1px 5px;
+  border-radius:3px;
+}
+pre code{background:none;color:inherit;padding:0;}
+/* 语法高亮 */
+.kw{color:#c678dd;}      /* 关键字 */
+.fn{color:#61afef;}      /* 函数 */
+.str{color:#98c379;}     /* 字符串 */
+.num{color:#d19a66;}     /* 数字 */
+.cmt{color:#7f848e;}     /* 注释 */
+.op{color:#56b6c2;}      /* 运算符 */
+/* 表格 */
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:12px 0;
+  font-size:13.5px;
+}
+th{
+  background:var(--blue-dark);
+  color:#fff;
+  padding:8px 12px;
+  text-align:left;
+  font-weight:600;
+}
+td{
+  padding:7px 12px;
+  border:1px solid var(--border);
+}
+tr:nth-child(even) td{background:#f7fbfd;}
+/* 引用块 */
+blockquote{
+  border-left:4px solid var(--green);
+  background:#edfaf3;
+  padding:8px 14px;
+  margin:10px 0;
+  color:var(--green-dark);
+  font-size:13.5px;
+  width:fit-content;
+  max-width:100%;
+}
+/* 提示框 */
+.tip{
+  border-left:4px solid var(--blue-light);
+  background:#eef5fb;
+  padding:8px 14px;
+  margin:10px 0;
+  border-radius:0 6px 6px 0;
+  font-size:13.5px;
+}
+.tip strong{color:var(--blue-dark);}
+/* 考点标记 */
+.tag{
+  display:inline-block;
+  font-size:11px;
+  padding:1px 7px;
+  border-radius:10px;
+  margin-left:6px;
+  font-weight:600;
+}
+.tag-hot{background:#fdecea;color:#c0392b;}
+.tag-mid{background:#fef9e7;color:#d4ac0d;}
+.tag-base{background:#eaf4f4;color:#117864;}
+/* 速刷清单 */
+.checklist{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:20px 24px;
+}
+.checklist-item{
+  padding:6px 0;
+  border-bottom:1px dashed var(--border);
+  font-size:14px;
+}
+.checklist-item:last-child{border-bottom:none;}
+.checklist-item::before{content:"☐ ";color:var(--green);font-weight:700;}
+/* 回到顶部 */
+#backtop{
+  position:fixed;right:30px;bottom:30px;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--blue-dark);color:#fff;
+  border:none;cursor:pointer;font-size:18px;
+  z-index:99;opacity:0.7;transition:opacity .2s;
+}
+#backtop:hover{opacity:1;background:var(--green-dark);}
+/* 响应式 */
+@media(max-width:900px){
+  nav{width:200px;}
+  main{margin-left:200px;padding:20px;}
+}
+@media(max-width:600px){
+  nav{display:none;}
+  main{margin-left:0;padding:15px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <h1>数据库系统<br>面试复习</h1>
+  <div class="nav-section">基础理论</div>
+  <a href="#s1">数据库基础</a>
+  <a href="#s2">关系模型</a>
+  <a href="#s3">键与完整性约束</a>
+  <a href="#s4">SQL基础</a>
+  <a href="#s5">SQL进阶</a>
+  <a href="#s6">数据库设计(ER)</a>
+  <a href="#s7">函数依赖与范式</a>
+  <div class="nav-section">索引体系</div>
+  <a href="#s8">索引基础</a>
+  <a href="#s9">B+树深入</a>
+  <a href="#s10">索引进阶</a>
+  <div class="nav-section">事务与并发</div>
+  <a href="#s11">事务与ACID</a>
+  <a href="#s12">并发控制与隔离级别</a>
+  <a href="#s13">MVCC</a>
+  <a href="#s14">锁机制</a>
+  <div class="nav-section">恢复与内部</div>
+  <a href="#s15">日志与恢复</a>
+  <a href="#s16">查询优化</a>
+  <a href="#s17">数据库内部结构</a>
+  <div class="nav-section">实战</div>
+  <a href="#s18">场景题</a>
+  <div class="nav-section">速查</div>
+  <a href="#s19">高频必背</a>
+  <a href="#s20">SQL速查</a>
+  <a href="#s21">追问链</a>
+  <a href="#s22">速刷清单</a>
+</nav>
+
+<main>
+
+<!-- ==================== S1 数据库基础 ==================== -->
+<section id="s1">
+<h2><span class="icon">①</span>数据库基础概念</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">从最基本的概念开始,不假设任何先验知识。数据管理技术的发展、DB/DBMS/DBS的区别、三级模式结构与数据独立性是面试高频起点。</p>
+
+<details>
+<summary>什么是数据、数据库(DB)、数据库管理系统(DBMS)、数据库系统(DBS)?它们有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>数据(Data)</strong>:描述事物的符号记录,是数据库存储的基本单元。可以是数字、文字、图像、声音等。</p>
+<p><strong>数据库(DB, Database)</strong>:长期存储在计算机中、有组织的、可共享的数据集合。本质是"数据的仓库"。</p>
+<p><strong>数据库管理系统(DBMS, Database Management System)</strong>:专门用于管理数据库的系统软件,位于用户/应用与操作系统之间。如 MySQL、Oracle、PostgreSQL。它提供数据定义(DDL)、数据操纵(DML)、数据控制(DCL)等功能。</p>
+<p><strong>数据库系统(DBS, Database System)</strong>:引入数据库后的完整系统,包含 <em>DB + DBMS + 应用程序 + 数据库管理员(DBA) + 硬件</em>。</p>
+<table>
+<tr><th>概念</th><th>本质</th><th>范围</th></tr>
+<tr><td>DB</td><td>数据集合</td><td>最小(仅数据)</td></tr>
+<tr><td>DBMS</td><td>管理软件</td><td>中间层</td></tr>
+<tr><td>DBS</td><td>完整系统</td><td>最大(DB+DBMS+应用+人+硬件)</td></tr>
+</table>
+<blockquote>面试口诀:DB是仓库,DBMS是仓库管理员,DBS是整个仓库+管理员+搬运工+老板。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>数据管理技术经历了哪几个发展阶段? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p>三个阶段,由低到高:</p>
+<ol>
+<li><strong>人工管理阶段</strong>(20世纪50年代前):数据不保存;数据由应用程序管理,无独立性;数据不共享。每个程序自带数据。</li>
+<li><strong>文件系统阶段</strong>(50-60年代):数据可长期保存;由文件系统管理;但数据冗余大、不一致、联系性差;数据独立性差(逻辑/物理独立性低)。</li>
+<li><strong>数据库系统阶段</strong>(60年代后):数据结构化(整体结构化);数据共享性高、冗余小;数据独立性高(物理+逻辑);由DBMS统一管理控制。</li>
+</ol>
+<table>
+<tr><th>特点</th><th>人工管理</th><th>文件系统</th><th>数据库系统</th></tr>
+<tr><td>数据保存</td><td>不保存</td><td>长期保存</td><td>长期保存</td></tr>
+<tr><td>数据共享</td><td>不共享</td><td>共享性差</td><td>共享性高</td></tr>
+<tr><td>数据独立性</td><td>无</td><td>差</td><td>高</td></tr>
+<tr><td>数据管理者</td><td>应用程序</td><td>文件系统</td><td>DBMS</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>数据库系统的三级模式结构是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>数据库采用<strong>三级模式结构</strong>,从不同角度描述数据库:</p>
+<ol>
+<li><strong>外模式(External Schema / 用户模式)</strong>:数据库用户(包括应用程序员和最终用户)能够看见和使用的局部数据的逻辑结构和特征的描述。一个数据库可以有<strong>多个</strong>外模式(不同用户不同视图)。</li>
+<li><strong>模式(Schema / 逻辑模式)</strong>:数据库中<strong>全体</strong>数据的逻辑结构和特征的描述,是所有用户的公共数据视图。一个数据库只有<strong>一个</strong>模式。</li>
+<li><strong>内模式(Internal Schema / 存储模式)</strong>:数据物理结构和存储方式的描述,是数据在数据库内部的组织方式。一个数据库只有<strong>一个</strong>内模式。</li>
+</ol>
+<table>
+<tr><th>模式层</th><th>对应</th><th>数量</th><th>描述</th></tr>
+<tr><td>外模式</td><td>用户视图层</td><td>多个</td><td>局部逻辑结构</td></tr>
+<tr><td>模式</td><td>全局逻辑层</td><td>一个</td><td>全局逻辑结构</td></tr>
+<tr><td>内模式</td><td>物理存储层</td><td>一个</td><td>物理存储结构</td></tr>
+</table>
+<blockquote>记忆:外模式(多)→模式(一)→内模式(一),对应:用户视图→全局逻辑→物理存储。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是数据的逻辑独立性和物理独立性?如何实现? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>数据库系统通过<strong>两级映像(映射)</strong>实现数据独立性:</p>
+<ol>
+<li><strong>外模式/模式映像</strong> → 保证<strong>逻辑数据独立性</strong><br>
+当<em>模式(全局逻辑结构)</em>改变时(如增加新的关系、修改属性),数据库管理员只需修改外模式/模式映像,使外模式保持不变。应用程序基于外模式编写,因此应用程序不用修改。</li>
+<li><strong>模式/内模式映像</strong> → 保证<strong>物理数据独立性</strong><br>
+当<em>内模式(物理存储结构)</em>改变时(如更换存储设备、改变存储位置),数据库管理员只需修改模式/内模式映像,使模式保持不变。模式和应用程序都不用变。</li>
+</ol>
+<table>
+<tr><th>映像类型</th><th>保证的独立性</th><th>改变什么不影响什么</th></tr>
+<tr><td>外模式/模式映像</td><td>逻辑独立性</td><td>模式改变 → 外模式不变</td></tr>
+<tr><td>模式/内模式映像</td><td>物理独立性</td><td>内模式改变 → 模式不变</td></tr>
+</table>
+<blockquote>口诀:外模式/模式映像管逻辑独立,模式/内模式映像管物理独立。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>数据模型的三要素是什么? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p>数据模型是数据库中用来描述数据、组织数据和操作数据的框架,三要素:</p>
+<ol>
+<li><strong>数据结构</strong>:描述数据库的静态特性,包括数据对象及其关系的描述。如关系模型中的二维表结构。</li>
+<li><strong>数据操作</strong>:描述数据库的动态特性,定义允许对数据执行的操作集合。如查询、插入、删除、修改。</li>
+<li><strong>完整性约束</strong>:描述数据的约束规则,保证数据的正确性、有效性和一致性。如主键非空、外键参照。</li>
+</ol>
+<blockquote>记忆:结构(静态)+操作(动态)+约束(规则)=数据模型三要素。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>常见的数据模型有哪些?它们有什么区别? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ol>
+<li><strong>层次模型</strong>:用树形结构表示实体和联系。父子关系,一对多。如早期IMS系统。</li>
+<li><strong>网状模型</strong>:用有向图表示,允许一个节点有多个父节点。多对多联系更自然。</li>
+<li><strong>关系模型</strong>:用二维表表示实体和联系,数学基础是集合论。目前最广泛使用。</li>
+<li><strong>面向对象模型</strong>:用对象和类表示,支持复杂数据类型和继承。</li>
+<li><strong>对象关系模型</strong>:关系模型+面向对象特性的混合。</li>
+</ol>
+<table>
+<tr><th>模型</th><th>结构</th><th>优点</th><th>缺点</th></tr>
+<tr><td>层次模型</td><td>树</td><td>简单直观</td><td>多对多困难</td></tr>
+<tr><td>网状模型</td><td>有向图</td><td>多对多方便</td><td>结构复杂</td></tr>
+<tr><td>关系模型</td><td>二维表</td><td>数学基础好,简单灵活</td><td>性能需优化</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>DBMS的主要功能有哪些? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ol>
+<li><strong>数据定义功能</strong>:提供DDL(Data Definition Language),定义数据库结构,如CREATE/ALTER/DROP。</li>
+<li><strong>数据组织、存储和管理</strong>:分类组织、存储和管理各种数据,确定数据在存储器上的物理组织方式。</li>
+<li><strong>数据操纵功能</strong>:提供DML(Data Manipulation Language),实现查询、插入、删除、修改等。</li>
+<li><strong>数据库的事务管理和运行管理</strong>:并发控制、安全性检查、完整性约束检查、恢复机制。</li>
+<li><strong>数据库的建立和维护功能</strong>:数据装载、备份恢复、性能监控、重组重构。</li>
+<li><strong>数据通信功能</strong>:与其他软件系统通信,如ODBC/JDBC接口。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>什么是数据字典?它的作用是什么? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p><strong>数据字典(Data Dictionary)</strong>:数据库系统中存放关于数据库中数据信息的仓库,即"关于数据的数据"(元数据)。</p>
+<p>它记录的内容包括:</p>
+<ul>
+<li>各级模式结构的描述(外模式、模式、内模式)</li>
+<li>数据库的操作信息和用户信息</li>
+<li>数据库的运行统计信息(如事务执行次数、查询频率)</li>
+</ul>
+<p>作用:供DBMS快速查找有关对象的信息;供数据库管理员查询系统运行状态。</p>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S2 关系模型 ==================== -->
+<section id="s2">
+<h2><span class="icon">②</span>关系模型与关系代数</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">关系模型是数据库的核心数学基础。关系代数运算、关系术语(域、元组、属性、码)是面试中常考的基本概念。</p>
+
+<details>
+<summary>关系模型的基本术语有哪些?什么是域、笛卡尔积、关系、元组、属性、分量? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ul>
+<li><strong>域(Domain)</strong>:一组具有相同数据类型的值的集合。如性别域={男,女}。</li>
+<li><strong>笛卡尔积(Cartesian Product)</strong>:域D1,D2,...,Dn的笛卡尔积是所有可能的n元组的集合,即 D1×D2×...×Dn = {(d1,d2,...,dn) | di∈Di}。</li>
+<li><strong>关系(Relation)</strong>:笛卡尔积的<strong>子集</strong>,即在域D1×D2×...×Dn上的一个有意义的子集,对应一张二维表。关系名一般用R表示。</li>
+<li><strong>元组(Tuple)</strong>:关系中的一行(一条记录),如(1001,张三,20)。</li>
+<li><strong>属性(Attribute)</strong>:关系中的一列,如学号、姓名、年龄。</li>
+<li><strong>分量</strong>:元组中的一个属性值,如"张三"。</li>
+<li><strong>度/目(Degree)</strong>:关系中属性(列)的个数。</li>
+<li><strong>基数(Cardinality)</strong>:关系中元组(行)的个数。</li>
+</ul>
+<blockquote>本质:关系 = 有意义的笛卡尔积子集 = 二维表;元组 = 行;属性 = 列。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>关系代数的五种基本运算是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>关系代数以集合运算为基础,五种基本运算:</p>
+<table>
+<tr><th>运算</th><th>符号</th><th>描述</th><th>操作角度</th></tr>
+<tr><td>选择(Selection)</td><td>σ</td><td>选择满足条件的元组(行)</td><td>行操作</td></tr>
+<tr><td>投影(Projection)</td><td>π</td><td>选取指定属性列</td><td>列操作</td></tr>
+<tr><td>并(Union)</td><td>∪</td><td>两个关系的并集</td><td>行操作</td></tr>
+<tr><td>差(Difference)</td><td>−</td><td>两个关系的差集</td><td>行操作</td></tr>
+<tr><td>笛卡尔积</td><td>×</td><td>两个关系元组的全组合</td><td>行列操作</td></tr>
+</table>
+<p>其他运算可由基本运算导出:<strong>交(∩)</strong>、<strong>连接(⋈)</strong>、<strong>除(÷)</strong>。</p>
+<blockquote>记忆:选择σ(行)、投影π(列)、并∪、差−、笛卡尔积× = 五种基本运算。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>选择运算和投影运算有什么区别? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ul>
+<li><strong>选择(Selection, σ)</strong>:从行的角度,从关系R中选取满足给定条件的<strong>元组(行)</strong>。如 σ_年龄>20_(学生) 表示选出年龄大于20的学生行。</li>
+<li><strong>投影(Projection, π)</strong>:从列的角度,从关系R中选取指定的<strong>属性(列)</strong>。如 π_姓名,年龄_(学生) 表示只取姓名和年龄两列。</li>
+</ul>
+<blockquote>核心区别:选择是<strong>行操作</strong>(筛选满足条件的行),投影是<strong>列操作</strong>(选取指定列)。选择可能减少行数,投影可能减少列数。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>等值连接、自然连接、外连接有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ol>
+<li><strong>θ连接</strong>:从两个关系R和S的笛卡尔积中,选取满足θ条件的元组。R ⋈_θ S。</li>
+<li><strong>等值连接</strong>:θ为"="的连接。从笛卡尔积中选取指定属性值相等的元组。等值连接需要显式指定连接条件。</li>
+<li><strong>自然连接(Natural Join, ⋈)</strong>:特殊的等值连接,在两个关系的<strong>所有公共属性</strong>上做等值比较,并且<strong>自动去除重复的属性列</strong>。不需要显式指定条件。</li>
+<li><strong>外连接(Outer Join)</strong>:在自然连接基础上,保留不满足连接条件的元组,用NULL填充。分左外连接⟕、右外连接⟖、全外连接⟗。</li>
+</ol>
+<table>
+<tr><th>连接类型</th><th>条件</th><th>重复列</th><th>不匹配行</th></tr>
+<tr><td>等值连接</td><td>显式指定"="</td><td>保留</td><td>丢弃</td></tr>
+<tr><td>自然连接</td><td>自动公共属性"="</td><td>去除</td><td>丢弃</td></tr>
+<tr><td>左外连接</td><td>公共属性"="</td><td>去除</td><td>保留左表(NULL填充)</td></tr>
+<tr><td>全外连接</td><td>公共属性"="</td><td>去除</td><td>全保留(NULL填充)</td></tr>
+</table>
+<blockquote>关键区别:自然连接自动用公共属性等值连接且去重复列;等值连接需指定条件且不去重列。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>除法运算的作用是什么?适用于什么场景? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>除法(Division, ÷)</strong>:R ÷ S 的结果是关系R中那些<strong>与S中所有元组都有关联</strong>的元组。</p>
+<p>常用于"查询包含/涉及<strong>所有</strong>"类型的查询。</p>
+<p><strong>经典例子</strong>:查询选修了<strong>所有</strong>课程的学生学号。</p>
+<pre><code><span class="cmt">-- 关系代数: π_学号,课程号_(选课) ÷ π_课程号_(课程)</span>
+<span class="cmt">-- 含义:从选课表中选出的(学号,课程号)组合,除以课程表中所有课程号</span>
+<span class="cmt">-- 结果:选了所有课程的学生的学号</span></code></pre>
+<p>除法运算不是基本运算,可以由投影、笛卡尔积、差运算导出。</p>
+</div>
+</details>
+
+<details>
+<summary>关系模型的完整性规则有哪几类? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>关系模型的完整性约束有三类:</p>
+<ol>
+<li><strong>实体完整性(Entity Integrity)</strong>:主属性(主键)不能取空值(NULL)。因为主键用于唯一标识元组,空值就无法标识了。</li>
+<li><strong>参照完整性(Referential Integrity)</strong>:外键要么取空值(NULL),要么等于被参照关系中某个元组的主键值。用于保证表间引用关系的正确性。</li>
+<li><strong>用户定义完整性(User-defined Integrity)</strong>:针对某一具体应用领域的数据约束,如年龄必须在0-150之间、性别只能是男或女。通过CHECK、NOT NULL、UNIQUE等约束实现。</li>
+</ol>
+<table>
+<tr><th>完整性</th><th>约束对象</th><th>作用域</th><th>实现</th></tr>
+<tr><td>实体完整性</td><td>主键非空唯一</td><td>单表</td><td>PRIMARY KEY</td></tr>
+<tr><td>参照完整性</td><td>外键参照</td><td>多表之间</td><td>FOREIGN KEY</td></tr>
+<tr><td>用户定义完整性</td><td>业务规则</td><td>单表</td><td>CHECK/NOT NULL/UNIQUE</td></tr>
+</table>
+<blockquote>记忆:实体完整性管主键(非空),参照完整性管外键(要么空要么有效),用户定义完整性管业务规则。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>关系代数和SQL有什么对应关系? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>关系代数是SQL的理论基础,SQL是对关系代数的语言化实现:</p>
+<table>
+<tr><th>关系代数</th><th>SQL对应</th><th>说明</th></tr>
+<tr><td>选择 σ</td><td>WHERE</td><td>选择满足条件的行</td></tr>
+<tr><td>投影 π</td><td>SELECT 列名</td><td>选取指定列</td></tr>
+<tr><td>连接 ⋈</td><td>JOIN</td><td>连接两个关系</td></tr>
+<tr><td>并 ∪</td><td>UNION</td><td>合并结果集</td></tr>
+<tr><td>差 −</td><td>EXCEPT / MINUS</td><td>取差集</td></tr>
+<tr><td>笛卡尔积 ×</td><td>CROSS JOIN</td><td>全组合</td></tr>
+<tr><td>除 ÷</td><td>NOT EXISTS(双重否定)</td><td>"所有"类查询</td></tr>
+</table>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S3 键与完整性约束 ==================== -->
+<section id="s3">
+<h2><span class="icon">③</span>键与完整性约束</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">超键、候选键、主键、外键的概念辨析是面试常考点,尤其是候选键的求解方法。</p>
+
+<details>
+<summary>什么是超键、候选键、主键、外键?它们之间有什么关系? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>概念</th><th>定义</th><th>特点</th></tr>
+<tr><td>超键(Super Key)</td><td>能唯一标识元组的属性或属性组</td><td>可能含多余属性</td></tr>
+<tr><td>候选键(Candidate Key)</td><td>最小超键,即不含多余属性的超键(任何真子集都不能唯一标识)</td><td>一表可有多个</td></tr>
+<tr><td>主键(Primary Key)</td><td>从候选键中任选一个</td><td>一表仅一个,非空唯一</td></tr>
+<tr><td>外键(Foreign Key)</td><td>引用另一个表主键的属性</td><td>实现表间关联</td></tr>
+</table>
+<p><strong>关系图</strong>:</p>
+<pre><code>超键 ⊃ 候选键 ⊇ 主键(选其一)
+
+例:学生表(学号, 姓名, 身份证号, 年龄)
+  - 超键:{学号}、{身份证号}、{学号,姓名}、{学号,年龄}...
+  - 候选键:{学号}、{身份证号}  (最小超键,不能再小)
+  - 主键:选{学号}  (从候选键中选一个)
+  - 外键:选课表中的"学号"引用学生表主键</code></pre>
+<blockquote>关键:候选键 = 最小超键(去掉任何属性都不能唯一标识);主键 = 候选键中选一个。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>主键和候选键的区别是什么? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ul>
+<li><strong>候选键</strong>:表中所有能唯一标识元组的最小属性组,一个表可以有<strong>多个</strong>候选键。</li>
+<li><strong>主键</strong>:从候选键中<strong>选定一个</strong>作为该表的主键,一个表只有<strong>一个</strong>主键。</li>
+</ul>
+<p>例如:学生表(学号, 姓名, 身份证号),{学号}和{身份证号}都能唯一标识学生,都是候选键。选{学号}作为主键,{身份证号}就是备用候选键。</p>
+</div>
+</details>
+
+<details>
+<summary>如何求候选键?请说明求解步骤。 <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>给定关系模式R(A1,A2,...,An)和函数依赖集F,求候选键的步骤:</p>
+<ol>
+<li><strong>找只出现在F左部的属性</strong>(L类):这些属性一定在候选键中(必有属性)。</li>
+<li><strong>找只在F右部出现的属性</strong>(R类):这些属性一定不在候选键中。</li>
+<li><strong>找在F左右两边都出现的属性</strong>(LR类):可能需要也可能不需要。</li>
+<li>从L类属性出发,求属性闭包(X+):
+  <ul>
+    <li>若 X+ = U(全部属性),则X是候选键。</li>
+    <li>若不够,依次将LR类属性加入,直到闭包为U。</li>
+  </ul>
+</li>
+</ol>
+<p><strong>例题</strong>:R(A,B,C,D,E),F={A→BC, CD→E, B→D, E→A}</p>
+<pre><code><span class="cmt">Step 1: L类(只在左边): A, C, D? 不对,分析:</span>
+<span class="cmt">  左边出现: A, C, D, B, E</span>
+<span class="cmt">  右边出现: B, C, E, D, A</span>
+<span class="cmt">  所有属性都两边出现 → LR类</span>
+<span class="cmt">  没有L类(必在候选键中)也没有R类(必不在候选键中)</span>
+
+<span class="cmt">Step 2: 逐个尝试单属性闭包:</span>
+  A+ = {A} → A→BC → {A,B,C} → B→D → {A,B,C,D} → CD→E → {A,B,C,D,E} = U ✓
+  <span class="cmt">所以 A 是候选键</span>
+  
+  E+ = {E} → E→A → {E,A} → A→BC → {E,A,B,C} → B→D → 全部 = U ✓
+  <span class="cmt">所以 E 也是候选键</span>
+
+<span class="cmt">候选键: A, E</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>外键的作用是什么?被引用表删除记录时如何处理? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p><strong>外键</strong>:用于建立和加强两个表数据之间的链接(参照完整性)。外键的值必须等于被参照表中某条记录的主键值,或为NULL。</p>
+<p>当被引用表(父表)的记录被删除或更新时,可以采取以下策略:</p>
+<table>
+<tr><th>策略</th><th>含义</th></tr>
+<tr><td>RESTRICT/NO ACTION</td><td>拒绝删除/更新(如果有外键引用)</td></tr>
+<tr><td>CASCADE</td><td>级联:删除/更新父表记录时,自动删除/更新子表引用记录</td></tr>
+<tr><td>SET NULL</td><td>设空:将子表中外键值设为NULL(要求外键允许NULL)</td></tr>
+<tr><td>SET DEFAULT</td><td>设默认值:将子表外键设为默认值</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是主属性和非主属性? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<ul>
+<li><strong>主属性(Prime Attribute)</strong>:包含在<strong>任何一个候选键</strong>中的属性。</li>
+<li><strong>非主属性(Non-prime Attribute)</strong>:不包含在<strong>任何</strong>候选键中的属性。</li>
+</ul>
+<p>例如:R(A,B,C,D),候选键为{AB}和{AC}。主属性:A、B、C;非主属性:D。</p>
+<blockquote>注意:主属性是"包含在任何候选键中",不只是主键中。</blockquote>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S4 SQL基础 ==================== -->
+<section id="s4">
+<h2><span class="icon">④</span>SQL基础</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">SQL是面试中必考的实操能力,SELECT语句的执行顺序、各类JOIN、WHERE与HAVING的区别都是高频题。</p>
+
+<details>
+<summary>SQL语句的分类有哪些?DDL、DML、DQL、DCL分别是什么? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<table>
+<tr><th>类型</th><th>全称</th><th>常见语句</th><th>功能</th></tr>
+<tr><td>DDL</td><td>Data Definition Language</td><td>CREATE, ALTER, DROP, TRUNCATE</td><td>定义/修改表结构</td></tr>
+<tr><td>DML</td><td>Data Manipulation Language</td><td>INSERT, UPDATE, DELETE</td><td>操作表数据</td></tr>
+<tr><td>DQL</td><td>Data Query Language</td><td>SELECT</td><td>查询数据</td></tr>
+<tr><td>DCL</td><td>Data Control Language</td><td>GRANT, REVOKE</td><td>权限控制</td></tr>
+<tr><td>TCL</td><td>Transaction Control Language</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>事务控制</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>SELECT语句的逻辑执行顺序是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>SQL书写顺序和逻辑执行顺序不同。这是面试<strong>必考</strong>题。</p>
+<p><strong>书写顺序</strong>:</p>
+<pre><code>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</code></pre>
+<p><strong>逻辑执行顺序</strong>:</p>
+<pre><code>FROM(确定数据源)
+  → JOIN(连接表)
+    → WHERE(行级过滤)
+      → GROUP BY(分组)
+        → HAVING(组级过滤)
+          → SELECT(选择列/聚合)
+            → DISTINCT(去重)
+              → ORDER BY(排序)
+                → LIMIT(限制行数)</code></pre>
+<table>
+<tr><th>步骤</th><th>子句</th><th>作用</th></tr>
+<tr><td>1</td><td>FROM</td><td>确定数据源表</td></tr>
+<tr><td>2</td><td>JOIN</td><td>连接多表</td></tr>
+<tr><td>3</td><td>WHERE</td><td>行级条件过滤</td></tr>
+<tr><td>4</td><td>GROUP BY</td><td>按列分组</td></tr>
+<tr><td>5</td><td>HAVING</td><td>组级条件过滤</td></tr>
+<tr><td>6</td><td>SELECT</td><td>选取列、计算聚合</td></tr>
+<tr><td>7</td><td>DISTINCT</td><td>去重</td></tr>
+<tr><td>8</td><td>ORDER BY</td><td>排序</td></tr>
+<tr><td>9</td><td>LIMIT</td><td>限制返回行数</td></tr>
+</table>
+<blockquote>关键:WHERE在GROUP BY之前(行级过滤),HAVING在GROUP BY之后(组级过滤);SELECT别名在WHERE中不可用,因为WHERE先执行。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>WHERE和HAVING有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>WHERE</th><th>HAVING</th></tr>
+<tr><td>执行时机</td><td>GROUP BY之前</td><td>GROUP BY之后</td></tr>
+<tr><td>过滤对象</td><td>行(单行记录)</td><td>组(分组后的结果)</td></tr>
+<tr><td>能否使用聚合函数</td><td>不能</td><td>能</td></tr>
+<tr><td>能否使用列别名</td><td>不能</td><td>能(部分数据库)</td></tr>
+</table>
+<pre><code><span class="cmt">-- WHERE: 过滤原始行</span>
+<span class="kw">SELECT</span> dept, <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> emp <span class="kw">WHERE</span> salary > <span class="num">5000</span> <span class="kw">GROUP BY</span> dept;
+
+<span class="cmt">-- HAVING: 过滤分组后的结果</span>
+<span class="kw">SELECT</span> dept, <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> emp <span class="kw">GROUP BY</span> dept <span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">5</span>;</code></pre>
+<blockquote>核心:WHERE过滤行(不能用聚合函数),HAVING过滤组(能用聚合函数)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>INNER JOIN、LEFT JOIN、RIGHT JOIN、FULL JOIN有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>JOIN类型</th><th>保留</th><th>不匹配处理</th></tr>
+<tr><td>INNER JOIN(内连接)</td><td>两表匹配的行</td><td>丢弃不匹配行</td></tr>
+<tr><td>LEFT JOIN(左连接)</td><td>左表全部 + 匹配行</td><td>右表无匹配则为NULL</td></tr>
+<tr><td>RIGHT JOIN(右连接)</td><td>右表全部 + 匹配行</td><td>左表无匹配则为NULL</td></tr>
+<tr><td>FULL JOIN(全连接)</td><td>两表全部</td><td>无匹配侧为NULL</td></tr>
+<tr><td>CROSS JOIN(交叉连接)</td><td>笛卡尔积</td><td>全部组合</td></tr>
+</table>
+<pre><code><span class="cmt">-- 内连接:只取两表都匹配的</span>
+<span class="kw">SELECT</span> e.name, d.dept_name
+<span class="kw">FROM</span> emp e <span class="kw">INNER JOIN</span> dept d <span class="kw">ON</span> e.dept_id = d.id;
+
+<span class="cmt">-- 左连接:保留所有员工,无部门的显示NULL</span>
+<span class="kw">SELECT</span> e.name, d.dept_name
+<span class="kw">FROM</span> emp e <span class="kw">LEFT JOIN</span> dept d <span class="kw">ON</span> e.dept_id = d.id;
+
+<span class="cmt">-- 查找没有部门的员工(左连接+IS NULL)</span>
+<span class="kw">SELECT</span> e.name
+<span class="kw">FROM</span> emp e <span class="kw">LEFT JOIN</span> dept d <span class="kw">ON</span> e.dept_id = d.id
+<span class="kw">WHERE</span> d.id <span class="kw">IS NULL</span>;</code></pre>
+<div class="tip"><strong>注意</strong>:MySQL不直接支持FULL JOIN,可用LEFT JOIN UNION RIGHT JOIN模拟。</div>
+</div>
+</details>
+
+<details>
+<summary>GROUP BY和DISTINCT有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ul>
+<li><strong>DISTINCT</strong>:对查询结果去重,作用于整行。只去重,不聚合。</li>
+<li><strong>GROUP BY</strong>:按指定列分组,通常配合聚合函数(COUNT, SUM, AVG, MAX, MIN)使用。不仅可以去重,还能对每组做聚合计算。</li>
+</ul>
+<pre><code><span class="cmt">-- DISTINCT:只去重</span>
+<span class="kw">SELECT DISTINCT</span> dept_id <span class="kw">FROM</span> emp;
+
+<span class="cmt">-- GROUP BY:去重+聚合</span>
+<span class="kw">SELECT</span> dept_id, <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> emp <span class="kw">GROUP BY</span> dept_id;</code></pre>
+</div>
+</details>
+
+<details>
+<summary>聚合函数有哪些?COUNT(*)和COUNT(列名)有什么区别? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p>常见聚合函数:COUNT, SUM, AVG, MAX, MIN。</p>
+<table>
+<tr><th>函数</th><th>作用</th><th>是否忽略NULL</th></tr>
+<tr><td>COUNT(*)</td><td>统计行数(含NULL行)</td><td>不忽略</td></tr>
+<tr><td>COUNT(列名)</td><td>统计该列非NULL值数</td><td>忽略NULL</td></tr>
+<tr><td>COUNT(DISTINCT 列名)</td><td>统计去重后非NULL值数</td><td>忽略NULL</td></tr>
+<tr><td>SUM(列名)</td><td>求和</td><td>忽略NULL</td></tr>
+<tr><td>AVG(列名)</td><td>求平均值</td><td>忽略NULL</td></tr>
+<tr><td>MAX/MIN(列名)</td><td>最大/最小值</td><td>忽略NULL</td></tr>
+</table>
+<blockquote>核心区别:COUNT(*)统计所有行(含NULL),COUNT(列名)只统计该列非NULL的行数。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是子查询?子查询有哪些类型? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>子查询是嵌套在另一个查询中的查询。</p>
+<p>按位置分类:</p>
+<ul>
+<li><strong>WHERE子查询</strong>:在WHERE条件中嵌套,如 <code>WHERE id IN (SELECT ...)</code></li>
+<li><strong>FROM子查询</strong>:作为派生表(临时表),如 <code>FROM (SELECT ...) AS t</code></li>
+<li><strong>SELECT子查询</strong>:在SELECT列表中,如 <code>SELECT name, (SELECT ...) AS cnt</code></li>
+</ul>
+<p>按返回结果分类:</p>
+<ul>
+<li><strong>标量子查询</strong>:返回单个值</li>
+<li><strong>列子查询</strong>:返回一列多行(配合IN/ANY/ALL)</li>
+<li><strong>行子查询</strong>:返回一行多列</li>
+<li><strong>表子查询</strong>:返回多行多列</li>
+</ul>
+<pre><code><span class="cmt">-- 标量子查询:查工资比平均工资高的员工</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> emp
+<span class="kw">WHERE</span> salary > (<span class="kw">SELECT AVG</span>(salary) <span class="kw">FROM</span> emp);
+
+<span class="cmt">-- IN子查询:查询有选修课程的学生</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> student
+<span class="kw">WHERE</span> id <span class="kw">IN</span> (<span class="kw">SELECT</span> sid <span class="kw">FROM</span> sc);
+
+<span class="cmt">-- EXISTS相关子查询:查询有选课的学生</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> student s
+<span class="kw">WHERE EXISTS</span>(<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> sc <span class="kw">WHERE</span> sid = s.id);</code></pre>
+</div>
+</details>
+
+<details>
+<summary>IN、EXISTS、NOT IN、NOT EXISTS有什么区别?性能如何? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ul>
+<li><strong>IN</strong>:先执行子查询得到结果集,再在外表中查找匹配。适合子查询结果集小、外表大的场景。</li>
+<li><strong>EXISTS</strong>:外表做循环,逐行判断子查询是否有结果。适合外表小、子查询表大的场景。</li>
+<li><strong>NOT IN</strong>:注意NULL陷阱!如果子查询结果含NULL,NOT IN会返回空集。</li>
+<li><strong>NOT EXISTS</strong>:不存在NULL陷阱问题,更安全。</li>
+</ul>
+<blockquote>性能经验:小表驱动大表用IN,大表驱动小表用EXISTS。NOT IN有NULL陷阱,推荐用NOT EXISTS替代。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>LIKE模糊查询的通配符有哪些? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<table>
+<tr><th>通配符</th><th>含义</th></tr>
+<tr><td>%</td><td>匹配任意多个字符(包括0个)</td></tr>
+<tr><td>_</td><td>匹配单个字符</td></tr>
+<tr><td>[charlist]</td><td>匹配字符列表中任意一个</td></tr>
+<tr><td>[^charlist]</td><td>不匹配字符列表中任意一个</td></tr>
+</table>
+<pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> emp <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'张%'</span>;  <span class="cmt">-- 以"张"开头</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> emp <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%三%'</span>;  <span class="cmt">-- 包含"三"</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> emp <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'张_'</span>;  <span class="cmt">-- "张"开头且共两字</span></code></pre>
+<div class="tip"><strong>索引注意</strong>:`LIKE '%xxx'`(以%开头)会导致索引失效,只能全表扫描;`LIKE 'xxx%'`(不以%开头)可以使用索引。</div>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S5 SQL进阶 ==================== -->
+<section id="s5">
+<h2><span class="icon">⑤</span>SQL进阶</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">窗口函数是面试加分项,SQL实战题中经常考察排名、累计求和等场景。</p>
+
+<details>
+<summary>什么是窗口函数?它的语法结构是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>窗口函数(Window Function)</strong>:对查询结果的每一行,基于一个"窗口"(行集合)进行计算,返回一个值。与GROUP BY不同,窗口函数不会合并行,每行都有结果。</p>
+<p><strong>语法</strong>:</p>
+<pre><code><span class="fn">函数名</span>() <span class="kw">OVER</span> (
+  <span class="kw">PARTITION BY</span> 分组列   <span class="cmt">-- 类似GROUP BY,定义窗口范围</span>
+  <span class="kw">ORDER BY</span> 排序列       <span class="cmt">-- 窗口内排序</span>
+  <span class="kw">ROWS BETWEEN</span> ...      <span class="cmt">-- 定义窗口帧(frame)</span>
+)</code></pre>
+<p>三类窗口函数:</p>
+<ol>
+<li><strong>排序类</strong>:ROW_NUMBER()、RANK()、DENSE_RANK()</li>
+<li><strong>聚合类</strong>:SUM()、AVG()、MAX()、MIN()、COUNT()</li>
+<li><strong>偏移类</strong>:LAG()、LEAD()、FIRST_VALUE()、LAST_VALUE()</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>ROW_NUMBER()、RANK()、DENSE_RANK()有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>函数</th><th>排名规则</th><th>示例(成绩:90,90,80)</th></tr>
+<tr><td>ROW_NUMBER()</td><td>连续编号,不考虑并列</td><td>1, 2, 3</td></tr>
+<tr><td>RANK()</td><td>并列同号,跳过后续</td><td>1, 1, 3</td></tr>
+<tr><td>DENSE_RANK()</td><td>并列同号,不跳过</td><td>1, 1, 2</td></tr>
+</table>
+<pre><code><span class="cmt">-- 每个部门按薪资排名</span>
+<span class="kw">SELECT</span> name, dept, salary,
+  <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rn,
+  <span class="fn">RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rk,
+  <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> drk
+<span class="kw">FROM</span> emp;</code></pre>
+</div>
+</details>
+
+<details>
+<summary>如何用窗口函数实现累计求和? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<pre><code><span class="cmt">-- 按日期累计求和销售额</span>
+<span class="kw">SELECT</span> date, sales,
+  <span class="fn">SUM</span>(sales) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> date <span class="kw">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>) <span class="kw">AS</span> cum_sales
+<span class="kw">FROM</span> daily_sales;
+
+<span class="cmt">-- 每个部门内按薪资累计</span>
+<span class="kw">SELECT</span> name, dept, salary,
+  <span class="fn">SUM</span>(salary) <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">ROWS UNBOUNDED PRECEDING</span>) <span class="kw">AS</span> cum_dept
+<span class="kw">FROM</span> emp;</code></pre>
+<p><strong>窗口帧(frame)</strong>说明:</p>
+<ul>
+<li><code>UNBOUNDED PRECEDING</code>:从分区第一行开始</li>
+<li><code>CURRENT ROW</code>:到当前行</li>
+<li><code>UNBOUNDED FOLLOWING</code>:到分区最后一行</li>
+<li><code>n PRECEDING / n FOLLOWING</code>:前n行 / 后n行</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>LAG()和LEAD()函数的作用是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ul>
+<li><strong>LAG(列, n, 默认值)</strong>:取当前行<strong>之前</strong>第n行的值。常用于环比(与上期比较)。</li>
+<li><strong>LEAD(列, n, 默认值)</strong>:取当前行<strong>之后</strong>第n行的值。常用于同比(与下期比较)。</li>
+</ul>
+<pre><code><span class="cmt">-- 计算环比增长率</span>
+<span class="kw">SELECT</span> date, sales,
+  <span class="fn">LAG</span>(sales, <span class="num">1</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> date) <span class="kw">AS</span> prev_sales,
+  (sales - <span class="fn">LAG</span>(sales, <span class="num">1</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> date)) / <span class="fn">LAG</span>(sales, <span class="num">1</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> date) <span class="kw">AS</span> growth_rate
+<span class="kw">FROM</span> daily_sales;</code></pre>
+</div>
+</details>
+
+<details>
+<summary>什么是视图?视图有什么优点?什么时候不可更新? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>视图(View)</strong>:基于一个或多个表的查询结果构成的"虚表"。视图本身不存储数据,只存储查询定义。</p>
+<p><strong>优点</strong>:</p>
+<ul>
+<li>简化复杂查询:将复杂查询封装成视图,用户只需查询视图。</li>
+<li>提供逻辑数据独立性:基表结构变化时,只需修改视图定义。</li>
+<li>安全性:通过视图限制用户只能看到部分数据(列级/行级安全)。</li>
+</ul>
+<p><strong>视图不可更新的情况</strong>:</p>
+<ul>
+<li>视图中包含聚合函数(SUM, COUNT, AVG等)</li>
+<li>视图中包含DISTINCT、GROUP BY、HAVING</li>
+<li>视图中包含UNION等集合操作</li>
+<li>视图的列来自表达式或常量(非直接列引用)</li>
+<li>包含JOIN的视图(部分数据库限制)</li>
+</ul>
+<blockquote>记忆:只要视图的列不是基表的直接列映射(而是计算/聚合结果),就不可更新。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是存储过程?与函数有什么区别? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p><strong>存储过程(Stored Procedure)</strong>:预先编译好并存储在数据库中的一组SQL语句集合,通过名称调用执行。</p>
+<table>
+<tr><th>对比项</th><th>存储过程</th><th>函数</th></tr>
+<tr><td>返回值</td><td>可不返回/返回多个(OUT参数)</td><td>必须返回一个值</td></tr>
+<tr><td>调用方式</td><td>CALL调用</td><td>SELECT中调用</td></tr>
+<tr><td>用途</td><td>执行操作/业务逻辑</td><td>计算返回值</td></tr>
+<tr><td>事务</td><td>可包含完整事务</td><td>一般不包含事务</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是触发器?什么时候会触发? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p><strong>触发器(Trigger)</strong>:当对表执行特定操作(INSERT/UPDATE/DELETE)时自动执行的特殊存储过程。</p>
+<p>分类:</p>
+<ul>
+<li><strong>按时间</strong>:BEFORE(操作前触发)、AFTER(操作后触发)</li>
+<li><strong>按事件</strong>:INSERT、UPDATE、DELETE</li>
+<li><strong>按粒度</strong>:FOR EACH ROW(行级)、FOR EACH STATEMENT(语句级)</li>
+</ul>
+<p>作用:实现复杂完整性约束、审计日志、级联操作。</p>
+<blockquote>注意:触发器会增加开销,可能引起级联触发(连锁反应),需谨慎使用。</blockquote>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S6 数据库设计(ER模型) ==================== -->
+<section id="s6">
+<h2><span class="icon">⑥</span>数据库设计(ER模型)</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">ER模型是数据库设计的核心工具,实体-联系到关系模式的转换规则是面试常考点。</p>
+
+<details>
+<summary>ER模型的三个基本要素是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<ol>
+<li><strong>实体(Entity)</strong>:客观存在并可相互区别的事物。用<strong>矩形</strong>表示。如学生、课程。</li>
+<li><strong>属性(Attribute)</strong>:实体所具有的某一特性。用<strong>椭圆形</strong>表示。如学生的姓名、年龄。</li>
+<li><strong>联系(Relationship)</strong>:实体之间的关联。用<strong>菱形</strong>表示。如学生与课程的"选课"联系。</li>
+</ol>
+<blockquote>记忆:实体=矩形,属性=椭圆,联系=菱形。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>属性有哪些分类? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<table>
+<tr><th>类型</th><th>定义</th><th>示例</th></tr>
+<tr><td>简单属性(原子属性)</td><td>不可再分</td><td>年龄、性别</td></tr>
+<tr><td>复合属性</td><td>可再分为多个子属性</td><td>姓名=姓+名</td></tr>
+<tr><td>多值属性</td><td>同一实体可有多个值</td><td>电话号码(多个)</td></tr>
+<tr><td>派生属性</td><td>由其他属性计算得出</td><td>年龄(由出生日期计算)</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>实体之间的联系有哪些类型?1:1、1:N、M:N如何转换为关系模式? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>实体之间的联系按对应关系分三类:</p>
+<table>
+<tr><th>类型</th><th>说明</th><th>转换规则</th></tr>
+<tr><td>1:1</td><td>一一对应</td><td>可合并到任一方,或单独建表</td></tr>
+<tr><td>1:N</td><td>一对多</td><td>将"一"端主键加入"多"端作为外键</td></tr>
+<tr><td>M:N</td><td>多对多</td><td><strong>必须单独建表</strong>,包含两端主键</td></tr>
+</table>
+<p><strong>详细说明</strong>:</p>
+<ul>
+<li><strong>1:1</strong>:如"校长-学校"。可将学校主键加入校长表(或反过来),也可单独建表。</li>
+<li><strong>1:N</strong>:如"部门-员工"。在员工表(多端)中加入部门号(一端主键)作为外键。</li>
+<li><strong>M:N</strong>:如"学生-课程"。必须建立<strong>选课表</strong>(SC),包含学号(SNO)和课程号(CNO)作为联合主键。</li>
+</ul>
+<pre><code><span class="cmt">-- 学生-课程 多对多关系转换</span>
+<span class="kw">CREATE TABLE</span> Student(SNO <span class="kw">PRIMARY KEY</span>, Sname, ...);
+<span class="kw">CREATE TABLE</span> Course(CNO <span class="kw">PRIMARY KEY</span>, Cname, ...);
+<span class="cmt">-- 联系单独建表:</span>
+<span class="kw">CREATE TABLE</span> SC(
+  SNO <span class="kw">REFERENCES</span> Student(SNO),
+  CNO <span class="kw">REFERENCES</span> Course(CNO),
+  Score <span class="kw">INT</span>,
+  <span class="kw">PRIMARY KEY</span>(SNO, CNO)  <span class="cmt">-- 联合主键</span>
+);</code></pre>
+<blockquote>关键:M:N联系必须独立建表,联合主键包含两端主键。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>数据库设计的一般步骤是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ol>
+<li><strong>需求分析</strong>:收集用户需求,确定数据范围和应用需求。产出:数据字典、数据流图。</li>
+<li><strong>概念结构设计</strong>:将需求抽象为ER模型(概念模型),独立于DBMS。产出:ER图。</li>
+<li><strong>逻辑结构设计</strong>:将ER图转换为关系模式(关系模型),并进行规范化。产出:关系模式。</li>
+<li><strong>物理结构设计</strong>:确定存储结构、存取方法、索引等。产出:物理设计方案。</li>
+<li><strong>数据库实施</strong>:建库、建表、录入数据、编写应用。</li>
+<li><strong>数据库运行与维护</strong>:监控、调优、备份恢复。</li>
+</ol>
+<blockquote>记忆:需求分析→概念设计(ER图)→逻辑设计(关系模式)→物理设计→实施→维护。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>合并ER图时需要解决哪些冲突? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>在概念设计阶段,各局部ER图合并为全局ER图时,需要解决三类冲突:</p>
+<ol>
+<li><strong>属性冲突</strong>:同一属性在不同局部ER图中类型/取值范围不同。如年龄有的用整数,有的用枚举。</li>
+<li><strong>命名冲突</strong>:同名异义(不同实体用了相同名字)或异名同义(同一实体在不同图中名字不同)。</li>
+<li><strong>结构冲突</strong>:同一实体在不同ER图中属性个数/顺序不同;或同一对象在有的图中作实体、有的图中作属性。</li>
+</ol>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S7 函数依赖与范式 ==================== -->
+<section id="s7">
+<h2><span class="icon">⑦</span>函数依赖与范式</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">范式是数据库面试<strong>最高频</strong>的考点之一,中南财经政法大学真实面经中明确考察"数据库三大范式"。</p>
+
+<details>
+<summary>什么是函数依赖?完全函数依赖、部分函数依赖、传递函数依赖有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>函数依赖(Functional Dependency, FD)</strong>:设R(U)是属性集U上的关系模式,X,Y是U的子集。若对于R的任意一个可能的关系r,Y的值都由X的值唯一确定,则称"X函数决定Y"或"Y函数依赖于X",记作 X→Y。</p>
+<table>
+<tr><th>类型</th><th>定义</th><th>记法</th><th>示例</th></tr>
+<tr><td>完全函数依赖</td><td>X→Y,且X的任何真子集都不能决定Y</td><td>X<sup>F</sup>→Y</td><td>(学号,课程号)→成绩</td></tr>
+<tr><td>部分函数依赖</td><td>X→Y,但X的某个真子集也能决定Y</td><td>X<sup>P</sup>→Y</td><td>(学号,课程号)→姓名(学号即可)</td></tr>
+<tr><td>传递函数依赖</td><td>X→Y, Y→Z, Y不→X, Y⊉X,则X→Z传递</td><td>X<sup>T</sup>→Z</td><td>学号→系号→系名</td></tr>
+</table>
+<p><strong>平凡/非平凡函数依赖</strong>:</p>
+<ul>
+<li><strong>平凡函数依赖</strong>:Y是X的子集(Y⊆X),如(学号,姓名)→姓名。必然成立,无意义。</li>
+<li><strong>非平凡函数依赖</strong>:Y不是X的子集(Y⊉X),才有讨论价值。</li>
+</ul>
+<blockquote>关键:部分依赖(复合键的子集就能决定)是2NF要消除的;传递依赖是3NF要消除的。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是第一范式(1NF)? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>1NF</strong>:关系模式R的所有属性都是<strong>不可再分的原子值</strong>。即每个属性只能包含单个值,不能是集合、数组或复合值。</p>
+<p><strong>反例</strong>:</p>
+<pre><code><span class="cmt">-- 违反1NF:联系方式列包含多个值</span>
+学生表(学号, 姓名, 联系方式)
+  (1001, 张三, {手机:138xxx, 邮箱:zs@qq.com})  <span class="cmt">-- 联系方式可再分,违反1NF</span></code></pre>
+<p><strong>修正为1NF</strong>:</p>
+<pre><code>学生表(学号, 姓名, 手机, 邮箱)
+  (1001, 张三, 138xxx, zs@qq.com)  <span class="cmt">-- 每列原子值</span></code></pre>
+<blockquote>1NF要求:每个属性都是原子的,不可再分。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是第二范式(2NF)?如何消除部分函数依赖? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>2NF</strong>:在满足1NF的基础上,消除<strong>非主属性对候选键的部分函数依赖</strong>。即所有非主属性都必须<strong>完全函数依赖</strong>于候选键。</p>
+<p><strong>反例</strong>:选课表SC(学号, 课程号, 姓名, 成绩),候选键=(学号,课程号)</p>
+<pre><code>函数依赖:
+  (学号,课程号) → 成绩    <span class="cmt">完全依赖 ✓</span>
+  (学号,课程号) → 姓名    <span class="cmt">部分依赖! 学号→姓名</span>
+
+问题:数据冗余(每个学生选多门课,姓名重复存多次)、更新异常</code></pre>
+<p><strong>修正为2NF</strong>:分解为两个表</p>
+<pre><code>选课表SC(学号, 课程号, 成绩)  <span class="cmt">-- 候选键(学号,课程号),成绩完全依赖</span>
+学生表S(学号, 姓名)           <span class="cmt">-- 候选键(学号),姓名完全依赖</span></code></pre>
+<blockquote>2NF核心:非主属性必须完全依赖候选键,不能部分依赖(主要针对复合候选键)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是第三范式(3NF)?如何消除传递函数依赖? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>3NF</strong>:在满足2NF的基础上,消除<strong>非主属性对候选键的传递函数依赖</strong>。即非主属性不能依赖于另一个非主属性。</p>
+<p><strong>反例</strong>:学生表(学号, 姓名, 系号, 系名, 系主任),候选键=(学号)</p>
+<pre><code>函数依赖:
+  学号 → 姓名     <span class="cmt">直接依赖 ✓</span>
+  学号 → 系号     <span class="cmt">直接依赖 ✓</span>
+  系号 → 系名     <span class="cmt">系号→系名,学号→系号→系名 = 传递依赖!</span>
+  系号 → 系主任   <span class="cmt">传递依赖!</span>
+
+问题:系名冗余、更新异常(改系名要改多行)、删除异常(学生全毕业系信息丢失)</code></pre>
+<p><strong>修正为3NF</strong>:分解</p>
+<pre><code>学生表(学号, 姓名, 系号)       <span class="cmt">-- 学号→系号,无传递</span>
+系表(系号, 系名, 系主任)       <span class="cmt">-- 系号→系名/系主任</span></code></pre>
+<blockquote>3NF核心:非主属性不能传递依赖候选键(非主属性之间不能有函数依赖)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是BCNF?它和3NF有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>BCNF(Boyce-Codd Normal Form)</strong>:在满足3NF的基础上,对于所有函数依赖 X→Y,X必须包含候选码(即X必须是超键)。简单说:<strong>每一个决定因素都必须是候选键</strong>。</p>
+<p><strong>3NF与BCNF的区别</strong>:</p>
+<table>
+<tr><th>对比项</th><th>3NF</th><th>BCNF</th></tr>
+<tr><td>约束范围</td><td>仅约束非主属性</td><td>约束所有属性(含主属性)</td></tr>
+<tr><td>决定因素</td><td>允许非候选键的决定因素存在(当被决定方是主属性时)</td><td>所有决定因素必须是候选键</td></tr>
+<tr><td>关系</td><td>BCNF一定是3NF</td><td>3NF不一定是BCNF</td></tr>
+</table>
+<p><strong>BCNF反例</strong>:R(A,B,C),F={AB→C, C→B},候选键={AB}和{AC}</p>
+<pre><code>AB→C: AB是候选键 ✓
+C→B:  C不是候选键(C不是超键),但B是主属性
+  → 3NF允许(因为B是主属性),但BCNF不允许</code></pre>
+<blockquote>关键区别:3NF只管非主属性不传递依赖;BCNF更进一步,要求所有函数依赖的左边都必须是候选键(主属性也不能有"乱"依赖)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>给定关系模式和函数依赖,如何判断属于第几范式? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>判定步骤</strong>:</p>
+<ol>
+<li><strong>求候选键</strong>(按候选键求解法,见前面章节)</li>
+<li><strong>判断2NF</strong>:检查非主属性是否存在对候选键的<strong>部分函数依赖</strong>
+  <ul><li>存在部分依赖 → 不满足2NF,仅1NF</li></ul>
+</li>
+<li><strong>判断3NF</strong>:检查非主属性是否存在对候选键的<strong>传递函数依赖</strong>
+  <ul><li>存在传递依赖 → 不满足3NF,仅2NF</li></ul>
+</li>
+<li><strong>判断BCNF</strong>:检查所有函数依赖的左边是否都是候选键
+  <ul><li>有不属于候选键的 → 不满足BCNF,仅3NF</li></ul>
+</li>
+</ol>
+<p><strong>范式包含关系</strong>:1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF</p>
+<p><strong>例题</strong>:R(A,B,C,D),F={A→B, B→C, C→D},求候选键和范式等级</p>
+<pre><code>Step 1 求候选键:
+  A只在左边 → 必在候选键
+  A+ = {A} →A→B→ {A,B} →B→C→ {A,B,C} →C→D→ {A,B,C,D} = U ✓
+  候选键 = {A}
+
+Step 2 判断2NF:
+  候选键A是单属性 → 不可能部分依赖 → 满足2NF ✓
+
+Step 3 判断3NF:
+  A→B→C: A→B(直接), B→C, B不→A → C传递依赖于A → 不满足3NF!
+
+  结论:R属于2NF,不满足3NF</code></pre>
+</div>
+</details>
+
+<details>
+<summary>什么是规范化?它的目标是什么? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<p><strong>规范化(Normalization)</strong>:通过分解关系模式,消除不合适的函数依赖,使关系模式达到更高范式的过程。</p>
+<p><strong>目标(消除的四大问题)</strong>:</p>
+<ol>
+<li><strong>数据冗余</strong>:同一数据重复存储多次</li>
+<li><strong>更新异常</strong>:修改一个数据需要修改多行,容易遗漏导致不一致</li>
+<li><strong>插入异常</strong>:该插入的数据因为主键为空而无法插入</li>
+<li><strong>删除异常</strong>:删除某数据时意外丢失了不该删的信息</li>
+</ol>
+<blockquote>核心:规范化通过"分解大表为小表"消除冗余和异常。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是反规范化?什么情况下使用? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>反规范化(Denormalization)</strong>:在满足一定范式的基础上,为了提高查询性能,有意地引入冗余(如增加冗余字段、合并表)。</p>
+<p><strong>使用场景</strong>:</p>
+<ul>
+<li>查询频繁但更新较少的表(如报表系统)</li>
+<li>频繁JOIN的表合并以减少连接开销</li>
+<li>需要预计算/缓存的统计字段(如订单总数、总金额)</li>
+</ul>
+<p><strong>权衡</strong>:</p>
+<table>
+<tr><th></th><th>规范化</th><th>反规范化</th></tr>
+<tr><td>查询性能</td><td>JOIN多,可能较慢</td><td>JOIN少,查询快</td></tr>
+<tr><td>写性能</td><td>更新快(无冗余)</td><td>更新慢(需同步冗余)</td></tr>
+<tr><td>存储</td><td>冗余少</td><td>冗余多</td></tr>
+<tr><td>一致性</td><td>易保证</td><td>需额外维护</td></tr>
+</table>
+<blockquote>实际工程:多数业务系统满足3NF即可,不必强求BCNF;OLAP系统常适当反规范化以提升查询性能。</blockquote>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S8 索引基础 ==================== -->
+<section id="s8">
+<h2><span class="icon">⑧</span>索引基础</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">索引是数据库面试的核心考点。广西大学真实面经中明确考察"MySQL索引原理"。从索引的本质出发,理解为什么需要索引、索引的数据结构。</p>
+
+<details>
+<summary>什么是索引?为什么数据库需要索引? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>索引(Index)</strong>:一种独立的、物理的数据库结构,类似于书的目录,用于加速数据查询的数据结构。</p>
+<p><strong>为什么需要索引</strong>:</p>
+<ul>
+<li><strong>加速查询</strong>:无索引时需要全表扫描(O(n)),有索引时通过索引结构快速定位(O(log n))。</li>
+<li><strong>保证唯一性</strong>:唯一索引保证列值不重复。</li>
+<li><strong>加速排序</strong>:索引本身有序,可避免额外排序。</li>
+<li><strong>加速分组</strong>:GROUP BY可利用索引有序性。</li>
+</ul>
+<p><strong>代价</strong>:</p>
+<ul>
+<li>占用额外存储空间</li>
+<li>增删改时需同步维护索引,降低写性能</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>索引为什么能加速查询? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>核心原理:索引将<strong>无序的全表扫描</strong>变为<strong>有序的快速查找</strong>。</p>
+<ul>
+<li><strong>无索引</strong>:查找一条记录需要从头到尾扫描所有行(全表扫描),时间复杂度O(n)。100万行需要扫描100万行。</li>
+<li><strong>有索引(B+树)</strong>:通过B+树结构,利用二分查找层层定位。B+树高度通常3-4层,只需3-4次磁盘I/O即可定位。时间复杂度O(log n)。</li>
+</ul>
+<p><strong>类比</strong>:查字典时,没有目录只能逐页翻(全表扫描),有拼音目录可以快速定位到目标页(索引查找)。</p>
+<blockquote>本质:索引将线性查找O(n)变为对数查找O(log n),在大表上性能差异巨大。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>索引有哪些分类? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>分类维度</th><th>类型</th><th>说明</th></tr>
+<tr><td>数据结构</td><td>B+树索引、Hash索引、全文索引</td><td>InnoDB默认B+树</td></tr>
+<tr><td>物理存储</td><td>聚簇索引、非聚簇索引(二级索引)</td><td>聚簇索引存数据,二级索引存主键</td></tr>
+<tr><td>字段特性</td><td>主键索引、唯一索引、普通索引</td><td>主键自动创建,唯一索引保证唯一</td></tr>
+<tr><td>字段个数</td><td>单列索引、联合索引</td><td>联合索引含多列</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是聚簇索引和非聚簇索引?有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>聚簇索引(Clustered)</th><th>非聚簇索引(Secondary/二级索引)</th></tr>
+<tr><td>叶子节点存储</td><td><strong>完整行数据</strong></td><td><strong>主键值</strong>(非数据)</td></tr>
+<tr><td>数量</td><td>每表仅<strong>1个</strong></td><td>可以有<strong>多个</strong></td></tr>
+<tr><td>默认</td><td>主键自动创建</td><td>手动创建</td></tr>
+<tr><td>查询效率</td><td>高(直接取数据)</td><td>较低(可能需要回表)</td></tr>
+</table>
+<p><strong>回表(Table Lookup)</strong>:通过非聚簇索引查到主键值后,再回到聚簇索引中查找完整行数据的过程。</p>
+<pre><code><span class="cmt">-- 假设有索引 idx_name(姓名)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> 姓名 = <span class="str">'张三'</span>;
+
+<span class="cmt">-- 执行过程:</span>
+<span class="cmt">-- 1. 在 idx_name 索引B+树中查找"张三" → 得到主键学号=1001</span>
+<span class="cmt">-- 2. 回表:在聚簇索引中用学号1001查找 → 得到完整行数据</span>
+<span class="cmt">-- 这就是"回表"</span></code></pre>
+<blockquote>核心区别:聚簇索引叶子节点存完整数据(无需回表),非聚簇索引叶子节点存主键值(需回表)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>为什么聚簇索引只能有一个? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>聚簇索引决定了表中数据的<strong>物理存储顺序</strong>。一张表的数据只能按一种物理顺序存储,因此只能有一个聚簇索引。</p>
+<p>在InnoDB中:</p>
+<ul>
+<li>有主键 → 主键就是聚簇索引</li>
+<li>无主键但有唯一非空索引 → 第一个唯一非空索引作为聚簇索引</li>
+<li>都没有 → InnoDB自动生成隐藏的6字节自增ROW_ID作为聚簇索引</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>什么是Hash索引?和B+树索引有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>Hash索引</strong>:基于哈希表实现的索引,通过哈希函数将键值映射到槽位。</p>
+<table>
+<tr><th>对比项</th><th>B+树索引</th><th>Hash索引</th></tr>
+<tr><td>查询类型</td><td>等值+范围+排序</td><td>仅等值查询</td></tr>
+<tr><td>范围查询</td><td>支持(叶子链表顺序遍历)</td><td>不支持</td></tr>
+<tr><td>排序</td><td>支持(有序)</td><td>不支持(无序)</td></tr>
+<tr><td>时间复杂度</td><td>O(log n)</td><td>O(1)(等值查询)</td></tr>
+<tr><td>哈希冲突</td><td>不存在</td><td>存在,需链地址法处理</td></tr>
+<tr><td>适用场景</td><td>通用(OLTP)</td><td>等值查询为主的Memory引擎</td></tr>
+</table>
+<blockquote>关键:Hash索引不支持范围查询和排序,因此InnoDB选择B+树而非Hash。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>为什么索引不能无限建立? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>索引虽好,但不是越多越好。原因:</p>
+<ol>
+<li><strong>空间开销</strong>:每个索引都占用独立的存储空间(一棵B+树)。</li>
+<li><strong>写性能下降</strong>:每次INSERT/UPDATE/DELETE,不仅要修改数据,还要同步维护<strong>所有</strong>索引的B+树结构(可能触发页分裂/页合并),写性能随索引数线性下降。</li>
+<li><strong>优化器选择困难</strong>:索引过多,优化器选择执行计划的开销增大,可能选错索引。</li>
+<li><strong>更新代价</strong>:索引列频繁修改时,维护索引的成本可能超过查询收益。</li>
+</ol>
+<blockquote>经验:索引建在查询频繁、区分度高(选择性高)、不频繁修改的列上。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>主键索引和唯一索引有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>主键索引</th><th>唯一索引</th></tr>
+<tr><td>NULL值</td><td>不允许NULL</td><td>允许(NULL可多个)</td></tr>
+<tr><td>数量</td><td>每表仅1个</td><td>可多个</td></tr>
+<tr><td>聚簇</td><td>InnoDB中是聚簇索引</td><td>非聚簇索引</td></tr>
+<tr><td>自动创建</td><td>定义PRIMARY KEY自动创建</td><td>定义UNIQUE自动创建</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>数据库主键选择:自增ID vs UUID? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>自增ID</th><th>UUID</th></tr>
+<tr><td>存储空间</td><td>小(4-8字节)</td><td>大(16字节/36字符)</td></tr>
+<tr><td>插入性能</td><td>顺序插入,高效</td><td>随机插入,页分裂频繁,慢</td></tr>
+<tr><td>索引效率</td><td>B+树顺序写入</td><td>B+树随机写入,碎片多</td></tr>
+<tr><td>唯一性</td><td>单机唯一</td><td>全局唯一</td></tr>
+<tr><td>安全性</td><td>可猜测(爬虫风险)</td><td>不可猜测</td></tr>
+<tr><td>分布式</td><td>不适合分布式</td><td>适合分布式</td></tr>
+</table>
+<blockquote>关键:B+树索引中,自增ID顺序插入避免页分裂;UUID随机插入导致频繁页分裂,性能差。</blockquote>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S9 B+树深入 ==================== -->
+<section id="s9">
+<h2><span class="icon">⑨</span>B+树深入</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">"为什么数据库用B+树"是面试<strong>最高频追问链</strong>的起点,必须理解B树与B+树的差异、磁盘I/O原理。</p>
+
+<details>
+<summary>为什么数据库使用B+树作为索引? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>B+树被选为数据库索引结构的原因:</p>
+<ol>
+<li><strong>适合磁盘I/O</strong>:B+树非叶子节点只存键值和指针,一个节点可存更多键值,树更"矮胖",层数少(通常3-4层),磁盘I/O次数少。</li>
+<li><strong>支持范围查询</strong>:叶子节点通过双向链表连接,范围查询只需定位起点,然后沿链表顺序遍历即可。</li>
+<li><strong>查询稳定</strong>:所有数据都在叶子节点,每次查询都要走到叶子,查询时间稳定(不像B树可能很快也可能很慢)。</li>
+<li><strong>顺序访问快</strong>:叶子链表有序,适合ORDER BY、GROUP BY等操作。</li>
+<li><strong>空间利用率高</strong>:非叶子节点不存数据,能容纳更多索引项,减少了树的层数。</li>
+</ol>
+<blockquote>总结:B+树"矮胖"减少磁盘I/O,叶子链表支持范围查询,查询稳定。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>B树和B+树有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>B树(B-Tree)</th><th>B+树(B+ Tree)</th></tr>
+<tr><td>非叶子节点存储</td><td>键值<strong>+</strong>数据</td><td>仅键值<strong>+</strong>指针</td></tr>
+<tr><td>数据位置</td><td>所有节点都可能存数据</td><td>仅叶子节点存数据</td></tr>
+<tr><td>叶子节点链表</td><td>无链表</td><td>有双向链表连接</td></tr>
+<tr><td>范围查询</td><td>需中序遍历整棵树</td><td>定位起点后沿链表遍历</td></tr>
+<tr><td>查询稳定性</td><td>不稳定(根节点可能命中)</td><td>稳定(都到叶子节点)</td></tr>
+<tr><td>单节点键值数</td><td>较少(存了数据)</td><td>较多(不存数据)</td></tr>
+<tr><td>树高度</td><td>较高</td><td>较矮</td></tr>
+</table>
+<pre><code><span class="cmt">B树结构:           B+树结构:</                    
+[10|20|数据]        [10|20|30]        <span class="cmt">非叶子:仅键值</span>
+ /  |   \           /   |    \
+[5] [15] [25]      5→10  15→20  25→30 → NULL  <span class="cmt">叶子:数据+链表</span></code></pre>
+<blockquote>核心区别:B+树非叶子节点不存数据(更矮),叶子节点有链表(范围查询快)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>为什么B+树适合磁盘存储? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>理解B+树适合磁盘,需要先理解磁盘I/O特点:</p>
+<ol>
+<li><strong>磁盘I/O是瓶颈</strong>:磁盘读写比内存慢10万倍以上。数据库性能瓶颈在于磁盘I/O次数。</li>
+<li><strong>磁盘按页读取</strong>:磁盘读取以页(Page,默认4KB/16KB)为单位,读取一个字节和读取一个页的代价相同。</li>
+<li><strong>局部性原理</strong>:读取一个数据时,附近的数据也会被预读。因此一个页内的数据越多越好。</li>
+</ol>
+<p><strong>B+树如何优化磁盘I/O</strong>:</p>
+<ul>
+<li>非叶子节点只存键值+指针,不存数据 → 一个16KB的页能存上千个键值 → 树非常"矮胖"。</li>
+<li>3-4层B+树即可管理千万级数据 → 查找一条记录只需3-4次磁盘I/O。</li>
+<li>叶子节点链表 → 范围查询时顺序I/O,比随机I/O快得多。</li>
+</ul>
+<p><strong>对比二叉树/红黑树</strong>:</p>
+<ul>
+<li>二叉树每个节点最多2个子节点 → 树高O(log₂n),100万数据需20层 → 20次磁盘I/O。</li>
+<li>B+树每个节点有上百个子节点 → 树高O(log_m n),m=几百 → 1000万数据仅3-4层 → 3-4次磁盘I/O。</li>
+</ul>
+<blockquote>核心:B+树"矮胖"特性大幅减少了磁盘I/O次数,这是它适合磁盘的根本原因。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>为什么不用二叉搜索树/红黑树/AVL树做索引? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>二叉搜索树(包括红黑树、AVL树)不适合做数据库索引的原因:</p>
+<ol>
+<li><strong>树太高</strong>:二叉树每个节点最多2个子节点。对于n个元素,高度为O(log₂n)。100万数据需约20层,1000万需约23层 → 每层一次磁盘I/O → 20+次I/O。</li>
+<li><strong>磁盘I/O次数多</strong>:二叉树一个节点存一个键值,树高 → I/O次数多 → 性能差。</li>
+<li><strong>有序插入退化为链表</strong>:二叉搜索树在有序插入(如自增ID)时退化为链表,查询变为O(n)。红黑树虽自平衡,但高度仍是log₂n。</li>
+</ol>
+<p><strong>B+树的优势</strong>:</p>
+<ul>
+<li>多路(m路)搜索树,一个节点存m-1个键值,高度仅为O(log_m n)。</li>
+<li>当m=200+时,3-4层即可管理千万级数据 → I/O次数极少。</li>
+</ul>
+<table>
+<tr><th>数据结构</th><th>树高(100万数据)</th><th>磁盘I/O次数</th></tr>
+<tr><td>二叉搜索树</td><td>~20</td><td>~20</td></tr>
+<tr><td>红黑树</td><td>~20</td><td>~20</td></tr>
+<tr><td>B树(100路)</td><td>~3</td><td>~3</td></tr>
+<tr><td>B+树(100路)</td><td>~3</td><td>~3(且范围查询快)</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>B+树的叶子节点为什么用双向链表? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ul>
+<li><strong>范围查询</strong>:叶子链表使得范围查询(如 WHERE id BETWEEN 100 AND 200)只需定位到id=100的叶子节点,然后沿链表向右遍历到id=200即可,无需重新从根遍历。</li>
+<li><strong>双向</strong>:支持正向(ORDER BY ASC)和反向(ORDER BY DESC)遍历,不需额外排序。</li>
+<li><strong>顺序I/O</strong>:链表遍历是顺序读取,比随机I/O快数倍。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>B+树的页分裂和页合并是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>页分裂(Page Split)</strong>:当一个叶子节点(页)已满,再插入新数据时,需要将当前页<strong>一分为二</strong>,这会导致:</p>
+<ul>
+<li>数据移动开销</li>
+<li>父节点增加一个指针(可能级联分裂)</li>
+<li><strong>顺序插入</strong>(自增主键)时分裂极少;随机插入(UUID)时频繁分裂</li>
+</ul>
+<p><strong>页合并(Page Merge)</strong>:当删除数据导致页利用率过低时,相邻页合并为一个页。</p>
+<blockquote>这就是自增主键优于UUID的原因:自增主键顺序写入,几乎不分裂;UUID随机写入,频繁分裂,性能差。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>B+树一个节点为什么通常是16KB? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>InnoDB默认页大小16KB。设计原因:</p>
+<ul>
+<li>操作系统页大小通常4KB,16KB是4个OS页,对齐友好。</li>
+<li>16KB非叶子节点(仅键值+指针,假设主键8字节+指针6字节=14字节)可存 16384/14 ≈ 1170个键值。</li>
+<li>叶子节点(存完整行数据,假设每行1KB)可存16行。</li>
+<li>3层B+树:1170 × 1170 × 16 ≈ 2189万行 → 3层管理2000万+数据,只需3次磁盘I/O。</li>
+</ul>
+<pre><code><span class="cmt">B+树容量估算(InnoDB, 16KB页大小):</span>
+  非叶子节点: ~1170 keys/page
+  叶子节点:   ~16 rows/page (假设1KB/行)
+  
+  3层B+树: 1170 × 1170 × 16 ≈ 2189万 行  ✓
+  4层B+树: 1170 × 1170 × 1170 × 16 ≈ 250亿 行</code></pre>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S10 索引进阶 ==================== -->
+<section id="s10">
+<h2><span class="icon">⑩</span>索引进阶</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">联合索引最左匹配、覆盖索引、回表、索引失效是面试高频实操题。</p>
+
+<details>
+<summary>什么是联合索引?为什么有最左匹配原则? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>联合索引(Composite Index)</strong>:在多个列上创建的索引,如 idx(a, b, c)。</p>
+<p><strong>最左匹配原则</strong>:联合索引中的列<strong>从左到右</strong>依次匹配,遇到范围查询(>, <, BETWEEN, LIKE)则停止匹配后续列。</p>
+<p>联合索引 idx(a, b, c) 的底层B+树排序规则:先按a排序,a相同再按b排序,b相同再按c排序。</p>
+<table>
+<tr><th>查询条件</th><th>是否走索引</th><th>说明</th></tr>
+<tr><td>WHERE a=1</td><td>✓</td><td>用到a</td></tr>
+<tr><td>WHERE a=1 AND b=2</td><td>✓</td><td>用到a,b</td></tr>
+<tr><td>WHERE a=1 AND b=2 AND c=3</td><td>✓</td><td>用到a,b,c</td></tr>
+<tr><td>WHERE b=2</td><td>✗</td><td>跳过a,索引失效</td></tr>
+<tr><td>WHERE b=2 AND c=3</td><td>✗</td><td>跳过a,索引失效</td></tr>
+<tr><td>WHERE a=1 AND c=3</td><td>部分✓</td><td>用到a,c不走索引(中间缺b)</td></tr>
+<tr><td>WHERE a>1 AND b=2</td><td>部分✓</td><td>a走范围后,b不能走索引</td></tr>
+<tr><td>WHERE a=1 AND b>2 AND c=3</td><td>部分✓</td><td>a,b走索引,c不走(b是范围)</td></tr>
+</table>
+<blockquote>原因:B+树按从左到右的列顺序排列。跳过左列,后面的列在B+树中无序,无法利用索引的二分查找特性。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是覆盖索引?为什么能避免回表? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>覆盖索引(Covering Index)</strong>:一个索引包含了查询所需的<strong>所有列</strong>,因此无需回表(不需要到聚簇索引中取数据),直接从索引即可获得结果。</p>
+<pre><code><span class="cmt">-- 假设有联合索引 idx(name, age)</span>
+
+<span class="cmt">-- 需要回表:</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> name = <span class="str">'张三'</span>;
+<span class="cmt">-- 因为SELECT *,索引中没有所有列,需要回表取完整数据</span>
+
+<span class="cmt">-- 覆盖索引(无需回表):</span>
+<span class="kw">SELECT</span> name, age <span class="kw">FROM</span> student <span class="kw">WHERE</span> name = <span class="str">'张三'</span>;
+<span class="cmt">-- 索引idx(name,age)包含了name和age,直接从索引取结果</span>
+<span class="cmt">-- Extra列显示: Using index</span></code></pre>
+<p><strong>覆盖索引优势</strong>:</p>
+<ul>
+<li>避免回表:减少一次磁盘I/O</li>
+<li>减少I/O:索引比完整行小,读取量更少</li>
+</ul>
+<blockquote>判断:EXPLAIN中Extra列显示"Using index"即表示使用了覆盖索引。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是索引下推(Index Condition Pushdown, ICP)? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>索引下推(ICP)</strong>:MySQL 5.6引入的优化。在存储引擎层利用索引中已有字段进行过滤,减少回表次数。</p>
+<p><strong>没有ICP时</strong>:</p>
+<ol>
+<li>存储引擎根据联合索引找到满足第一个条件的记录</li>
+<li>回表取完整行数据</li>
+<li>Server层再过滤剩余条件</li>
+</ol>
+<p><strong>有ICP时</strong>:</p>
+<ol>
+<li>存储引擎根据联合索引找到记录</li>
+<li>在索引上直接用剩余条件过滤(不用回表)</li>
+<li>仅对满足所有条件的记录回表</li>
+</ol>
+<pre><code><span class="cmt">-- 联合索引 idx(name, age)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> t <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'张%'</span> <span class="kw">AND</span> age = <span class="num">20</span>;
+
+<span class="cmt">-- 无ICP: 先用name='张%'找到100行 → 全部回表 → Server层过滤age=20 → 结果5行</span>
+<span class="cmt">--         回表100次</span>
+
+<span class="cmt">-- 有ICP:  先用name='张%'找到100行 → 索引上直接过滤age=20 → 仅5行回表</span>
+<span class="cmt">--         回表5次</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>什么情况下索引会失效? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>索引失效的常见场景:</p>
+<ol>
+<li><strong>违背最左前缀法则</strong>:联合索引跳过最左列。</li>
+<li><strong>LIKE以%开头</strong>:<code>LIKE '%abc'</code> → 无法利用索引有序性,全表扫描。<code>LIKE 'abc%'</code>可以。</li>
+<li><strong>对索引列使用函数或表达式</strong>:<code>WHERE YEAR(date_col) = 2024</code> → 索引失效。应改为 <code>WHERE date_col >= '2024-01-01' AND date_col < '2025-01-01'</code>。</li>
+<li><strong>隐式类型转换</strong>:字符串列用数字查询,如 <code>WHERE phone = 13800138000</code>(phone是varchar),MySQL会做隐式转换导致索引失效。应加引号 <code>WHERE phone = '13800138000'</code>。</li>
+<li><strong>OR条件中有一侧无索引</strong>:<code>WHERE a=1 OR b=2</code>,如果b无索引,则整个查询放弃索引。</li>
+<li><strong>不等于(!=, <>)</strong>:不等条件通常无法利用索引(范围太广)。</li>
+<li><strong>IS NOT NULL / NOT IN</strong>:通常不走索引。</li>
+<li><strong>范围条件后的列</strong>:联合索引中范围查询后,后续列索引失效。</li>
+<li><strong>使用ORDER BY但与索引顺序不一致</strong>。</li>
+<li><strong>索引列参与运算</strong>:<code>WHERE age + 1 = 20</code> → 失效。应改为 <code>WHERE age = 19</code>。</li>
+</ol>
+<pre><code><span class="cmt">-- 索引失效的例子</span>
+<span class="kw">WHERE</span> <span class="fn">LEFT</span>(name, <span class="num">1</span>) = <span class="str">'张'</span>   <span class="cmt">-- 函数,失效</span>
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%三'</span>       <span class="cmt">-- %开头,失效</span>
+<span class="kw">WHERE</span> age + <span class="num">1</span> = <span class="num">20</span>        <span class="cmt">-- 运算,失效</span>
+<span class="kw">WHERE</span> phone = <span class="num">13800138000</span> <span class="cmt">-- 隐式转换,失效(phone是varchar)</span>
+
+<span class="cmt">-- 正确写法</span>
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'张%'</span>       <span class="cmt">-- 可走索引</span>
+<span class="kw">WHERE</span> age = <span class="num">19</span>            <span class="cmt">-- 等值,走索引</span>
+<span class="kw">WHERE</span> phone = <span class="str">'13800138000'</span> <span class="cmt">-- 加引号,走索引</span></code></pre>
+<blockquote>核心:只要索引列被"加工"(函数、运算、类型转换)或查询模式无法利用索引有序性,索引就失效。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>如何判断一条查询是否使用了索引?EXPLAIN关键字段怎么读? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>使用 <code>EXPLAIN</code> 查看执行计划,关键字段:</p>
+<table>
+<tr><th>字段</th><th>含义</th><th>关注点</th></tr>
+<tr><td>type</td><td>访问类型</td><td>从好到差:system > const > eq_ref > ref > range > index > ALL</td></tr>
+<tr><td>key</td><td>实际使用的索引</td><td>NULL表示没走索引</td></tr>
+<tr><td>key_len</td><td>使用的索引长度</td><td>判断联合索引用了几列</td></tr>
+<tr><td>rows</td><td>预估扫描行数</td><td>越少越好</td></tr>
+<tr><td>Extra</td><td>额外信息</td><td>Using index(覆盖索引)、Using filesort(额外排序)、Using temporary(临时表)</td></tr>
+</table>
+<p><strong>type类型说明</strong>:</p>
+<ul>
+<li><strong>const</strong>:主键或唯一索引等值查询,最多匹配1行</li>
+<li><strong>eq_ref</strong>:JOIN时被驱动表使用主键/唯一索引,最多匹配1行</li>
+<li><strong>ref</strong>:普通索引等值查询</li>
+<li><strong>range</strong>:索引范围扫描(BETWEEN, >, <, IN)</li>
+<li><strong>index</strong>:全索引扫描(遍历整棵索引树,但不用回表)</li>
+<li><strong>ALL</strong>:全表扫描(最差)</li>
+</ul>
+<blockquote>优化目标:type至少达到range级别,Extra不出现Using filesort和Using temporary。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>如何选择哪些列建索引?索引设计原则有哪些? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<ol>
+<li><strong>查询频繁的列</strong>:WHERE、JOIN、ORDER BY、GROUP BY中出现的列。</li>
+<li><strong>区分度高的列</strong>:选择性(不同值/总行数)越接近1越好。性别(2种)不适合,身份证号(几乎每行不同)适合。</li>
+<li><strong>不频繁修改的列</strong>:经常更新的列建索引,写开销大。</li>
+<li><strong>联合索引优于多个单列索引</strong>:多个单列索引只能用一个,联合索引可同时覆盖多列。</li>
+<li><strong>覆盖索引优先</strong>:将查询需要的列都放入索引,避免回表。</li>
+<li><strong>避免在低区分度列上单独建索引</strong>:如性别、状态等只有几个值的列。</li>
+</ol>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S11 事务与ACID ==================== -->
+<section id="s11">
+<h2><span class="icon">⑪</span>事务与ACID</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">事务和ACID是面试必考点,多份真实面经将其列为核心考察点。</p>
+
+<details>
+<summary>什么是事务?事务的ACID特性分别是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>事务(Transaction)</strong>:数据库操作的最小逻辑执行单位,由一条或多条SQL组成,这些操作<strong>要么全部成功,要么全部失败回滚</strong>,是一个不可分割的工作单位。</p>
+<p><strong>ACID四大特性</strong>:</p>
+<table>
+<tr><th>特性</th><th>含义</th><th>实现机制</th><th>解决的问题</th></tr>
+<tr><td><strong>A</strong>tomicity(原子性)</td><td>事务中操作要么全做,要么全不做</td><td>Undo Log(回滚日志)</td><td>事务失败时回滚</td></tr>
+<tr><td><strong>C</strong>onsistency(一致性)</td><td>事务执行前后数据保持合法、完整、一致</td><td>由A+I+D共同保证</td><td>数据正确性</td></tr>
+<tr><td><strong>I</strong>solation(隔离性)</td><td>并发事务之间互不干扰</td><td>MVCC + 锁</td><td>并发问题</td></tr>
+<tr><td><strong>D</strong>urability(持久性)</td><td>事务提交后数据永久保存</td><td>Redo Log(重做日志)</td><td>崩溃不丢数据</td></tr>
+</table>
+<pre><code><span class="cmt">-- 经典转账事务</span>
+<span class="kw">BEGIN</span>;
+<span class="kw">UPDATE</span> account <span class="kw">SET</span> balance = balance - <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;  <span class="cmt">-- A扣100</span>
+<span class="kw">UPDATE</span> account <span class="kw">SET</span> balance = balance + <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">2</span>;  <span class="cmt">-- B加100</span>
+<span class="kw">COMMIT</span>;  <span class="cmt">-- 或 ROLLBACK</span>
+
+<span class="cmt">-- A(原子性): 两条要么全成功要么全回滚</span>
+<span class="cmt">-- C(一致性): A+B总余额不变</span>
+<span class="cmt">-- I(隔离性): 并发时不会看到中间状态</span>
+<span class="cmt">-- D(持久性): COMMIT后断电也不丢</span></code></pre>
+<blockquote>关键:一致性是最终目标,由原子性、隔离性、持久性共同保障。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>ACID四大特性分别如何实现? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>特性</th><th>实现机制</th><th>详细说明</th></tr>
+<tr><td>原子性(A)</td><td>Undo Log</td><td>事务修改前,先将旧值写入Undo Log。若事务失败,利用Undo Log回滚到修改前状态。</td></tr>
+<tr><td>一致性(C)</td><td>A+I+D共同保证</td><td>一致性是约束(如外键、触发器、CHECK约束),由其他三个特性保障。事务前后数据满足所有约束。</td></tr>
+<tr><td>隔离性(I)</td><td>锁 + MVCC</td><td>写-写冲突用锁解决,读-写冲突用MVCC解决(多版本快照)。</td></tr>
+<tr><td>持久性(D)</td><td>Redo Log</td><td>事务修改时,先将变更写入Redo Log并刷盘。数据页可以延迟刷盘,崩溃后用Redo Log恢复。</td></tr>
+</table>
+<blockquote>记忆:Undo保原子,Redo保持久,锁+MVCC保隔离,三者合保一致。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>事务的并发问题有哪些?脏读、不可重复读、幻读分别是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>问题</th><th>定义</th><th>关注点</th><th>示例</th></tr>
+<tr><td>脏读(Dirty Read)</td><td>读到其他事务<strong>未提交</strong>的数据</td><td>未提交</td><td>T1修改数据未提交,T2读到修改后的值;T1回滚 → T2读到了"脏"数据</td></tr>
+<tr><td>不可重复读(Non-repeatable Read)</td><td>同一事务内两次读<strong>同一行</strong>结果不同</td><td>行值变化</td><td>T1读A=100;T2提交修改A=200;T1再读A=200 → 两次读不同</td></tr>
+<tr><td>幻读(Phantom Read)</td><td>同一事务内两次查询<strong>行数</strong>不同</td><td>行数变化</td><td>T1查询到3行;T2插入1行并提交;T1再查询到4行 → 出现"幻影"行</td></tr>
+</table>
+<p><strong>不可重复读 vs 幻读</strong>:</p>
+<ul>
+<li><strong>不可重复读</strong>:针对<strong>同一行数据被修改</strong>(UPDATE),关注的是<strong>值的变化</strong>。</li>
+<li><strong>幻读</strong>:针对<strong>行数变化</strong>(INSERT/DELETE),关注的是<strong>记录条数变化</strong>。</li>
+</ul>
+<blockquote>核心区别:不可重复读是"同一行值变了",幻读是"行数变了(多了或少了行)"。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是丢失修改?如何避免? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>丢失修改(Lost Update)</strong>:两个事务同时读取同一数据并修改,后提交的事务覆盖了先提交事务的修改,导致先提交的修改"丢失"。</p>
+<pre><code><span class="cmt">-- 丢失修改场景</span>
+T1: 读A=100 → 修改A=A+50=150 → 提交
+T2: 读A=100 → 修改A=A+30=130 → 提交  <span class="cmt">-- T2基于旧值100计算,覆盖了T1的结果</span>
+<span class="cmt">-- 最终A=130,T1的+50丢失了</span></code></pre>
+<p><strong>避免方法</strong>:</p>
+<ul>
+<li>加锁:SELECT ... FOR UPDATE(悲观锁)</li>
+<li>乐观锁:版本号/CAS机制</li>
+<li>提高隔离级别到Serializable</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>事务有哪些隔离级别?分别解决了什么问题? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>SQL标准定义了四种隔离级别,从低到高:</p>
+<table>
+<tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th><th>性能</th></tr>
+<tr><td>Read Uncommitted(读未提交)</td><td>可能</td><td>可能</td><td>可能</td><td>最高</td></tr>
+<tr><td>Read Committed(读已提交)</td><td>不可能</td><td>可能</td><td>可能</td><td>高</td></tr>
+<tr><td>Repeatable Read(可重复读)</td><td>不可能</td><td>不可能</td><td>可能</td><td>中</td></tr>
+<tr><td>Serializable(串行化)</td><td>不可能</td><td>不可能</td><td>不可能</td><td>最低</td></tr>
+</table>
+<p><strong>各级别解决的问题</strong>:</p>
+<ul>
+<li><strong>Read Uncommitted</strong>:最低级别,什么都解决不了。几乎没有数据库使用。</li>
+<li><strong>Read Committed</strong>:解决脏读(只读已提交数据)。Oracle/PostgreSQL默认。</li>
+<li><strong>Repeatable Read</strong>:解决脏读+不可重复读。MySQL InnoDB默认。InnoDB在此级别还通过Next-Key Lock部分解决幻读。</li>
+<li><strong>Serializable</strong>:解决所有并发问题,但事务串行执行,性能最差。</li>
+</ul>
+<blockquote>记忆:读未提交(都不解决)→读已提交(解决脏读)→可重复读(解决不可重复读)→串行化(解决幻读)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>MySQL默认的隔离级别是什么?为什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>MySQL InnoDB默认隔离级别是<strong>Repeatable Read(RR,可重复读)</strong>。</p>
+<p><strong>为什么选RR</strong>:</p>
+<ul>
+<li><strong>数据一致性</strong>:RR解决了脏读和不可重复读,同一事务内多次读取结果一致。</li>
+<li><strong>InnoDB增强</strong>:InnoDB在RR级别通过Next-Key Lock(间隙锁+记录锁)部分解决了幻读问题,比标准SQL更强。</li>
+<li><strong>性能与一致性平衡</strong>:比Serializable性能好,比Read Committed一致性强。</li>
+</ul>
+<p><strong>对比其他数据库</strong>:Oracle、PostgreSQL默认Read Committed(RC)。</p>
+</div>
+</details>
+
+<details>
+<summary>事务为什么需要隔离?不隔离会有什么后果? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>多个事务并发执行时,如果不隔离,会产生以下问题:</p>
+<ol>
+<li><strong>脏读</strong>:读到其他事务未提交的数据,可能被回滚 → 数据错误。</li>
+<li><strong>不可重复读</strong>:同一事务内读取同一数据结果不同 → 破坏一致性。</li>
+<li><strong>幻读</strong>:同一事务内查询行数变化 → 影响统计/判断。</li>
+<li><strong>丢失修改</strong>:后提交的事务覆盖前者的修改 → 数据丢失。</li>
+</ol>
+<p><strong>根本原因</strong>:并发事务交叉执行,一个事务的中间状态可能被另一个事务看到。</p>
+<p><strong>隔离的目的</strong>:让每个事务感觉自己是"独占"数据库的,不受其他事务干扰,保证数据一致性。</p>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S12 并发控制与隔离级别 ==================== -->
+<section id="s12">
+<h2><span class="icon">⑫</span>并发控制与隔离级别</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">深入理解并发控制机制,包括锁的类型、封锁协议、死锁处理。</p>
+
+<details>
+<summary>什么是封锁?基本的封锁类型有哪些? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>封锁(Locking)</strong>:事务在对数据操作前,先对其加锁,操作完成后释放锁,以实现并发控制。</p>
+<p>两种基本锁类型:</p>
+<table>
+<tr><th>锁类型</th><th>又称</th><th>兼容性</th><th>用途</th></tr>
+<tr><td>共享锁(S锁/Share Lock)</td><td>读锁</td><td>S与S兼容(可同时读)</td><td>读操作加S锁</td></tr>
+<tr><td>排他锁(X锁/Exclusive Lock)</td><td>写锁</td><td>X与任何锁互斥</td><td>写操作加X锁</td></tr>
+</table>
+<p><strong>兼容矩阵</strong>:</p>
+<table>
+<tr><th></th><th>S锁</th><th>X锁</th></tr>
+<tr><td>S锁</td><td>✓ 兼容</td><td>✗ 互斥</td></tr>
+<tr><td>X锁</td><td>✗ 互斥</td><td>✗ 互斥</td></tr>
+</table>
+<blockquote>核心:读读共享(S-S兼容),读写互斥,写写互斥。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是意向锁?为什么要引入意向锁? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>意向锁(Intention Lock)</strong>:表级锁,用于表示事务将来要对表中的行加什么类型的锁。</p>
+<p>两种意向锁:</p>
+<ul>
+<li><strong>意向共享锁(IS)</strong>:事务打算对行加S锁前,先对表加IS锁。</li>
+<li><strong>意向排他锁(IX)</strong>:事务打算对行加X锁前,先对表加IX锁。</li>
+</ul>
+<p><strong>为什么需要意向锁</strong>:</p>
+<p>没有意向锁时,事务A要给某行加X锁,事务B要给整表加表锁(如加表S锁)。B需要检查表中每一行是否有X锁 → 效率极低(逐行检查)。</p>
+<p>有意向锁时,事务A给行加X锁前,先给表加IX锁。事务B要加表S锁时,只需检查表是否有IX锁 → IS与IX互斥 → 发现IX锁即可阻塞 → O(1)判断。</p>
+<table>
+<tr><th></th><th>IS</th><th>IX</th><th>S</th><th>X</th></tr>
+<tr><td>IS</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>IX</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+<tr><td>S</td><td>✓</td><td>✗</td><td>✓</td><td>✗</td></tr>
+<tr><td>X</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr>
+</table>
+<blockquote>核心:意向锁是表级锁,目的是让"加表锁"时快速判断"是否有行锁",避免逐行检查。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>InnoDB行锁有哪些类型?Record Lock、Gap Lock、Next-Key Lock分别是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>InnoDB行锁的三种算法:</p>
+<table>
+<tr><th>锁类型</th><th>锁定范围</th><th>作用</th></tr>
+<tr><td>Record Lock(记录锁)</td><td>锁定索引上的<strong>一条记录</strong></td><td>防止其他事务修改/删除该记录</td></tr>
+<tr><td>Gap Lock(间隙锁)</td><td>锁定索引记录之间的<strong>间隙</strong>(不含记录本身)</td><td>防止其他事务在间隙中INSERT → 解决幻读</td></tr>
+<tr><td>Next-Key Lock</td><td>Record Lock + Gap Lock = 锁定<strong>记录+左侧间隙</strong></td><td>同时防修改和防插入</td></tr>
+</table>
+<pre><code><span class="cmt">-- 假设索引上有记录: 10, 15, 20, 25</span>
+<span class="cmt">-- 间隙: (-∞,10), (10,15), (15,20), (20,25), (25,+∞)</span>
+
+<span class="cmt">-- Record Lock: 锁定id=15这条记录</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> t <span class="kw">WHERE</span> id = <span class="num">15</span> <span class="kw">FOR UPDATE</span>;
+
+<span class="cmt">-- Gap Lock: 锁定(10,15)间隙,防止插入id=11,12,13,14</span>
+<span class="cmt">-- (在RR级别,等值查询未命中记录时退化成Gap Lock)</span>
+
+<span class="cmt">-- Next-Key Lock: 锁定(10,15] 即(10,15)间隙+15记录</span>
+<span class="cmt">-- (RR级别下范围查询默认使用Next-Key Lock)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> t <span class="kw">WHERE</span> id > <span class="num">10</span> <span class="kw">AND</span> id <= <span class="num">15</span> <span class="kw">FOR UPDATE</span>;</code></pre>
+<blockquote>核心:Next-Key Lock = Record Lock + Gap Lock,在RR级别下通过锁定"记录+间隙"来防止幻读。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>InnoDB行锁是基于什么实现的?没有索引会怎样? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>InnoDB行锁是基于索引实现的</strong>。InnoDB的行锁是加在索引上的,不是加在数据行上的。</p>
+<p><strong>没有索引时</strong>:</p>
+<ul>
+<li>如果UPDATE/DELETE的WHERE条件没有走索引,InnoDB无法在索引上加行锁。</li>
+<li>此时InnoDB会<strong>退化为表锁</strong>(给所有行加锁,相当于锁全表)。</li>
+<li>这会导致严重的并发性能问题。</li>
+</ul>
+<blockquote>关键:InnoDB行锁基于索引,无索引时退化为表锁。所以WHERE条件必须走索引才能实现行级锁。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是两段封锁协议(2PL)?有什么作用? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>两段封锁协议(Two-Phase Locking, 2PL)</strong>:事务分两个阶段加锁和释放锁:</p>
+<ol>
+<li><strong>扩展阶段(加锁阶段)</strong>:事务只能加锁,不能解锁。可以加新锁,但不能释放任何锁。</li>
+<li><strong>收缩阶段(解锁阶段)</strong>:事务只能解锁,不能加锁。可以释放锁,但不能加任何新锁。</li>
+</ol>
+<p><strong>作用</strong>:遵循2PL协议可以保证事务<strong>可串行化</strong>(Serializable)。</p>
+<p><strong>严格2PL</strong>:在2PL基础上,所有X锁在事务COMMIT后才释放 → 保证可串行化 + 避免级联回滚。</p>
+<blockquote>记忆:2PL = 先加完所有锁(扩展),再释放所有锁(收缩)。严格2PL在提交时才释放X锁。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是死锁?死锁产生的条件是什么?如何处理? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>死锁(Deadlock)</strong>:两个或多个事务互相持有对方需要的锁,形成循环等待,都无法继续执行。</p>
+<p><strong>死锁四个必要条件</strong>:</p>
+<ol>
+<li><strong>互斥</strong>:一个资源每次只能被一个事务占用</li>
+<li><strong>占有且等待</strong>:事务已占有至少一个资源,同时等待获取其他资源</li>
+<li><strong>不可剥夺</strong>:已获得的资源在未使用完前不能被强制剥夺</li>
+<li><strong>循环等待</strong>:多个事务形成头尾相接的循环等待关系</li>
+</ol>
+<p><strong>InnoDB死锁处理</strong>:</p>
+<ul>
+<li>InnoDB有<strong>死锁检测机制</strong>(wait-for graph),检测到死锁后会自动<strong>回滚代价较小的事务</strong>,让另一个事务继续执行。错误码:1213。</li>
+<li><strong>预防死锁的方法</strong>:保持锁顺序一致(所有事务按相同顺序加锁);控制事务大小,缩短持锁时间;WHERE条件走索引(避免退化为表锁);使用较低隔离级别。</li>
+<li><strong>排查死锁</strong>:<code>SHOW ENGINE INNODB STATUS</code> 查看最近一次死锁信息。</li>
+</ul>
+<blockquote>关键:InnoDB自动检测并回滚死锁中的一个事务。预防:统一加锁顺序、缩短事务、走索引。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是乐观锁和悲观锁?有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>悲观锁(Pessimistic)</th><th>乐观锁(Optimistic)</th></tr>
+<tr><td>思想</td><td>假设冲突一定发生,先加锁再操作</td><td>假设冲突很少,不加锁,提交时检查</td></tr>
+<tr><td>实现</td><td>SELECT ... FOR UPDATE</td><td>版本号(version)或CAS</td></tr>
+<tr><td>适用场景</td><td>写多读少、冲突频繁</td><td>读多写少、冲突较少</td></tr>
+<tr><td>性能</td><td>有锁开销,但冲突时不需要重试</td><td>无锁开销,冲突时需重试</td></tr>
+</table>
+<pre><code><span class="cmt">-- 悲观锁</span>
+<span class="kw">BEGIN</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> goods <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">FOR UPDATE</span>; <span class="cmt">-- 加X锁</span>
+<span class="kw">UPDATE</span> goods <span class="kw">SET</span> stock=stock-<span class="num">1</span> <span class="kw">WHERE</span> id=<span class="num">1</span>;
+<span class="kw">COMMIT</span>;
+
+<span class="cmt">-- 乐观锁(版本号法)</span>
+<span class="kw">SELECT</span> stock, version <span class="kw">FROM</span> goods <span class="kw">WHERE</span> id=<span class="num">1</span>; <span class="cmt">-- 读到 stock=10, version=3</span>
+<span class="kw">UPDATE</span> goods <span class="kw">SET</span> stock=stock-<span class="num">1</span>, version=version+<span class="num">1</span>
+  <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">AND</span> version=<span class="num">3</span>; <span class="cmt">-- 提交时检查version</span>
+<span class="cmt">-- 如果受影响行数=0,说明已被其他事务修改,需要重试</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>什么是多粒度封锁? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>多粒度封锁(Multiple Granularity Locking)</strong>:允许事务同时在不同粒度(表级、行级)上加锁,通过<strong>意向锁</strong>协调。</p>
+<p>锁粒度层次:数据库 → 表 → 页 → 行。</p>
+<p>多粒度封锁协议:事务要加细粒度锁(行锁)前,先加粗粒度的意向锁(表级IS/IX)。这样粗粒度加锁时可以快速判断是否有细粒度锁冲突。</p>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S13 MVCC ==================== -->
+<section id="s13">
+<h2><span class="icon">⑬</span>MVCC(多版本并发控制)</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">MVCC是数据库并发控制的核心机制,面试中经常从"什么是MVCC"一路追问到Read View可见性判断。</p>
+
+<details>
+<summary>什么是MVCC?它的核心思想是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>MVCC(Multi-Version Concurrency Control,多版本并发控制)</strong>:通过维护数据的多个历史版本,使得读操作不需要加锁就能读到一致的数据快照,从而实现读写不冲突。</p>
+<p><strong>核心思想</strong>:当一个事务读取数据时,看到的不是最新数据,而是事务开始时刻的"数据快照"。写操作生成新版本,读操作读旧版本,互不阻塞。</p>
+<p><strong>解决的问题</strong>:读写冲突。传统方案中读操作需要加锁等待写操作完成,MVCC让读操作读旧版本快照,不需要等待。</p>
+<table>
+<tr><th>对比项</th><th>传统锁机制</th><th>MVCC</th></tr>
+<tr><td>读-写关系</td><td>互斥(读等写完成)</td><td>不冲突(读旧版本)</td></tr>
+<tr><td>并发性能</td><td>较低</td><td>较高</td></tr>
+<tr><td>适用</td><td>写-写冲突</td><td>读-写冲突</td></tr>
+</table>
+<blockquote>关键:MVCC让读不加锁、写不阻塞读,通过"多版本"实现读写并发。写-写冲突仍需锁。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>MVCC的核心组件有哪些? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>InnoDB的MVCC依赖以下组件:</p>
+<ol>
+<li><strong>隐藏列</strong>:每行数据有三个隐藏列:
+  <ul>
+  <li><code>DB_TRX_ID</code>(6字节):最后修改该行的事务ID。</li>
+  <li><code>DB_ROLL_PTR</code>(7字节):回滚指针,指向Undo Log中该行的上一个版本。</li>
+  <li><code>DB_ROW_ID</code>(6字节):无主键时自动生成的隐藏主键。</li>
+  </ul>
+</li>
+<li><strong>Undo Log(回滚日志)</strong>:保存数据的历史版本。每次修改时,旧版本写入Undo Log,通过回滚指针串成版本链。</li>
+<li><strong>Read View(读视图)</strong>:事务执行SELECT时生成的快照,包含当前活跃(未提交)事务ID列表。用于判断哪个版本对当前事务可见。</li>
+</ol>
+<pre><code><span class="cmt">-- 版本链示例:</span>
+当前行: name='王五', trx_id=300, roll_ptr → Undo版本2
+Undo版本2: name='李四', trx_id=200, roll_ptr → Undo版本1
+Undo版本1: name='张三', trx_id=100, roll_ptr → NULL
+
+<span class="cmt">-- 通过roll_ptr串成版本链,MVCC从链上找到可见版本</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>Read View是什么?可见性判断规则是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>Read View</strong>:事务执行快照读时生成的一致性读视图,包含生成时刻所有活跃(未提交)事务的ID列表。</p>
+<p>Read View的关键字段:</p>
+<ul>
+<li><code>m_ids</code>:生成Read View时当前活跃(未提交)事务ID列表。</li>
+<li><code>min_trx_id</code>(up_limit_id):m_ids中的最小值。</li>
+<li><code>max_trx_id</code>(low_limit_id):生成Read View时系统应分配给下一个事务的ID(即最大事务ID+1)。</li>
+<li><code>creator_trx_id</code>:当前事务的ID。</li>
+</ul>
+<p><strong>可见性判断规则</strong>(对版本链上每个版本的 trx_id 判断):</p>
+<ol>
+<li>若 trx_id <code>=</code> creator_trx_id → <strong>可见</strong>(自己修改的)。</li>
+<li>若 trx_id <code>&lt;</code> min_trx_id → <strong>可见</strong>(该版本在Read View生成前已提交)。</li>
+<li>若 trx_id <code>&gt;=</code> max_trx_id → <strong>不可见</strong>(该版本在Read View生成后才开启)。</li>
+<li>若 min_trx_id <code>&le;</code> trx_id <code>&lt;</code> max_trx_id:
+  <ul>
+  <li>若 trx_id <code>在</code> m_ids 中 → <strong>不可见</strong>(生成Read View时该事务还未提交)。</li>
+  <li>若 trx_id <code>不在</code> m_ids 中 → <strong>可见</strong>(该事务已提交)。</li>
+  </ul>
+</li>
+</ol>
+<p>若当前版本不可见,沿 <code>roll_ptr</code> 找上一个版本,继续判断,直到找到可见版本或版本链结束。</p>
+<blockquote>简化记忆:trx_id比自己小且在min以下的→可见(已提交);在活跃列表中的→不可见(未提交);比自己大的→不可见(后创建)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>快照读和当前读有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>快照读(Snapshot Read)</th><th>当前读(Current Read)</th></tr>
+<tr><td>读取数据</td><td>读历史版本快照</td><td>读最新已提交数据</td></tr>
+<tr><td>是否加锁</td><td>不加锁</td><td>加锁(共享锁/排他锁)</td></tr>
+<tr><td>使用MVCC</td><td>是</td><td>否</td></tr>
+<tr><td>SQL语句</td><td>普通SELECT</td><td>SELECT...FOR UPDATE / SELECT...LOCK IN SHARE MODE / UPDATE / DELETE / INSERT</td></tr>
+</table>
+<pre><code><span class="cmt">-- 快照读:读Undo Log中的历史版本,不加锁</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> id = <span class="num">1</span>;
+
+<span class="cmt">-- 当前读:读最新数据,加锁</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> id = <span class="num">1</span> <span class="kw">FOR UPDATE</span>;       <span class="cmt">-- 加X锁</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> id = <span class="num">1</span> <span class="kw">LOCK IN SHARE MODE</span>; <span class="cmt">-- 加S锁</span>
+<span class="kw">UPDATE</span> student <span class="kw">SET</span> name=<span class="str">'李四'</span> <span class="kw">WHERE</span> id=<span class="num">1</span>;           <span class="cmt">-- 当前读+加X锁</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>RC和RR隔离级别下,MVCC的Read View生成时机有什么不同? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>隔离级别</th><th>Read View生成时机</th><th>效果</th></tr>
+<tr><td>Read Committed(RC)</td><td>每次SELECT都生成新的Read View</td><td>每次查询看到最新已提交数据 → 不可重复读</td></tr>
+<tr><td>Repeatable Read(RR)</td><td>事务第一次SELECT时生成,之后复用</td><td>整个事务期间看到同一快照 → 可重复读</td></tr>
+</table>
+<pre><code><span class="cmt">-- RC: 每次SELECT生成新Read View</span>
+T1: SELECT ...;  <span class="cmt">-- Read View 1, 看到此时已提交数据</span>
+    (T2提交了修改)
+T1: SELECT ...;  <span class="cmt">-- Read View 2, 看到T2的修改 → 不可重复读!</span>
+
+<span class="cmt">-- RR: 只在第一次SELECT生成Read View</span>
+T1: SELECT ...;  <span class="cmt">-- Read View 1, 之后复用</span>
+    (T2提交了修改)
+T1: SELECT ...;  <span class="cmt">-- 仍用 Read View 1, 看不到T2的修改 → 可重复读!</span></code></pre>
+<blockquote>核心区别:RC每次查询生成新Read View(所以能看到最新提交);RR只在首次查询生成(所以整个事务看到一致的快照)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>MVCC如何解决并发读?为什么读操作不加锁? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>MVCC解决并发读的核心机制</strong>:</p>
+<ol>
+<li>每行数据维护多个历史版本(通过Undo Log版本链)。</li>
+<li>读操作(快照读)根据Read View找到对当前事务可见的版本,不加锁。</li>
+<li>写操作生成新版本,不修改旧版本,因此读操作读旧版本不受写操作影响。</li>
+</ol>
+<p><strong>为什么读不加锁</strong>:</p>
+<ul>
+<li>读操作读的是历史版本快照,写操作写的是新版本,两者操作不同数据 → 不冲突。</li>
+<li>不需要等待写操作提交或回滚 → 提高并发性能。</li>
+</ul>
+<blockquote>本质:MVCC通过"读写分离到不同版本"实现读不加锁。读旧版本,写新版本,互不干扰。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>MVCC能完全解决幻读吗? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>MVCC不能完全解决幻读</strong>,但InnoDB在RR级别下通过MVCC + Next-Key Lock组合来尽量解决:</p>
+<ul>
+<li><strong>快照读(普通SELECT)</strong>:通过MVCC读一致性快照,同一事务内多次查询结果一致 → 不会幻读。</li>
+<li><strong>当前读(SELECT FOR UPDATE / UPDATE / DELETE)</strong>:通过Next-Key Lock锁定间隙,防止其他事务INSERT → 防止幻读。</li>
+</ul>
+<p>但仍有特殊情况:</p>
+<ul>
+<li>事务中先快照读,后当前读,可能看到不同的行数(因为当前读读最新数据)。</li>
+<li>这属于"幻读"的一种表现,InnoDB无法完全避免。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>MVCC和锁的区别是什么?它们如何配合? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>MVCC</th><th>锁</th></tr>
+<tr><td>解决冲突</td><td>读-写冲突</td><td>写-写冲突</td></tr>
+<tr><td>机制</td><td>多版本快照</td><td>互斥访问</td></tr>
+<tr><td>读操作</td><td>不加锁(快照读)</td><td>加锁(当前读)</td></tr>
+<tr><td>写操作</td><td>生成新版本</td><td>加X锁</td></tr>
+</table>
+<p><strong>配合方式</strong>:快照读用MVCC(不加锁),当前读和写操作用锁。两者结合实现高效的并发控制。</p>
+</div>
+</details>
+
+<details>
+<summary>MVCC有什么优缺点? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>优点</strong>:</p>
+<ul>
+<li>读写不冲突,提高并发性能。</li>
+<li>读操作不加锁,减少锁竞争。</li>
+<li>实现非阻塞读。</li>
+</ul>
+<p><strong>缺点</strong>:</p>
+<ul>
+<li>需要维护多版本,增加存储空间(Undo Log)。</li>
+<li>旧版本需要被 purge 线程定期清理,增加管理开销。</li>
+<li>长事务会导致大量旧版本无法回收,影响性能。</li>
+</ul>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S14 锁机制 ==================== -->
+<section id="s14">
+<h2><span class="icon">⑭</span>锁机制总结</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">锁是数据库并发控制的底层机制,系统性地掌握锁的分类、粒度和兼容性。</p>
+
+<details>
+<summary>数据库锁有哪些分类维度? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>分类维度</th><th>类型</th><th>说明</th></tr>
+<tr><td>粒度</td><td>表锁、行锁、页锁</td><td>表锁粒度大开销小,行锁粒度小开销大</td></tr>
+<tr><td>模式</td><td>共享锁(S/读锁)、排他锁(X/写锁)</td><td>S-S兼容,其余互斥</td></tr>
+<tr><td>意向</td><td>意向共享(IS)、意向排他(IX)</td><td>表级,配合行锁使用</td></tr>
+<tr><td>算法</td><td>Record Lock、Gap Lock、Next-Key Lock</td><td>InnoDB行锁的三种算法</td></tr>
+<tr><td>态度</td><td>乐观锁、悲观锁</td><td>是否假设冲突</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>表锁和行锁有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>表锁(Table Lock)</th><th>行锁(Row Lock)</th></tr>
+<tr><td>粒度</td><td>整张表</td><td>单行/多行</td></tr>
+<tr><td>开销</td><td>小(只需加一次锁)</td><td>大(每行加锁)</td></tr>
+<tr><td>并发度</td><td>低(锁整表)</td><td>高(只锁相关行)</td></tr>
+<tr><td>死锁</td><td>不会(一次锁全表)</td><td>可能</td></tr>
+<tr><td>存储引擎</td><td>MyISAM(只有表锁)</td><td>InnoDB(行锁+表锁)</td></tr>
+</table>
+<blockquote>关键:表锁开销小但并发低,行锁开销大但并发高。InnoDB同时支持行锁和表锁。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>InnoDB和MyISAM的锁有什么区别? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>InnoDB</th><th>MyISAM</th></tr>
+<tr><td>锁粒度</td><td>行锁 + 表锁</td><td>仅表锁</td></tr>
+<tr><td>读操作</td><td>不加锁(快照读) / 加S锁(当前读)</td><td>加表读锁(S)</td></tr>
+<tr><td>写操作</td><td>加行X锁</td><td>加表写锁(X)</td></tr>
+<tr><td>读写并发</td><td>高(行锁+MVCC)</td><td>低(读写互斥)</td></tr>
+<tr><td>死锁</td><td>可能</td><td>不会</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是死锁检测?InnoDB如何检测死锁? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>InnoDB使用<strong>wait-for graph(等待图)</strong>算法检测死锁:</p>
+<ol>
+<li>构建事务等待图:节点是事务,边是"等待对方释放锁"的关系。</li>
+<li>如果图中存在<strong>环</strong>,则存在死锁。</li>
+<li>InnoDB检测到环后,选择回滚<strong>undo量较小</strong>(代价最低)的事务,打破环。</li>
+</ol>
+<p>死锁检测是自动的,默认开启(<code>innodb_deadlock_detect=ON</code>)。</p>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S15 日志与恢复 ==================== -->
+<section id="s15">
+<h2><span class="icon">⑮</span>日志与恢复</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">WAL、Undo/Redo、Checkpoint、崩溃恢复是数据库内部原理的重要考点。</p>
+
+<details>
+<summary>什么是Undo Log和Redo Log?它们有什么区别? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>Undo Log(回滚日志)</th><th>Redo Log(重做日志)</th></tr>
+<tr><td>作用</td><td>记录修改前的旧值,用于<strong>回滚</strong></td><td>记录修改后的新值,用于<strong>重做</strong></td></tr>
+<tr><td>保证特性</td><td>原子性(A)</td><td>持久性(D)</td></tr>
+<tr><td>记录内容</td><td>逻辑操作的反向操作(旧值)</td><td>物理页的修改(新值)</td></tr>
+<tr><td>写入时机</td><td>修改数据前先写Undo Log</td><td>修改数据时同步写Redo Log</td></tr>
+<tr><td>其他用途</td><td>MVCC版本链(快照读)</td><td>崩溃恢复</td></tr>
+<tr><td>存放位置</td><td>Undo表空间(回滚段)</td><td>Redo Log文件</td></tr>
+</table>
+<blockquote>核心:Undo保原子(回滚用),Redo保持久(崩溃恢复重做)。Undo记旧值,Redo记新值。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是WAL(Write-Ahead Logging)?为什么需要WAL? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>WAL(Write-Ahead Logging,预写式日志)</strong>:在修改数据页之前,先将变更日志写入日志文件(Redo Log),然后再修改内存中的数据页,数据页延迟刷盘。</p>
+<p><strong>为什么需要WAL</strong>:</p>
+<ol>
+<li><strong>持久性</strong>:即使数据页未刷盘就崩溃,可通过Redo Log重做,保证已提交事务不丢失。</li>
+<li><strong>性能</strong>:日志是顺序写(追加),数据页是随机写。顺序写远快于随机写,先写日志再延迟刷数据页,大幅提升写入吞吐量。</li>
+<li><strong>崩溃恢复</strong>:WAL记录了所有修改历史,崩溃后可以精确恢复。</li>
+</ol>
+<pre><code><span class="cmt">-- WAL工作流程:</span>
+1. 事务修改数据 → 先写Redo Log(顺序写,快) → 再修改Buffer Pool中的数据页(内存)
+2. COMMIT → 确保Redo Log刷盘(数据页可以不刷盘)
+3. 后台线程异步将Buffer Pool脏页刷盘(随机写,慢)
+
+<span class="cmt">-- 崩溃后:</span>
+<span class="cmt">-- Redo Log已刷盘 → 重做已提交事务 → 数据恢复</span>
+<span class="cmt">-- Undo Log → 回滚未提交事务</span></code></pre>
+<blockquote>核心:WAL = 先写日志(顺序IO)再改数据页(延迟随机IO)。保证持久性 + 提升写入性能。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>数据库崩溃之后怎么恢复? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>数据库崩溃恢复遵循<strong>ARIES算法</strong>(Algorithm for Recovery and Isolation Exploiting Semantics),分三个阶段:</p>
+<ol>
+<li><strong>分析阶段(Analysis)</strong>:
+  <ul>
+  <li>从最近的Checkpoint开始扫描Redo Log。</li>
+  <li>重建脏页表(哪些页被修改过但未刷盘)和事务表(哪些事务未提交)。</li>
+  <li>确定恢复的起始LSN(Log Sequence Number)。</li>
+  </ul>
+</li>
+<li><strong>重做阶段(Redo)</strong>:
+  <ul>
+  <li>从分析阶段确定的起始LSN开始,按顺序重放所有Redo Log记录。</li>
+  <li>将所有已提交(和部分未提交)的事务修改重新应用到数据页。</li>
+  <li>保证已提交事务的持久性。</li>
+  <li>注意:Redo是幂等的(重复执行结果相同)。</li>
+  </ul>
+</li>
+<li><strong>撤销阶段(Undo)</strong>:
+  <ul>
+  <li>根据Undo Log,逆序回滚所有未提交的事务。</li>
+  <li>保证原子性(未提交事务不留痕迹)。</li>
+  </ul>
+</li>
+</ol>
+<blockquote>口诀:崩溃恢复 = 分析(确定范围)→ Redo(重做已提交)→ Undo(回滚未提交)。先Redo后Undo。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是Checkpoint?它的作用是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>Checkpoint(检查点)</strong>:将Buffer Pool中的脏页(修改过但未刷盘的数据页)强制刷新到磁盘的操作。</p>
+<p><strong>作用</strong>:</p>
+<ol>
+<li><strong>缩短崩溃恢复时间</strong>:恢复时只需从最近Checkpoint的LSN开始重做Redo Log,之前的已经刷盘了。</li>
+<li><strong>回收日志空间</strong>:Checkpoint之前的Redo Log可以被覆盖回收。</li>
+<li><strong>保证数据落盘</strong>:定期将内存数据持久化到磁盘。</li>
+</ol>
+<p><strong>Checkpoint类型</strong>:</p>
+<ul>
+<li><strong>Sharp Checkpoint</strong>:将所有脏页刷盘(数据库关闭时)。</li>
+<li><strong>Fuzzy Checkpoint</strong>:只刷部分脏页(运行时,InnoDB默认)。</li>
+</ul>
+<blockquote>关键:Checkpoint不是清空WAL,而是确定恢复起点(之前的已落盘,之后的需重做)。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>innodb_flush_log_at_trx_commit参数的三个值分别是什么含义? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>该参数控制Redo Log刷盘策略:</p>
+<table>
+<tr><th>值</th><th>COMMIT时行为</th><th>断电安全性</th><th>性能</th></tr>
+<tr><td>1(默认)</td><td>写Redo Log + fsync刷盘</td><td>最安全,最多丢1个事务</td><td>最低</td></tr>
+<tr><td>2</td><td>写Redo Log到OS Page Cache,不fsync</td><td>OS不崩溃则安全,断电丢全部</td><td>较高</td></tr>
+<tr><td>0</td><td>不写,后台线程每秒刷一次</td><td>最多丢1秒数据</td><td>最高</td></tr>
+</table>
+<blockquote>关键:value=1最安全(每次提交都刷盘),value=0性能最高但可能丢数据。生产环境推荐1。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>为什么Commit后数据不一定安全(落盘)? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>COMMIT成功只意味着<strong>Redo Log已刷盘</strong>(当 innodb_flush_log_at_trx_commit=1 时),但数据页本身可能还在Buffer Pool中(脏页),尚未刷盘。</p>
+<ul>
+<li>如果 innodb_flush_log_at_trx_commit=1:Redo Log已落盘,崩溃后可通过Redo重做恢复 → 安全。</li>
+<li>如果 innodb_flush_log_at_trx_commit=0或2:Redo Log可能未落盘 → 断电可能丢失。</li>
+</ul>
+<blockquote>核心:COMMIT保证的是Redo Log落盘(当参数=1时),不是数据页落盘。数据页延迟刷盘是正常的,崩溃后用Redo恢复。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>Redo Log是物理日志还是逻辑日志? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>Redo Log是物理日志</strong>:记录的是数据页的物理修改(哪个页、哪个偏移、改成了什么),而不是逻辑SQL操作。</p>
+<p>对比:</p>
+<ul>
+<li><strong>物理日志(Redo Log)</strong>:"页号100,偏移量20,旧值ABC,新值XYZ" → 记录物理位置变更。</li>
+<li><strong>逻辑日志(如Binlog)</strong>:"UPDATE t SET name='XYZ' WHERE id=1" → 记录SQL语句或行变更。</li>
+</ul>
+<p>物理日志恢复更简单(直接覆盖页),逻辑日志恢复需要重放SQL(可能依赖上下文)。</p>
+</div>
+</details>
+
+<details>
+<summary>数据库可能发生哪些故障?分别如何恢复? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>故障类型</th><th>原因</th><th>恢复方法</th></tr>
+<tr><td>事务故障</td><td>事务内部错误(如死锁、约束违反)</td><td>Undo Log回滚该事务</td></tr>
+<tr><td>系统故障(软故障)</td><td>断电、OS崩溃(内存数据丢失,磁盘数据不丢)</td><td>Redo重做已提交+Undo回滚未提交</td></tr>
+<tr><td>介质故障(硬故障)</td><td>磁盘损坏</td><td>用备份+日志重做恢复</td></tr>
+<tr><td>计算机病毒</td><td>恶意破坏</td><td>用备份恢复+日志重做</td></tr>
+</table>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S16 查询优化 ==================== -->
+<section id="s16">
+<h2><span class="icon">⑯</span>查询优化</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">SQL执行过程、执行计划、连接算法、优化原则是面试实战能力的体现。</p>
+
+<details>
+<summary>SQL执行的大致过程是什么? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>一条SQL从客户端到返回结果,经过MySQL架构的各层:</p>
+<pre><code>客户端
+  → 连接器(认证、管理连接)
+    → 查询缓存(MySQL 8.0已移除)
+      → 分析器(词法分析、语法分析 → 解析树)
+        → 优化器(生成执行计划,选择索引/JOIN顺序)
+          → 执行器(调用存储引擎接口)
+            → 存储引擎(InnoDB: Buffer Pool/B+树索引)
+              → 返回结果</code></pre>
+<ol>
+<li><strong>连接器</strong>:验证用户名密码,管理连接(长连接/短连接)。</li>
+<li><strong>查询缓存</strong>:MySQL 8.0已移除(命中率低,维护成本高)。</li>
+<li><strong>分析器</strong>:词法分析(识别关键字)、语法分析(检查语法正确性),生成解析树。</li>
+<li><strong>优化器</strong>:基于成本选择执行计划(选择哪个索引、JOIN顺序、JOIN算法)。</li>
+<li><strong>执行器</strong>:根据执行计划,调用存储引擎API执行,返回结果集。</li>
+</ol>
+<blockquote>关键:分析器负责"语法对不对",优化器负责"怎么执行最优",执行器负责"执行"。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是执行计划?如何优化SQL? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>执行计划(Execution Plan)</strong>:优化器为SQL生成的执行方案,包括用哪个索引、JOIN顺序、扫描方式等。通过 <code>EXPLAIN</code> 查看。</p>
+<p><strong>SQL优化原则</strong>:</p>
+<ol>
+<li><strong>避免SELECT *</strong>:只查需要的列,可能触发覆盖索引。</li>
+<li><strong>避免隐式类型转换</strong>:字符串列查询加引号。</li>
+<li><strong>避免对索引列使用函数/运算</strong>:<code>WHERE YEAR(date)=2024</code> → 改为范围查询。</li>
+<li><strong>避免LIKE '%xxx'</strong>:以%开头索引失效。</li>
+<li><strong>利用覆盖索引</strong>:将查询列加入索引,避免回表。</li>
+<li><strong>优化分页</strong>:深度分页用覆盖索引+延迟关联。</li>
+<li><strong>减少JOIN</strong>:合理拆分查询,小表驱动大表。</li>
+<li><strong>定期分析慢查询日志</strong>:找出慢SQL优化。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>深度分页如何优化? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>问题</strong>: <code>LIMIT 1000000, 10</code> 需要扫描100万+10行再丢弃前100万行,极慢。</p>
+<p><strong>方案1:覆盖索引+延迟关联</strong></p>
+<pre><code><span class="cmt">-- 原始(慢): 需要回表100万次</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> orders <span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="num">1000000</span>, <span class="num">10</span>;
+
+<span class="cmt">-- 优化: 先用覆盖索引查出id,再关联取完整行</span>
+<span class="kw">SELECT</span> t.* <span class="kw">FROM</span> orders t
+<span class="kw">INNER JOIN</span> (
+  <span class="kw">SELECT</span> id <span class="kw">FROM</span> orders <span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="num">1000000</span>, <span class="num">10</span>
+) tmp <span class="kw">ON</span> t.id = tmp.id;
+<span class="cmt">-- 子查询只用索引(覆盖索引),不回表;外层只回表10次</span></code></pre>
+<p><strong>方案2:游标/记住上一页最大ID</strong></p>
+<pre><code><span class="cmt">-- 记住上一页最后一条的id,下一页从该id之后查</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> orders <span class="kw">WHERE</span> id > <span class="num">1000000</span> <span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="num">10</span>;
+<span class="cmt">-- 直接定位,无需扫描跳过前100万行</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>JOIN有哪些算法? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<table>
+<tr><th>算法</th><th>原理</th><th>时间复杂度</th><th>适用场景</th></tr>
+<tr><td>Simple Nested-Loop Join(SNLJ)</td><td>驱动表每行遍历被驱动表</td><td>O(N×M)</td><td>几乎不用</td></tr>
+<tr><td>Index Nested-Loop Join(INLJ)</td><td>被驱动表有索引,利用索引查找</td><td>O(N×logM)</td><td>被驱动表有索引(OLTP常见)</td></tr>
+<tr><td>Block Nested-Loop Join(BNLJ)</td><td>驱动表分批放入Join Buffer,减少被驱动表扫描次数</td><td>O(N×M/buffer_size)</td><td>被驱动表无索引</td></tr>
+<tr><td>Hash Join</td><td>被驱动表建Hash表,驱动表探测</td><td>O(N+M)</td><td>MySQL 8.0新增,等值连接无索引</td></tr>
+</table>
+<blockquote>关键:被驱动表有索引用INLJ(高效),无索引用BNLJ或Hash Join。优化器自动选择。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是查询优化器?它如何工作? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>查询优化器(Query Optimizer)</strong>:数据库中负责为SQL生成最优执行计划的组件。</p>
+<p><strong>工作方式</strong>:</p>
+<ol>
+<li>解析SQL生成逻辑执行计划。</li>
+<li>基于<strong>成本估算</strong>(Cost-Based Optimization, CBO):估算不同执行方案的成本(I/O次数、CPU开销),选择成本最低的。</li>
+<li>考虑因素:索引可用性、表大小、JOIN顺序、JOIN算法、统计信息。</li>
+</ol>
+<p><strong>优化类型</strong>:</p>
+<ul>
+<li><strong>基于规则(Rule-Based)</strong>:按预设规则变换SQL。</li>
+<li><strong>基于成本(Cost-Based, CBO)</strong>:估算成本选最优(现代数据库主流)。</li>
+</ul>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S17 数据库内部结构 ==================== -->
+<section id="s17">
+<h2><span class="icon">⑰</span>数据库内部结构</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">Buffer Pool、Page、磁盘I/O是理解数据库底层运行机制的基础。</p>
+
+<details>
+<summary>什么是Buffer Pool?它的作用是什么? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>Buffer Pool(缓冲池)</strong>:InnoDB在内存中分配的一块区域,用于缓存数据页和索引页,减少磁盘I/O。</p>
+<p><strong>工作原理</strong>:</p>
+<ul>
+<li>读操作:先查Buffer Pool,命中则直接返回;未命中则从磁盘读取整页到Buffer Pool。</li>
+<li>写操作:修改Buffer Pool中的数据页(变成脏页),后台线程异步刷盘。</li>
+</ul>
+<p><strong>管理算法</strong>:改良版LRU(LRU链表分为young区(热数据)和old区(冷数据),防止全表扫描污染热数据)。</p>
+<p><strong>命中率</strong>:命中率 = (1 - 物理读次数 / 总读次数) × 100%。生产环境一般 > 99%。</p>
+<blockquote>核心:Buffer Pool用内存缓存磁盘页,减少磁盘I/O。写操作先改内存(脏页),异步刷盘。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>什么是Page(页)?数据库为什么按页组织数据? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p><strong>Page(页)</strong>:InnoDB管理存储空间的基本单位,默认16KB。</p>
+<p>页类型:数据页、索引页、Undo页、系统页等。</p>
+<p><strong>为什么按页组织</strong>:</p>
+<ol>
+<li><strong>磁盘I/O效率</strong>:磁盘以块为单位读取,按页(16KB)读取一次获取多条记录,减少I/O次数。</li>
+<li><strong>空间管理</strong>:以页为单位分配/回收空间,简单高效。</li>
+<li><strong>缓冲管理</strong>:Buffer Pool以页为单位缓存,命中率高。</li>
+<li><strong>B+树节点</strong>:B+树每个节点就是一个页,一个页存多个键值,树更矮。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>Buffer Pool的LRU算法有什么改良? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>传统LRU问题:全表扫描会将大量冷数据加载到Buffer Pool,挤出热点数据(缓冲池污染)。</p>
+<p><strong>InnoDB改良:midpoint insertion strategy(中点插入策略)</strong>:</p>
+<ul>
+<li>LRU链表分为 <strong>young区(5/8)</strong> 和 <strong>old区(3/8)</strong>。</li>
+<li>新读入的页插入<strong>old区头部</strong>(不是young区头部)。</li>
+<li>只有当页在old区停留超过 <code>innodb_old_blocks_time</code>(默认1秒)后再次被访问,才提升到young区。</li>
+<li>全表扫描的冷数据只进入old区,不会污染young区的热数据。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>MySQL的整体架构是怎样的? <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<p>MySQL采用分层架构:</p>
+<pre><code>┌─────────────────────────────────┐
+│         客户端 / 连接器          │  ← 认证、连接管理
+├─────────────────────────────────┤
+│        Server 层(通用)          │
+│  ┌───────────┐ ┌──────────┐     │
+│  │ 查询缓存  │ │ 分析器    │     │  ← 词法/语法分析
+│  │ (8.0移除) │ │           │     │
+│  └───────────┘ └──────────┘     │
+│  ┌──────────────────────────┐   │
+│  │       优化器              │   │  ← 生成执行计划
+│  └──────────────────────────┘   │
+│  ┌──────────────────────────┐   │
+│  │       执行器              │   │  ← 调用存储引擎
+│  └──────────────────────────┘   │
+├─────────────────────────────────┤
+│      存储引擎层(可插拔)          │  ← InnoDB/MyISAM
+│  Buffer Pool | B+树 | 锁 | 日志 │
+└─────────────────────────────────┘</code></pre>
+<p>Server层跨所有存储引擎共享;存储引擎层负责数据的实际存储和读写,不同引擎实现不同。</p>
+</div>
+</details>
+
+<details>
+<summary>CHAR和VARCHAR有什么区别? <span class="tag tag-base">基础</span></summary>
+<div class="answer">
+<table>
+<tr><th>对比项</th><th>CHAR(n)</th><th>VARCHAR(n)</th></tr>
+<tr><td>存储方式</td><td>定长,不足n补空格</td><td>变长,按实际长度+1-2字节长度前缀</td></tr>
+<tr><td>存储空间</td><td>固定n字节</td><td>实际长度+1~2字节</td></tr>
+<tr><td>n含义</td><td>字符数</td><td>最大字符数</td></tr>
+<tr><td>适用</td><td>长度固定(如性别、状态码)</td><td>长度不定(如姓名、地址)</td></tr>
+<tr><td>性能</td><td>稍高(无长度解析)</td><td>稍低(需解析长度)</td></tr>
+</table>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S18 场景题 ==================== -->
+<section id="s18">
+<h2><span class="icon">⑱</span>场景题</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">真实面试中的实战场景题,包括SQL实战、索引设计、事务并发、查询优化。</p>
+
+<details>
+<summary>【SQL实战】查询每门课程成绩最高的学生信息 <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<pre><code><span class="cmt">-- 方案1: 窗口函数(MySQL 8.0+, 推荐)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> s.*, c.cname, sc.score,
+    <span class="fn">RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> c.cid <span class="kw">ORDER BY</span> sc.score <span class="kw">DESC</span>) <span class="kw">AS</span> rk
+  <span class="kw">FROM</span> student s
+  <span class="kw">JOIN</span> sc <span class="kw">ON</span> s.sid = sc.sid
+  <span class="kw">JOIN</span> course c <span class="kw">ON</span> sc.cid = c.cid
+) t <span class="kw">WHERE</span> rk = <span class="num">1</span>;
+
+<span class="cmt">-- 方案2: 子查询关联</span>
+<span class="kw">SELECT</span> s.sname, c.cname, sc.score
+<span class="kw">FROM</span> sc
+<span class="kw">JOIN</span> student s <span class="kw">ON</span> sc.sid = s.sid
+<span class="kw">JOIN</span> course c <span class="kw">ON</span> sc.cid = c.cid
+<span class="kw">WHERE</span> sc.score = (
+  <span class="kw">SELECT MAX</span>(score) <span class="kw">FROM</span> sc sc2 <span class="kw">WHERE</span> sc2.cid = sc.cid
+);</code></pre>
+</div>
+</details>
+
+<details>
+<summary>【SQL实战】查询连续登录3天的用户 <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<pre><code><span class="cmt">-- 利用窗口函数+日期差</span>
+<span class="kw">SELECT DISTINCT</span> uid <span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> uid, login_date,
+    <span class="fn">DATE_SUB</span>(login_date, <span class="kw">INTERVAL</span> <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> uid <span class="kw">ORDER BY</span> login_date) <span class="kw">DAY</span>) <span class="kw">AS</span> grp
+  <span class="kw">FROM</span> user_login
+) t
+<span class="kw">GROUP BY</span> uid, grp
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) >= <span class="num">3</span>;
+
+<span class="cmt">-- 原理: 日期减去行号,连续日期会得到相同的grp值</span>
+<span class="cmt">-- 如 1号(行号1)→1-1=0, 2号(行号2)→2-2=0, 3号(行号3)→3-3=0 → 同组</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>【SQL实战】查询各部门薪资Top-3的员工 <span class="tag tag-mid">中频</span></summary>
+<div class="answer">
+<pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> name, dept, salary,
+    <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rk
+  <span class="kw">FROM</span> emp
+) t <span class="kw">WHERE</span> rk <= <span class="num">3</span>;
+
+<span class="cmt">-- 用DENSE_RANK: 并列不跳号,确保Top-3都能取到</span>
+<span class="cmt">-- RANK会跳号(并列后跳过),可能少取</span>
+<span class="cmt">-- ROW_NUMBER不考虑并列,会多取</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>【索引设计】给一个用户表设计索引 <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p>用户表: users(id, name, phone, email, age, city, status, created_at)</p>
+<p><strong>索引设计</strong>:</p>
+<ol>
+<li><code>id</code>: 主键,自增 → 聚簇索引(自动创建)</li>
+<li><code>phone</code>: 唯一索引(登录查询高频) → <code>UNIQUE INDEX idx_phone(phone)</code></li>
+<li><code>email</code>: 唯一索引(登录查询高频) → <code>UNIQUE INDEX idx_email(email)</code></li>
+<li><code>city</code>: 普通索引(按城市筛选) → 但区分度低,考虑作为联合索引的列</li>
+<li><code>status</code>: 不单独建索引(区分度太低,只有几个值)</li>
+<li>联合索引 <code>idx_city_age(city, age)</code>: 如果经常按城市+年龄范围查询</li>
+<li>联合索引 <code>idx_status_created(status, created_at)</code>: 如果按状态+时间查询</li>
+</ol>
+<p><strong>设计原则</strong>:</p>
+<ul>
+<li>查询条件出现在WHERE/JOIN/ORDER BY中的列才建索引</li>
+<li>区分度高的列优先</li>
+<li>联合索引遵循最左匹配,高频查询列放左边</li>
+<li>避免冗余索引(已有(a,b)就不需要单独建(a))</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>【事务场景】高并发下如何防止超卖? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>场景</strong>: 电商秒杀,库存100件,1000人同时下单,如何防止卖出超过100件?</p>
+<p><strong>方案1: 悲观锁</strong></p>
+<pre><code><span class="kw">BEGIN</span>;
+<span class="kw">SELECT</span> stock <span class="kw">FROM</span> goods <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">FOR UPDATE</span>; <span class="cmt">-- 加X锁</span>
+<span class="kw">UPDATE</span> goods <span class="kw">SET</span> stock=stock-<span class="num">1</span> <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">AND</span> stock>0;
+<span class="kw">COMMIT</span>;
+<span class="cmt">-- 简单但并发度低,锁竞争大</span></code></pre>
+<p><strong>方案2: 乐观锁(版本号/CAS)</strong></p>
+<pre><code><span class="kw">SELECT</span> stock, version <span class="kw">FROM</span> goods <span class="kw">WHERE</span> id=<span class="num">1</span>;
+<span class="kw">UPDATE</span> goods <span class="kw">SET</span> stock=stock-<span class="num">1</span>, version=version+<span class="num">1</span>
+  <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">AND</span> stock>0 <span class="kw">AND</span> version=<span class="num">?</span>;
+<span class="cmt">-- 受影响行数=0则重试,并发度高但冲突多需重试</span></code></pre>
+<p><strong>方案3: 条件更新(最简洁)</strong></p>
+<pre><code><span class="kw">UPDATE</span> goods <span class="kw">SET</span> stock=stock-<span class="num">1</span> <span class="kw">WHERE</span> id=<span class="num">1</span> <span class="kw">AND</span> stock>0;
+<span class="cmt">-- 利用 stock>0 条件,更新失败说明无库存,无需加锁</span></code></pre>
+<p><strong>方案4: Redis预扣减 + 异步落库</strong></p>
+<ul>
+<li>Redis原子扣减库存(DECR),成功才允许下单</li>
+<li>异步消息队列写入数据库,削峰填谷</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>【事务场景】转账过程中,扣款成功但加款前断电怎么办? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>答案</strong>: 不会丢数据。通过事务和WAL保证:</p>
+<ol>
+<li><strong>事务未提交</strong>:断电时事务未COMMIT,崩溃恢复时Undo Log会回滚整个事务(扣款也会回滚),保证原子性。</li>
+<li><strong>Redo Log已刷盘</strong>:即使数据页未刷盘,Redo Log在COMMIT时已落盘(参数=1),崩溃后可重做。</li>
+<li><strong>恢复流程</strong>:崩溃后 → Redo重做所有已提交事务 → Undo回滚所有未提交事务 → 数据一致。</li>
+</ol>
+<blockquote>关键:转账是一个事务,要么全成功要么全回滚。断电只是系统故障,Undo+Redo保证恢复后一致。</blockquote>
+</div>
+</details>
+
+<details>
+<summary>【查询优化】一条慢查询如何排查和优化? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<p><strong>排查步骤</strong>:</p>
+<ol>
+<li><strong>开启慢查询日志</strong>:<code>slow_query_log=ON</code>,设置 <code>long_query_time</code>。</li>
+<li><strong>找出慢SQL</strong>:查看慢查询日志,用 <code>mysqldumpslow</code> 分析。</li>
+<li><strong>EXPLAIN分析</strong>:查看执行计划,type是否ALL(全表扫描)、key是否NULL(未走索引)、rows是否过大、Extra是否有Using filesort/temporary。</li>
+<li><strong>针对性优化</strong>:
+  <ul>
+  <li>没走索引 → 添加合适的索引</li>
+  <li>走了索引但慢 → 检查是否索引失效(函数/类型转换/LIKE%等)</li>
+  <li>回表多 → 考虑覆盖索引</li>
+  <li>Using filesort → 优化ORDER BY,利用索引有序性</li>
+  <li>Using temporary → 优化GROUP BY</li>
+  <li>深度分页 → 延迟关联/游标</li>
+  <li>JOIN慢 → 被驱动表加索引</li>
+  </ul>
+</li>
+<li><strong>验证</strong>:优化后再次EXPLAIN确认改善。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>【索引设计】联合索引(a,b,c),以下查询哪些走索引? <span class="tag tag-hot">高频</span></summary>
+<div class="answer">
+<table>
+<tr><th>查询</th><th>走索引?</th><th>用到的列</th></tr>
+<tr><td>WHERE a=1 AND b=2 AND c=3</td><td>✓</td><td>a,b,c</td></tr>
+<tr><td>WHERE a=1 AND b=2</td><td>✓</td><td>a,b</td></tr>
+<tr><td>WHERE a=1</td><td>✓</td><td>a</td></tr>
+<tr><td>WHERE b=2</td><td>✗</td><td>跳过a,失效</td></tr>
+<tr><td>WHERE a=1 AND c=3</td><td>部分✓</td><td>a(c不走,中间缺b)</td></tr>
+<tr><td>WHERE a>1 AND b=2</td><td>部分✓</td><td>a(范围后b不走)</td></tr>
+<tr><td>WHERE a=1 AND b>2 AND c=3</td><td>部分✓</td><td>a,b(b范围后c不走)</td></tr>
+<tr><td>WHERE a=1 AND b=2 ORDER BY c</td><td>✓</td><td>a,b,c(排序也用索引)</td></tr>
+</table>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S19 高频必背 ==================== -->
+<section id="s19">
+<h2><span class="icon">★</span>数据库高频必背</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">面试前必须倒背如流的核心知识点,覆盖最高频考点。</p>
+
+<details>
+<summary>★ ACID四大特性一句话总结</summary>
+<div class="answer">
+<table>
+<tr><th>特性</th><th>一句话</th><th>实现</th></tr>
+<tr><td>A原子性</td><td>要么全做要么全不做</td><td>Undo Log</td></tr>
+<tr><td>C一致性</td><td>事务前后数据合法一致</td><td>A+I+D共同保证</td></tr>
+<tr><td>I隔离性</td><td>并发事务互不干扰</td><td>锁+MVCC</td></tr>
+<tr><td>D持久性</td><td>提交后永久保存</td><td>Redo Log</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>★ 四种隔离级别速记表</summary>
+<div class="answer">
+<table>
+<tr><th>级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th><th>默认</th></tr>
+<tr><td>读未提交(RU)</td><td>√</td><td>√</td><td>√</td><td></td></tr>
+<tr><td>读已提交(RC)</td><td>×</td><td>√</td><td>√</td><td>Oracle/PG</td></tr>
+<tr><td>可重复读(RR)</td><td>×</td><td>×</td><td>√</td><td><strong>MySQL</strong></td></tr>
+<tr><td>串行化(S)</td><td>×</td><td>×</td><td>×</td><td></td></tr>
+</table>
+<p>记忆口诀:级别越高,解决的问题越多,性能越差。MySQL默认RR。</p>
+</div>
+</details>
+
+<details>
+<summary>★ B+树核心优势速记</summary>
+<div class="answer">
+<ol>
+<li>非叶子节点不存数据 → 一个节点存更多键值 → 树矮 → 磁盘I/O少</li>
+<li>叶子节点双向链表 → 范围查询快</li>
+<li>所有数据在叶子 → 查询稳定</li>
+<li>3-4层管理千万级数据 → 3-4次I/O</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>★ 索引失效10种场景速记</summary>
+<div class="answer">
+<ol>
+<li>违背最左前缀(联合索引跳过左列)</li>
+<li>LIKE以%开头(<code>'%abc'</code>)</li>
+<li>索引列加函数(<code>YEAR(date)=2024</code>)</li>
+<li>索引列加运算(<code>age+1=20</code>)</li>
+<li>隐式类型转换(varchar列用数字查)</li>
+<li>OR一侧无索引</li>
+<li>不等于(!=, &lt;&gt;)</li>
+<li>NOT IN / IS NOT NULL</li>
+<li>范围查询后联合索引后续列失效</li>
+<li>ORDER BY与索引顺序不一致</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>★ 范式速记</summary>
+<div class="answer">
+<table>
+<tr><th>范式</th><th>消除</th><th>一句话</th></tr>
+<tr><td>1NF</td><td>属性可再分</td><td>每列原子值</td></tr>
+<tr><td>2NF</td><td>部分函数依赖</td><td>非主属性完全依赖候选键</td></tr>
+<tr><td>3NF</td><td>传递函数依赖</td><td>非主属性不依赖其他非主属性</td></tr>
+<tr><td>BCNF</td><td>主属性对码的依赖</td><td>所有决定因素都是候选键</td></tr>
+</table>
+<p>包含关系:1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF</p>
+</div>
+</details>
+
+<details>
+<summary>★ Undo/Redo一句话区别</summary>
+<div class="answer">
+<ul>
+<li><strong>Undo Log</strong>:记旧值,保原子性(回滚),还用于MVCC版本链。</li>
+<li><strong>Redo Log</strong>:记新值,保持久性(崩溃重做),WAL先写。</li>
+<li><strong>一句话</strong>:Undo回滚(旧值→回到修改前),Redo重做(新值→恢复修改后)。</li>
+</ul>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S20 SQL速查 ==================== -->
+<section id="s20">
+<h2><span class="icon">⌘</span>SQL高频速查</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">面试中高频出现的SQL语法和模式,快速查阅。</p>
+
+<details>
+<summary>SQL逻辑执行顺序速记</summary>
+<div class="answer">
+<pre><code>FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</code></pre>
+<p>关键:WHERE在GROUP BY前(行过滤),HAVING在GROUP BY后(组过滤)。</p>
+</div>
+</details>
+
+<details>
+<summary>JOIN速查</summary>
+<div class="answer">
+<pre><code><span class="kw">INNER JOIN</span>  <span class="cmt">-- 只保留匹配行</span>
+<span class="kw">LEFT JOIN</span>    <span class="cmt">-- 左表全保留,右表无匹配NULL</span>
+<span class="kw">RIGHT JOIN</span>   <span class="cmt">-- 右表全保留,左表无匹配NULL</span>
+<span class="kw">CROSS JOIN</span>   <span class="cmt">-- 笛卡尔积</span>
+<span class="kw">FULL JOIN</span>    <span class="cmt">-- 两表全保留(MySQL不支持,用UNION模拟)</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>窗口函数速查</summary>
+<div class="answer">
+<pre><code><span class="cmt">-- 排名</span>
+<span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> col <span class="kw">ORDER BY</span> col2)  <span class="cmt">-- 连续不跳号</span>
+<span class="fn">RANK</span>()       <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> col <span class="kw">ORDER BY</span> col2)  <span class="cmt">-- 并列跳号</span>
+<span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> col <span class="kw">ORDER BY</span> col2)  <span class="cmt">-- 并列不跳号</span>
+
+<span class="cmt">-- 偏移</span>
+<span class="fn">LAG</span>(col, n)  <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> ...)  <span class="cmt">-- 前n行</span>
+<span class="fn">LEAD</span>(col, n) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> ...) <span class="cmt">-- 后n行</span>
+
+<span class="cmt">-- 累计</span>
+<span class="fn">SUM</span>(col) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> ... <span class="kw">ROWS UNBOUNDED PRECEDING</span>)
+
+<span class="cmt">-- 分组聚合(不合并行)</span>
+<span class="fn">SUM</span>(col) <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> grp)</code></pre>
+</div>
+</details>
+
+<details>
+<summary>聚合函数与GROUP BY速查</summary>
+<div class="answer">
+<pre><code><span class="fn">COUNT</span>(*)         <span class="cmt">-- 行数(含NULL)</span>
+<span class="fn">COUNT</span>(col)        <span class="cmt">-- 非NULL值数</span>
+<span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> col) <span class="cmt">-- 去重计数</span>
+<span class="fn">SUM</span>(col) <span class="fn">AVG</span>(col) <span class="fn">MAX</span>(col) <span class="fn">MIN</span>(col)
+
+<span class="kw">GROUP BY</span> col1, col2  <span class="cmt">-- 按列分组</span>
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">5</span>     <span class="cmt">-- 组级过滤(用聚合函数)</span></code></pre>
+</div>
+</details>
+
+<details>
+<summary>子查询速查</summary>
+<div class="answer">
+<pre><code><span class="cmt">-- 标量子查询</span>
+<span class="kw">WHERE</span> col > (<span class="kw">SELECT AVG</span>(col) <span class="kw">FROM</span> t)
+
+<span class="cmt">-- IN子查询</span>
+<span class="kw">WHERE</span> id <span class="kw">IN</span> (<span class="kw">SELECT</span> id <span class="kw">FROM</span> t2)
+
+<span class="cmt">-- EXISTS(相关子查询)</span>
+<span class="kw">WHERE EXISTS</span>(<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> t2 <span class="kw">WHERE</span> t2.id = t.id)
+
+<span class="cmt">-- 派生表(FROM子查询)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> (<span class="kw">SELECT</span> ... <span class="kw">FROM</span> t) <span class="kw">AS</span> tmp</code></pre>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S21 追问链 ==================== -->
+<section id="s21">
+<h2><span class="icon">↪</span>面试追问链</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">模拟面试官连续追问的完整链条,按顺序准备,确保每一步都能接住。</p>
+
+<details>
+<summary>追问链1:B+树与索引(最高频)</summary>
+<div class="answer">
+<pre><code>Q1: 为什么数据库用B+树做索引?
+  → B+树矮胖减少I/O,叶子链表支持范围查询
+
+Q2: B树和B+树有什么区别?
+  → B+树非叶子不存数据(更矮),叶子有链表(范围查询快)
+
+Q3: 为什么B+树适合磁盘?
+  → 磁盘按页读,B+树一个节点存更多键值,树矮I/O少
+
+Q4: 为什么不用二叉树/红黑树?
+  → 二叉树太高,100万数据20层=20次I/O;B+树3-4层
+
+Q5: 为什么不用Hash索引?
+  → Hash不支持范围查询和排序
+
+Q6: 聚簇索引和非聚簇索引有什么区别?
+  → 聚簇叶子存数据,非聚簇叶子存主键值(需回表)
+
+Q7: 什么是回表?如何避免?
+  → 回表=二级索引查主键→再查聚簇索引。覆盖索引可避免
+
+Q8: 联合索引为什么有最左匹配?
+  → B+树按从左到右排序,跳过左列后续无序
+
+Q9: 什么情况下索引失效?
+  → 最左违背/LIKE%/函数/运算/类型转换/OR不等
+
+Q10: 为什么索引不能无限建立?
+  → 占空间,写操作需维护所有索引(页分裂),优化器选择困难</code></pre>
+</div>
+</details>
+
+<details>
+<summary>追问链2:事务与并发(必考)</summary>
+<div class="answer">
+<pre><code>Q1: 什么是事务?ACID是什么?
+  → 最小执行单位;原子/一致/隔离/持久
+
+Q2: ACID分别如何实现?
+  → Undo保A,锁+MVCC保I,Redo保D,C由三者合保
+
+Q3: 事务为什么需要隔离?
+  → 不隔离会脏读/不可重复读/幻读/丢失修改
+
+Q4: 脏读/不可重复读/幻读有什么区别?
+  → 脏读=未提交,不可重复读=同行值变,幻读=行数变
+
+Q5: 四种隔离级别分别解决什么?
+  → RC解决脏读,RR解决不可重复读,S解决幻读
+
+Q6: MySQL默认隔离级别是什么?
+  → RR(可重复读),InnoDB还用Next-Key Lock部分解决幻读
+
+Q7: 什么是MVCC?
+  → 多版本并发控制,读旧版本快照,读写不冲突
+
+Q8: MVCC如何解决并发读?
+  → 每行多版本(Undo Log链),读操作按Read View找可见版本,不加锁
+
+Q9: RC和RR的Read View生成时机?
+  → RC每次SELECT生成新Read View;RR首次SELECT生成后复用
+
+Q10: 快照读和当前读有什么区别?
+  → 快照读读旧版本不加锁;当前读读最新加锁(FOR UPDATE等)</code></pre>
+</div>
+</details>
+
+<details>
+<summary>追问链3:锁机制</summary>
+<div class="answer">
+<pre><code>Q1: 共享锁和排他锁有什么区别?
+  → S锁读(S-S兼容),X锁写(与所有锁互斥)
+
+Q2: 什么是意向锁?
+  → 表级锁,表示事务要加行锁,避免逐行检查
+
+Q3: InnoDB行锁基于什么实现?
+  → 基于索引,无索引退化为表锁
+
+Q4: Record Lock/Gap Lock/Next-Key Lock?
+  → 记录锁锁行,间隙锁锁间隙,Next-Key=记录+间隙
+
+Q5: 什么是死锁?如何处理?
+  → 循环等待;InnoDB自动检测并回滚代价小的事务
+
+Q6: 如何预防死锁?
+  → 统一加锁顺序,缩短事务,走索引避免表锁</code></pre>
+</div>
+</details>
+
+<details>
+<summary>追问链4:日志与恢复</summary>
+<div class="answer">
+<pre><code>Q1: Undo和Redo有什么区别?
+  → Undo记旧值保原子(回滚),Redo记新值保持久(重做)
+
+Q2: 什么是WAL?
+  → 先写日志再改数据页,顺序写快,保证持久性
+
+Q3: 为什么需要WAL?
+  → 顺序I/O比随机I/O快;保证崩溃可恢复
+
+Q4: 数据库崩溃后怎么恢复?
+  → ARIES:分析→Redo重做已提交→Undo回滚未提交
+
+Q5: Checkpoint的作用?
+  → 刷脏页到磁盘,缩短恢复时间(从Checkpoint开始重做)
+
+Q6: Commit后数据一定落盘了吗?
+  → 不一定,只保证Redo Log落盘(参数=1时),数据页可能还在Buffer Pool</code></pre>
+</div>
+</details>
+
+<details>
+<summary>追问链5:SQL与优化</summary>
+<div class="answer">
+<pre><code>Q1: SQL执行的大致过程?
+  → 连接器→分析器→优化器→执行器→存储引擎
+
+Q2: SELECT的逻辑执行顺序?
+  → FROM→JOIN→WHERE→GROUP BY→HAVING→SELECT→ORDER BY→LIMIT
+
+Q3: WHERE和HAVING的区别?
+  → WHERE行级过滤(GROUP BY前),HAVING组级过滤(后,可用聚合)
+
+Q4: INNER/LEFT/RIGHT JOIN区别?
+  → INNER只匹配,LEFT左全保留,RIGHT右全保留
+
+Q5: 如何看执行计划?
+  → EXPLAIN看type/key/rows/Extra
+
+Q6: 慢查询如何优化?
+  → 慢日志定位→EXPLAIN分析→加索引/覆盖索引/改SQL/优化分页
+
+Q7: 深度分页怎么优化?
+  → 覆盖索引+延迟关联 或 游标(记住上页最大ID)</code></pre>
+</div>
+</details>
+
+</section>
+
+<!-- ==================== S22 速刷清单 ==================== -->
+<section id="s22">
+<h2><span class="icon">✓</span>面试前速刷清单</h2>
+<p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px;">面试前30分钟快速过一遍,确认每个知识点都能说出核心要点。</p>
+
+<div class="checklist">
+<div class="checklist-item">DB/DBMS/DBS的区别(DB=数据,DBMS=管理软件,DBS=完整系统)</div>
+<div class="checklist-item">三级模式(外模式/模式/内模式)与两级映像(逻辑/物理独立性)</div>
+<div class="checklist-item">关系代数五种基本运算:选择σ(行)、投影π(列)、并∪、差−、笛卡尔积×</div>
+<div class="checklist-item">超键⊃候选键(最小超键)⊇主键(选一个);外键引用他表主键</div>
+<div class="checklist-item">三类完整性:实体(主键非空)、参照(外键有效)、用户定义(业务规则)</div>
+<div class="checklist-item">ER三要素:实体=矩形,属性=椭圆,联系=菱形</div>
+<div class="checklist-item">1:1合并,1:N加外键到多端,M:N必须单独建表(联合主键)</div>
+<div class="checklist-item">函数依赖:完全/部分/传递依赖</div>
+<div class="checklist-item">1NF原子值,2NF消除部分依赖,3NF消除传递依赖,BCNF决定因素必须是候选键</div>
+<div class="checklist-item">SQL执行顺序:FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY→LIMIT</div>
+<div class="checklist-item">WHERE行过滤(不能用聚合),HAVING组过滤(能用聚合)</div>
+<div class="checklist-item">INNER/LEFT/RIGHT JOIN区别</div>
+<div class="checklist-item">窗口函数:ROW_NUMBER/RANK/DENSE_RANK区别,LAG/LEAD,累计求和</div>
+<div class="checklist-item">B+树:非叶子不存数据(矮),叶子双向链表(范围查询快),3-4层管千万数据</div>
+<div class="checklist-item">B树vs B+树:B树非叶子存数据(高),B+树不存(矮)+叶子链表</div>
+<div class="checklist-item">为什么不用二叉树(太高20层)/Hash(不支持范围)</div>
+<div class="checklist-item">聚簇索引(叶子存数据,1个)vs非聚簇(存主键值,多个,需回表)</div>
+<div class="checklist-item">回表=二级索引查主键→再查聚簇索引;覆盖索引避免回表</div>
+<div class="checklist-item">联合索引最左匹配:从左到右,范围后停</div>
+<div class="checklist-item">索引失效:最左违背/LIKE%/函数/运算/类型转换/OR不等</div>
+<div class="checklist-item">索引不能无限建:占空间+写维护成本+优化器困难</div>
+<div class="checklist-item">自增ID优于UUID:顺序插入避免页分裂</div>
+<div class="checklist-item">ACID:A=Undo,C=A+I+D,I=锁+MVCC,D=Redo</div>
+<div class="checklist-item">脏读(未提交)/不可重复读(同行值变)/幻读(行数变)</div>
+<div class="checklist-item">四种隔离级别:RU→RC(解决脏读)→RR(解决不可重复读)→S(解决幻读)</div>
+<div class="checklist-item">MySQL默认RR,InnoDB用Next-Key Lock部分解决幻读</div>
+<div class="checklist-item">MVCC:多版本快照,读不加锁,读写不冲突;Read View判断可见性</div>
+<div class="checklist-item">RC每次SELECT生成Read View;RR首次生成后复用</div>
+<div class="checklist-item">快照读(普通SELECT,不加锁)vs当前读(FOR UPDATE等,加锁)</div>
+<div class="checklist-item">S锁(读,兼容)/X锁(写,互斥);意向锁(表级,避免逐行检查)</div>
+<div class="checklist-item">InnoDB行锁基于索引,无索引退化为表锁</div>
+<div class="checklist-item">Record Lock/Gap Lock/Next-Key Lock</div>
+<div class="checklist-item">死锁四条件:互斥/占有等待/不可剥夺/循环等待;InnoDB自动检测回滚</div>
+<div class="checklist-item">Undo(旧值,回滚,保原子)+Redo(新值,重做,保持久)</div>
+<div class="checklist-item">WAL:先写日志(顺序IO)再改数据页(延迟随机IO)</div>
+<div class="checklist-item">崩溃恢复ARIES:分析→Redo(重做已提交)→Undo(回滚未提交)</div>
+<div class="checklist-item">Checkpoint:刷脏页到磁盘,缩短恢复起点</div>
+<div class="checklist-item">COMMIT只保证Redo落盘(参数=1),不保证数据页落盘</div>
+<div class="checklist-item">Buffer Pool:内存缓存页,LRU改良(中点插入防全表扫描污染)</div>
+<div class="checklist-item">SQL执行:连接器→分析器→优化器→执行器→存储引擎</div>
+<div class="checklist-item">EXPLAIN关键:type(ALL最差)/key/rows/Extra(Using index最佳)</div>
+<div class="checklist-item">JOIN算法:SNLJ(不用)/INLJ(有索引)/BNLJ(无索引)/Hash Join(8.0)</div>
+<div class="checklist-item">深度分页优化:覆盖索引+延迟关联 或 游标法</div>
+<div class="checklist-item">超卖防止:悲观锁/乐观锁/条件UPDATE(stock>0)/Redis预扣减</div>
+</div>
+
+</section>
+
+</main>
+
+<button id="backtop" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// 导航高亮
+const navLinks=document.querySelectorAll('nav a');
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-100) cur=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+// 回到顶部显隐
+const btn=document.getElementById('backtop');
+window.addEventListener('scroll',()=>{
+  btn.style.display=window.scrollY>400?'block':'none';
+});
+btn.style.display='none';
+// 导航点击平滑滚动
+navLinks.forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>

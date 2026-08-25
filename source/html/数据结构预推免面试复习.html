@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据结构 · 预推免面试复习问答</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --ink: #1a1a2e;
+    --muted: #6c757d;
+    --border: #e2e8f0;
+    --accent: #3b82f6;
+    --accent-bg: #eff6ff;
+    --tag-basic: #10b981;
+    --tag-hot: #ef4444;
+    --tag-adv: #8b5cf6;
+    --tag-follow: #f59e0b;
+    --code-bg: #f1f5f9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  .topbar {
+    background: var(--accent);
+    color: #fff;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .topbar h1 { font-size: 1.4rem; font-weight: 700; }
+  .topbar p { font-size: 0.82rem; opacity: .85; margin-top: .3rem; }
+  .nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: .5rem 1rem;
+    display: flex;
+    gap: .4rem;
+    overflow-x: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .78rem;
+    padding: .25rem .6rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .nav a:hover { background: var(--accent-bg); color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .chap { margin-bottom: 2rem; }
+  .chap-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: .3rem;
+    margin-bottom: .8rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .chap-title .count { font-size: .75rem; color: var(--muted); font-weight: 400; }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: .6rem;
+    overflow: hidden;
+  }
+  details[open] { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  summary {
+    padding: .7rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 600;
+    font-size: .87rem;
+    user-select: none;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '▶';
+    font-size: .65rem;
+    color: var(--muted);
+    transition: transform .2s;
+  }
+  details[open] summary::before { transform: rotate(90deg); }
+  .tag {
+    font-size: .65rem;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .tag-basic { background: #d1fae5; color: #065f46; }
+  .tag-hot { background: #fee2e2; color: #991b1b; }
+  .tag-adv { background: #ede9fe; color: #5b21b6; }
+  .tag-follow { background: #fef3c7; color: #92400e; }
+  .body {
+    padding: 0 1rem 1rem 1.7rem;
+    font-size: .85rem;
+  }
+  .body h4 {
+    color: var(--accent);
+    font-size: .8rem;
+    margin: .6rem 0 .25rem;
+  }
+  .body h4:first-child { margin-top: 0; }
+  .body p { margin-bottom: .35rem; }
+  .body ul, .body ol { margin: .2rem 0 .4rem 1rem; }
+  .body li { margin-bottom: .15rem; }
+  .body strong { color: var(--ink); }
+  .body code {
+    background: var(--code-bg);
+    color: var(--accent);
+    padding: .08rem .3rem;
+    border-radius: 4px;
+    font-size: .82em;
+    font-family: "Fira Code", "Consolas", monospace;
+  }
+  .code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: .6rem .8rem;
+    border-radius: 6px;
+    margin: .4rem 0;
+    font-family: "Fira Code", "Consolas", monospace;
+    font-size: .78rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-block .kw { color: #c084fc; }
+  .code-block .type { color: #67e8f9; }
+  .code-block .str { color: #fcd34d; }
+  .code-block .com { color: #64748b; }
+  .followup {
+    background: #fffbeb;
+    border-left: 3px solid var(--tag-follow);
+    padding: .4rem .6rem;
+    border-radius: 0 6px 6px 0;
+    margin: .4rem 0;
+    font-size: .82rem;
+  }
+  .followup b { color: #92400e; }
+  .key-point {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    padding: .4rem .6rem;
+    border-radius: 0 6px 6px 0;
+    margin: .4rem 0;
+    font-size: .82rem;
+  }
+  .key-point b { color: var(--accent); }
+  .table { width: 100%; border-collapse: collapse; margin: .4rem 0; font-size: .78rem; }
+  .table th { background: var(--accent-bg); color: var(--accent); padding: .35rem; border: 1px solid var(--border); text-align: left; }
+  .table td { padding: .3rem; border: 1px solid var(--border); }
+  .table tr:nth-child(even) td { background: #fafbfc; }
+  .hot-list { counter-reset: hot; }
+  .hot-list details summary::before { content: ''; }
+  .hot-list .hot-num {
+    counter-increment: hot;
+    background: var(--accent);
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-size: .68rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .hot-list summary::before {
+    content: counter(hot);
+    background: var(--accent);
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-size: .68rem;
+    font-weight: 700;
+    margin-right: .4rem;
+  }
+  details[open] .hot-list summary::before { transform: none; content: counter(hot); }
+  .checklist {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .checklist ul { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    padding: .3rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+  }
+  .checklist li:last-child { border: none; }
+  .checklist li::before {
+    content: '☐';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 600px) {
+    .topbar h1 { font-size: 1.1rem; }
+    .body { padding: 0 .8rem .8rem 1rem; }
+    summary { font-size: .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>数据结构 · 预推免面试复习问答</h1>
+  <p>按面试考察频率组织 · 基础→高频→进阶→追问 · 含手撕代码与追问要点</p>
+</div>
+
+<nav class="nav">
+  <a href="#ch1">数组与链表</a>
+  <a href="#ch2">栈与队列</a>
+  <a href="#ch3">字符串</a>
+  <a href="#ch4">树与二叉树</a>
+  <a href="#ch5">堆与优先队列</a>
+  <a href="#ch6">哈希表</a>
+  <a href="#ch7">图</a>
+  <a href="#ch8">排序</a>
+  <a href="#ch9">查找</a>
+  <a href="#ch10">递归与算法思想</a>
+  <a href="#ch11">高频必背30题</a>
+  <a href="#ch12">面试前复习清单</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ========== 第一章 ========== -->
+<div class="chap" id="ch1">
+<div class="chap-title">一、数组与链表 <span class="count">6题</span></div>
+
+<details>
+<summary>数组与链表的核心区别是什么？什么时候选数组，什么时候选链表？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>一句话回答</h4>
+<p>数组内存连续、O(1)随机访问但插入删除O(n)；链表内存离散、O(1)插入删除但只能顺序访问O(n)。</p>
+<table class="table">
+<tr><th>维度</th><th>数组</th><th>链表</th></tr>
+<tr><td>访问</td><td>O(1) 随机</td><td>O(n) 顺序</td></tr>
+<tr><td>插入删除</td><td>O(n) 需移动</td><td>O(1) 改指针（已知位置）</td></tr>
+<tr><td>空间</td><td>预分配/动态扩容拷贝</td><td>按需分配，无浪费</td></tr>
+<tr><td>缓存</td><td>友好（连续）</td><td>不友好</td></tr>
+</table>
+<h4>选择策略</h4>
+<ul>
+<li>读多写少、需要随机访问 → 数组</li>
+<li>频繁插入删除、长度不定 → 链表</li>
+<li>需要尾部快速操作 → 数组（push/pop O(1)）或双向链表</li>
+</ul>
+<div class="followup"><b>老师追问</b>：为什么数组缓存更友好？→ 连续内存让CPU预取器可以一次性加载相邻 cacheline，减少 cache miss。链表结点分散在堆上，每次访问都可能 cache miss。</div>
+</div>
+</details>
+
+<details>
+<summary>手撕：反转单链表（迭代+递归两种写法）<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>迭代法 — O(n)时间 O(1)空间</h4>
+<div class="code-block"><span class="type">ListNode</span>* reverseList(<span class="type">ListNode</span>* head) {
+    <span class="type">ListNode</span> *prev = <span class="kw">nullptr</span>, *curr = head, *next;
+    <span class="kw">while</span> (curr) {
+        next = curr->next;    <span class="com">// 保存下一个</span>
+        curr->next = prev;   <span class="com">// 翻转指针</span>
+        prev = curr;         <span class="com">// prev前移</span>
+        curr = next;         <span class="com">// curr前移</span>
+    }
+    <span class="kw">return</span> prev;           <span class="com">// prev是新的头</span>
+}</div>
+<h4>递归法 — O(n)时间 O(n)空间（递归栈）</h4>
+<div class="code-block"><span class="type">ListNode</span>* reverseList(<span class="type">ListNode</span>* head) {
+    <span class="kw">if</span> (!head || !head->next) <span class="kw">return</span> head;
+    <span class="type">ListNode</span>* newHead = reverseList(head->next);
+    head->next->next = head;  <span class="com">// 后继指向自己</span>
+    head->next = <span class="kw">nullptr</span>;     <span class="com">// 断开防止环</span>
+    <span class="kw">return</span> newHead;
+}</div>
+<div class="key-point"><b>易错点</b>：递归法中 <code>head->next->next = head</code> 这一步是核心——当前结点的下一个结点反向指向自己。别忘了 <code>head->next = nullptr</code> 否则链表有环。</div>
+</div>
+</details>
+
+<details>
+<summary>判断链表有环 + 找环入口（快慢指针法）<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>判断有环</h4>
+<p>slow走1步，fast走2步。有环必相遇（fast在环里追上slow）；无环fast到NULL。</p>
+<h4>找环入口</h4>
+<p>相遇后，一个指针回到head，两个都走1步，再次相遇即为环入口。</p>
+<div class="code-block"><span class="type">ListNode</span> *detectCycle(<span class="type">ListNode</span> *head) {
+    <span class="type">ListNode</span> *slow = head, *fast = head;
+    <span class="kw">while</span> (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        <span class="kw">if</span> (slow == fast) {         <span class="com">// 相遇</span>
+            <span class="type">ListNode</span> *p = head;
+            <span class="kw">while</span> (p != slow) {       <span class="com">// 找入口</span>
+                p = p->next;
+                slow = slow->next;
+            }
+            <span class="kw">return</span> p;
+        }
+    }
+    <span class="kw">return</span> <span class="kw">nullptr</span>;  <span class="com">// 无环</span>
+}</div>
+<div class="followup"><b>老师追问</b>：为什么相遇后一个回head就能找到入口？→ 设头到入口距离a，入口到相遇点b，环长r。slow走了a+b，fast走了a+b+nr。由2(a+b)=a+b+nr → a=nr-b=(n-1)r+(r-b)，即从head走a步=从相遇点走若干整圈再走(r-b)步，恰好到入口。</div>
+<div class="followup"><b>老师追问</b>：为什么快慢指针一定能相遇而不是永远错过？→ fast比slow每轮多走1步，在环中两者的距离每轮缩小1，必定在某一步变为0。</div>
+</div>
+</details>
+
+<details>
+<summary>查找链表倒数第k个结点（双指针法）<span class="tag tag-basic">基础</span></summary>
+<div class="body">
+<p>快指针先走k步，然后快慢同时走1步。快到NULL时，慢恰好在倒数第k个。</p>
+<div class="key-point"><b>为什么对</b>：快慢始终差k步，快到尾时慢距尾k个位置。</div>
+<div class="followup"><b>老师追问</b>：如果k大于链表长度怎么办？→ 快指针走k步过程中如果先到NULL，直接返回NULL或报错。面试时一定要提这个边界。</div>
+</div>
+</details>
+
+<details>
+<summary>头指针和头结点的区别？引入头结点有什么好处？<span class="tag tag-basic">基础</span></summary>
+<div class="body">
+<ul>
+<li><b>头指针</b>：指向第一个结点的指针，必须存在，链表标识</li>
+<li><b>头结点</b>：在第一个数据结点之前的附加结点，非必须</li>
+</ul>
+<p>引入头结点的好处：</p>
+<ol>
+<li>空表和非空表操作统一（头指针始终非空）</li>
+<li>在第一个位置插入/删除不需要特殊处理头指针</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>动态数组扩容机制是什么？为什么扩容是均摊O(1)？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>动态数组（如C++ vector、Java ArrayList）容量不够时，分配2倍（或1.5倍）新空间，拷贝旧元素，释放旧空间。</p>
+<p>单次扩容O(n)，但均摊到每次append：n次append中只有log₂n次扩容，总拷贝 n + n/2 + n/4 + ... ≈ 2n，均摊每次O(1)。</p>
+<div class="followup"><b>老师追问</b>：为什么选2倍或1.5倍？→ 2倍可能导致已释放内存无法重用（总和永远不是之前某次的整数倍），1.5倍可以重用之前释放的空间。Java ArrayList用1.5倍，Go slice用2倍。</div>
+</div>
+</details>
+</div>
+
+<!-- ========== 第二章 ========== -->
+<div class="chap" id="ch2">
+<div class="chap-title">二、栈与队列 <span class="count">5题</span></div>
+
+<details>
+<summary>栈和队列的区别？各自的应用场景？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>栈 (LIFO)</th><th>队列 (FIFO)</th></tr>
+<tr><td>操作</td><td>一端进出</td><td>一端进一端出</td></tr>
+<tr><td>实现</td><td>数组/链表</td><td>链表/循环数组</td></tr>
+<tr><td>应用</td><td>函数调用、递归、括号匹配、表达式求值、DFS</td><td>任务调度、缓冲区、BFS、消息队列</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>循环队列如何判空和判满？元素个数公式？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p>普通循环队列 front==rear 既可能是空也可能是满，三种解决方法：</p>
+<ol>
+<li><b>牺牲一个单元</b>（最常用）：空 <code>front==rear</code>，满 <code>(rear+1)%MaxSize==front</code></li>
+<li><b>增设size变量</b>：空 <code>size==0</code>，满 <code>size==MaxSize</code></li>
+<li><b>增设tag标志</b>：记录上次操作是入还是出，结合front==rear判断</li>
+</ol>
+<p>元素个数：<code>(rear - front + MaxSize) % MaxSize</code></p>
+<div class="key-point"><b>易错</b>：rear指向"下一个待插入位置"还是"最后一个元素"会影响公式。如果rear指向最后一个元素，则个数为 <code>(rear - front + 1 + MaxSize) % MaxSize</code>。</div>
+</div>
+</details>
+
+<details>
+<summary>手撕：用栈实现队列（两个栈）<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>两个栈 instack 和 outstack：push 时压入 instack；pop 时若 outstack 为空，将 instack 全部倒入 outstack 再弹出。</p>
+<div class="code-block"><span class="kw">void</span> push(<span class="type">int</span> x) { instack.push(x); }
+<span class="type">int</span> pop() {
+    <span class="kw">if</span> (outstack.empty()) {
+        <span class="kw">while</span> (!instack.empty()) {
+            outstack.push(instack.top());
+            instack.pop();
+        }
+    }
+    <span class="type">int</span> val = outstack.top(); outstack.pop();
+    <span class="kw">return</span> val;
+}</div>
+<p>每个元素最多入栈出栈各两次，均摊O(1)。</p>
+</div>
+</details>
+
+<details>
+<summary>栈在表达式求值中的应用（中缀转后缀 + 后缀求值）<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<h4>中缀转后缀（用栈存操作符）</h4>
+<ol>
+<li>操作数直接输出</li>
+<li>左括号入栈</li>
+<li>右括号：弹栈到左括号</li>
+<li>操作符：栈顶优先级≥当前则弹出输出，否则当前入栈</li>
+<li>结束：弹出剩余操作符</li>
+</ol>
+<h4>后缀求值（用栈存操作数）</h4>
+<ol>
+<li>操作数入栈</li>
+<li>操作符：弹两个操作数 y、x，算 x op y，结果入栈</li>
+<li>栈顶即最终结果</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>设计一个支持O(1)获取最小值的栈<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>辅助栈法：主栈和min栈同步操作。push时min栈压入min(新元素, min栈顶)；pop时两栈同步弹出。getMin返回min栈顶。</p>
+<p>所有操作O(1)，空间O(n)。</p>
+<div class="followup"><b>老师追问</b>：能不能只用一个栈？→ 可以存(值, 当前最小值)的pair，但本质一样。</div>
+</div>
+</details>
+</div>
+
+<!-- ========== 第三章 ========== -->
+<div class="chap" id="ch3">
+<div class="chap-title">三、字符串 <span class="count">2题</span></div>
+
+<details>
+<summary>KMP算法的核心思想和next数组怎么求？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>核心思想</h4>
+<p>匹配失败时不回退主串指针，而是通过next数组将模式串"滑动"到合适位置，避免重复比较。时间O(n+m)，空间O(m)。</p>
+<h4>next数组含义</h4>
+<p><code>next[i]</code> = 模式串 P[0..i] 的最长公共前后缀长度。失配时模式串指针跳到 next[j] 继续比较。</p>
+<h4>next数组求解</h4>
+<div class="code-block"><span class="com">// next[0] = -1; 然后递推</span>
+<span class="kw">for</span> (<span class="type">int</span> i = 1, j = -1; i < m; i++) {
+    <span class="kw">while</span> (j >= 0 && p[i] != p[j+1]) j = next[j];
+    <span class="kw">if</span> (p[i] == p[j+1]) j++;
+    next[i] = j;
+}</div>
+<div class="key-point"><b>面试要点</b>：朴素匹配O(n×m)因为主串指针回溯，KMP的主串指针只前进不回退，所以是O(n)。next数组预处理O(m)。</div>
+<div class="followup"><b>老师追问</b>：next数组和nextval数组的区别？→ nextval是优化版，当 P[next[j]] == P[j] 时，跳到next[j]必定再次失配，所以直接令 nextval[j] = nextval[next[j]]，减少一次多余比较。</div>
+</div>
+</details>
+
+<details>
+<summary>朴素字符串匹配为什么是O(n×m)？什么情况下最坏？<span class="tag tag-basic">基础</span></summary>
+<div class="body">
+<p>朴素匹配每次失配后主串指针回退一位重新开始，最坏情况如主串"AAAAAAB"模式串"AAB"，每次比较到最后才失配，总共比较约(n-m+1)×m次 = O(n×m)。</p>
+<p>KMP通过预处理模式串，失配时主串指针不回退，降至O(n+m)。</p>
+</div>
+</details>
+</div>
+
+<!-- ========== 第四章 ========== -->
+<div class="chap" id="ch4">
+<div class="chap-title">四、树与二叉树 <span class="count">8题</span></div>
+
+<details>
+<summary>二叉树前/中/后/层序遍历，非递归怎么写？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>非递归中序遍历（用栈）</h4>
+<div class="code-block"><span class="kw">void</span> inorder(<span class="type">TreeNode</span>* root) {
+    stack<<span class="type">TreeNode</span>*> st;
+    <span class="type">TreeNode</span>* cur = root;
+    <span class="kw">while</span> (cur || !st.empty()) {
+        <span class="kw">while</span> (cur) { st.push(cur); cur = cur->left; }
+        cur = st.top(); st.pop();
+        visit(cur);              <span class="com">// 访问</span>
+        cur = cur->right;
+    }
+}</div>
+<h4>层序遍历（用队列）</h4>
+<div class="code-block"><span class="kw">void</span> levelOrder(<span class="type">TreeNode</span>* root) {
+    queue<<span class="type">TreeNode</span>*> q;
+    q.push(root);
+    <span class="kw">while</span> (!q.empty()) {
+        <span class="type">int</span> n = q.size();
+        <span class="kw">for</span> (<span class="type">int</span> i = 0; i < n; i++) {
+            <span class="type">TreeNode</span>* node = q.front(); q.pop();
+            visit(node);
+            <span class="kw">if</span> (node->left) q.push(node->left);
+            <span class="kw">if</span> (node->right) q.push(node->right);
+        }
+    }
+}</div>
+<div class="key-point"><b>技巧</b>：层序遍历中记录每层结点数可以区分层数，常用于求树高、层平均值等。</div>
+</div>
+</details>
+
+<details>
+<summary>由先序+中序（或后序+中序）构造二叉树，为什么先序+后序不行？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p><b>能唯一确定</b>：先序+中序 ✓ / 后序+中序 ✓ / 层序+中序 ✓</p>
+<p><b>不能唯一确定</b>：先序+后序 ✗</p>
+<h4>先序+中序构造方法</h4>
+<ol>
+<li>先序第一个是根</li>
+<li>在中序中找到根，左侧=左子树，右侧=右子树</li>
+<li>根据左右子树长度划分先序，递归构造</li>
+</ol>
+<div class="key-point"><b>为什么先序+后序不行</b>：当某结点只有一个孩子时，先序和后序都无法区分它是左孩子还是右孩子——先序中根后面紧跟的就是唯一孩子，后序中根前面紧跟的也是同一个孩子，但无法确定方向。</div>
+</div>
+</details>
+
+<details>
+<summary>BST的查找/插入/删除过程？删除操作的三种情况？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p>BST性质：左<根<右，中序遍历有序。查找O(log n)~O(n)。</p>
+<h4>删除三种情况</h4>
+<ol>
+<li><b>叶子</b>：直接删</li>
+<li><b>一个孩子</b>：孩子替代它</li>
+<li><b>两个孩子</b>：用中序直接前驱（左子树最右）或直接后继（右子树最左）替代，再删前驱/后继</li>
+</ol>
+<div class="followup"><b>老师追问</b>：BST的缺点是什么？怎么改进？→ 按有序序列插入会退化为链表，查找O(n)。改进：AVL树（严格平衡）或红黑树（近似平衡）。</div>
+</div>
+</details>
+
+<details>
+<summary>AVL树四种旋转（LL/RR/LR/RL）的触发条件和操作？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p>平衡因子=左子树高-右子树高，|BF|>1需要调整。</p>
+<table class="table">
+<tr><th>类型</th><th>插入位置</th><th>操作</th></tr>
+<tr><td>LL</td><td>左子树的左子树</td><td>右单旋</td></tr>
+<tr><td>RR</td><td>右子树的右子树</td><td>左单旋</td></tr>
+<tr><td>LR</td><td>左子树的右子树</td><td>先左旋左子树，再右旋根</td></tr>
+<tr><td>RL</td><td>右子树的左子树</td><td>先右旋右子树，再左旋根</td></tr>
+</table>
+<div class="key-point"><b>记忆</b>：插入在左→右旋平衡；插入在右→左旋平衡；双旋=先处理子树失衡再处理根。</div>
+</div>
+</details>
+
+<details>
+<summary>红黑树五大性质？与AVL树相比何时用红黑树？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>五大性质（口诀：根叶黑、不红红、黑路同）</h4>
+<ol>
+<li>结点非红即黑</li>
+<li><b>根结点黑色</b></li>
+<li><b>叶子（NIL）黑色</b></li>
+<li><b>红结点的孩子必黑</b>（不能连续两个红）</li>
+<li>任一结点到叶子的所有路径<b>黑结点数相同</b>（黑高相同）</li>
+</ol>
+<p>性质4+5保证最长路径≤最短路径的2倍 → 近似平衡 → 查找O(log n)。</p>
+<h4>与AVL对比</h4>
+<table class="table">
+<tr><th></th><th>AVL</th><th>红黑树</th></tr>
+<tr><td>平衡程度</td><td>严格（高度差≤1）</td><td>近似（≤2倍）</td></tr>
+<tr><td>旋转次数</td><td>多</td><td>少</td></tr>
+<tr><td>适合</td><td>查找密集</td><td>插入删除频繁</td></tr>
+</table>
+<p>应用：Java TreeMap/TreeSet、C++ STL map/set、Linux CFS调度。</p>
+</div>
+</details>
+
+<details>
+<summary>B树和B+树的区别？为什么数据库索引用B+树？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>B树</th><th>B+树</th></tr>
+<tr><td>数据存储</td><td>所有结点存数据</td><td>仅叶子存数据</td></tr>
+<tr><td>叶子链表</td><td>无</td><td>有（双向链表）</td></tr>
+<tr><td>子树/关键字</td><td>子树=关键字+1</td><td>子树=关键字</td></tr>
+<tr><td>范围查询</td><td>需中序遍历</td><td>沿叶子链表遍历</td></tr>
+</table>
+<div class="key-point"><b>为什么用B+树</b>：①非叶子不存数据→一个磁盘块存更多关键字→树更矮→I/O更少；②叶子链表→范围查询高效。MySQL InnoDB索引就是B+树。</div>
+<div class="followup"><b>老师追问</b>：为什么B树能减少I/O？→ B树是多路搜索树，每层存多个关键字，一次磁盘读取整个结点获得更多索引信息，树高更低，I/O次数更少。二叉树每个结点只存一个关键字，树高深，I/O多。</div>
+</div>
+</details>
+
+<details>
+<summary>哈夫曼树的构造过程和编码特点？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<h4>构造</h4>
+<ol>
+<li>所有叶子各自为一棵树，放入集合F</li>
+<li>取权值最小的两棵作左右子树，新根权值=两者之和</li>
+<li>从F删除这两棵，加入新树</li>
+<li>重复直到F中只剩一棵树</li>
+</ol>
+<h4>编码特点</h4>
+<ul>
+<li>频率高的字符编码短，低的编码长 → 总编码最短</li>
+<li><b>前缀编码</b>：任何字符的编码不是另一个的前缀 → 解码无歧义</li>
+<li>哈夫曼树中不存在度为1的结点</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>线索二叉树是什么？空指针有多少个？<span class="tag tag-basic">基础</span></summary>
+<div class="body">
+<p>n个结点的二叉树有2n个指针域，使用n-1个（指向孩子），剩余n+1个空指针域。</p>
+<p>线索二叉树利用这些空指针域存放遍历序列中的前驱/后继指针（线索），可直接找到前驱后继，无需遍历。需增设ltag/rtag区分指向的是孩子还是线索。</p>
+</div>
+</details>
+</div>
+
+<!-- ========== 第五章 ========== -->
+<div class="chap" id="ch5">
+<div class="chap-title">五、堆与优先队列 <span class="count">3题</span></div>
+
+<details>
+<summary>堆的插入和删除操作？为什么建堆是O(n)而不是O(nlog n)？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>堆 = 特殊的完全二叉树（数组实现）</h4>
+<ul>
+<li>大顶堆：每个结点值≥子结点值</li>
+<li>下标i的父=(i-1)/2，左孩=2i+1，右孩=2i+2</li>
+</ul>
+<h4>插入（上浮）</h4>
+<p>新元素放末尾，与父比较不满足则交换，直到满足堆性质。O(log n)。</p>
+<h4>删除堆顶（下沉）</h4>
+<p>末尾元素移到堆顶，与较大子结点比较交换，直到满足。O(log n)。</p>
+<h4>建堆为什么是O(n)</h4>
+<p>从最后一个非叶子结点(n/2-1)开始，从下到上每个结点做下沉调整。虽然单次调整最坏O(log n)，但大部分结点在底层、调整距离很短。数学证明：总调整次数 = Σ(h从1到log n) (n/2ʰ⁺¹ × h) < 2n = O(n)。</p>
+<div class="followup"><b>老师追问</b>：堆和BST的区别？→ 堆只保证父子关系（父≥子），不保证左<根<右；BST保证中序有序。堆查找任意元素是O(n)（无序），BST是O(log n)。</div>
+</div>
+</details>
+
+<details>
+<summary>堆排序的完整过程？时间复杂度和稳定性？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<ol>
+<li>建大顶堆 O(n)</li>
+<li>堆顶（最大值）与末尾交换 → 最大值就位</li>
+<li>缩小堆大小，对堆顶做下沉调整 O(log n)</li>
+<li>重复n-1次</li>
+</ol>
+<p>总时间O(n log n)，空间O(1)。<b>不稳定</b>（交换可能跨越相同元素）。</p>
+</div>
+</details>
+
+<details>
+<summary>Top K问题：用堆还是快速选择？各自适用场景？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<h4>方法一：最小堆 — O(n log K)</h4>
+<p>维护大小为K的最小堆。元素>堆顶则替换堆顶并调整。适合：数据流、内存有限、K远小于n。</p>
+<h4>方法二：快速选择 — 平均O(n)</h4>
+<p>基于快排partition。枢轴位置==K则找到；>K在左递归；<K在右递归。适合：内存够、一次性查询。最坏O(n²)。</p>
+<div class="key-point"><b>选择</b>：海量数据/流式数据→堆；一次性查询→快速选择；数据量超内存→分块各自TopK再合并。</div>
+</div>
+</details>
+</div>
+
+<!-- ========== 第六章 ========== -->
+<div class="chap" id="ch6">
+<div class="chap-title">六、哈希表 <span class="count">3题</span></div>
+
+<details>
+<summary>哈希冲突的四种解决方法？各自优缺点？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th>方法</th><th>做法</th><th>优点</th><th>缺点</th></tr>
+<tr><td>开放定址（线性探测）</td><td>冲突时找下一个空位</td><td>缓存友好</td><td>聚集（clustering）</td></tr>
+<tr><td>链地址法</td><td>同位置用链表</td><td>无聚集、删除方便</td><td>额外指针开销</td></tr>
+<tr><td>再哈希</td><td>用第二个哈希函数</td><td>冲突少</td><td>计算开销</td></tr>
+<tr><td>公共溢出区</td><td>冲突元素入溢出表</td><td>简单</td><td>溢出区可能很长</td></tr>
+</table>
+<p>Java HashMap：链地址法，链表长度>8转红黑树（JDK8）。</p>
+<div class="followup"><b>老师追问</b>：什么是装填因子？为什么HashMap默认0.75？→ α=元素数/表长，α越大冲突越多。0.75是时间和空间的折中——太小浪费空间，太大冲突多查找慢。超过0.75触发扩容（2倍）+ rehash。</div>
+</div>
+</details>
+
+<details>
+<summary>哈希表平均查找O(1)，最坏O(n)，为什么？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p><b>平均O(1)</b>：好的哈希函数将元素均匀分布，查找只需计算哈希值+一次访问。</p>
+<p><b>最坏O(n)</b>：所有元素哈希到同一位置（全部冲突），退化为链表遍历。解决方案：用好的哈希函数 + 扩容rehash + 链表过长时转红黑树（Java HashMap做法）。</p>
+</div>
+</details>
+
+<details>
+<summary>布隆过滤器的原理？为什么可能误判但不会漏判？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>一个位数组 + k个独立哈希函数。插入时将k个位置设为1；查询时检查k个位置是否都为1。</p>
+<ul>
+<li><b>全为1 → 可能存在</b>（误判率取决于数组大小和哈希函数个数）</li>
+<li><b>有0 → 一定不存在</b>（不会漏判）</li>
+</ul>
+<div class="key-point"><b>不会漏判的原因</b>：元素存在则其k个位一定被设过1，查询必定全为1。误判是因为其他元素可能恰好把这些位都设过1。</div>
+</div>
+</details>
+</div>
+
+<!-- ========== 第七章 ========== -->
+<div class="chap" id="ch7">
+<div class="chap-title">七、图 <span class="count">7题</span></div>
+
+<details>
+<summary>邻接矩阵vs邻接表？什么时候用哪个？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>邻接矩阵</th><th>邻接表</th></tr>
+<tr><td>空间</td><td>O(V²)</td><td>O(V+E)</td></tr>
+<tr><td>查边</td><td>O(1)</td><td>O(度数)</td></tr>
+<tr><td>适合</td><td>稠密图</td><td>稀疏图</td></tr>
+</table>
+<p>大数据存储：稀疏图用邻接表；邻接矩阵可用稀疏矩阵压缩（三元组）。</p>
+</div>
+</details>
+
+<details>
+<summary>DFS和BFS的实现、复杂度、应用区别？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>DFS</th><th>BFS</th></tr>
+<tr><td>实现</td><td>递归/栈</td><td>队列</td></tr>
+<tr><td>时间</td><td>O(V+E)</td><td>O(V+E)</td></tr>
+<tr><td>空间</td><td>O(V)栈深度</td><td>O(V)队列宽度</td></tr>
+<tr><td>应用</td><td>拓扑排序、连通性、检测环、回溯</td><td>无权图最短路径、层序遍历</td></tr>
+</table>
+<div class="key-point"><b>核心区别</b>：DFS"一条路走到底再回溯"，BFS"一层层扩展"。BFS能找无权图最短路径因为先到先得。</div>
+</div>
+</details>
+
+<details>
+<summary>Prim和Kruskal的思想、复杂度、适用场景？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>Prim（加点法）</th><th>Kruskal（加边法）</td></tr>
+<tr><td>思想</td><td>每次选连接生成树和外部的最小边</td><td>边排序，依次加入不成环的最小边</td></tr>
+<tr><td>数据结构</td><td>最小堆/数组</td><td>并查集判环</td></tr>
+<tr><td>复杂度</td><td>O(V²) 或 O(ElogV)</td><td>O(ElogE)</td></tr>
+<tr><td>适合</td><td>稠密图</td><td>稀疏图</td></tr>
+<tr><td>类型</td><td>贪心</td><td>贪心</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Dijkstra和Floyd的思想、复杂度、区别？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>Dijkstra</th><th>Floyd</th></tr>
+<tr><td>问题</td><td>单源最短路径</td><td>多源最短路径</td></tr>
+<tr><td>思想</td><td>贪心：每次选最近的未访问点松弛邻接</td><td>DP：枚举中间点k更新dist[i][j]</td></tr>
+<tr><td>复杂度</td><td>O(V²)或O((V+E)logV)堆优化</td><td>O(V³)</td></tr>
+<tr><td>负权边</td><td><b>不能处理</b></td><td>可以（不能有负环）</td></tr>
+</table>
+<div class="followup"><b>老师追问</b>：Dijkstra为什么不能处理负权？→ 贪心策略假设已确定最短的点不会被后续更新，但负权边可能让后续路径更短，违反贪心前提。用Bellman-Ford解决。</div>
+</div>
+</details>
+
+<details>
+<summary>拓扑排序的过程？如何用拓扑排序判断有环？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<h4>过程（AOV网，顶点表示活动）</h4>
+<ol>
+<li>选入度为0的顶点输出</li>
+<li>删除该顶点及所有出边</li>
+<li>重复直到所有顶点输出</li>
+</ol>
+<p>若不能输出全部顶点（剩余都有入度）→ 存在环。</p>
+<p>也可用DFS判断：遇到正在访问中的结点（回边）则有环。</p>
+<div class="code-block"><span class="com">// Kahn算法（BFS版拓扑排序）</span>
+queue<<span class="type">int</span>> q;
+<span class="kw">for</span> (<span class="type">int</span> i = 0; i < n; i++)
+    <span class="kw">if</span> (inDegree[i] == 0) q.push(i);
+<span class="type">int</span> cnt = 0;
+<span class="kw">while</span> (!q.empty()) {
+    <span class="type">int</span> u = q.front(); q.pop();
+    result[cnt++] = u;
+    <span class="kw">for</span> (<span class="type">int</span> v : adj[u])
+        <span class="kw">if</span> (--inDegree[v] == 0) q.push(v);
+}
+<span class="kw">if</span> (cnt < n) <span class="com">// 有环</span></div>
+</div>
+</details>
+
+<details>
+<summary>关键路径是什么？能任意缩短吗？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>AOE网（边表示活动，权表示时间）中从起点到终点的<b>最长路径</b>。关键路径上的活动=关键活动。关键路径长度=工程最短完成时间。</p>
+<ul>
+<li>缩短关键活动可加快进度，但缩短到一定程度后可能变为非关键活动</li>
+<li>关键路径可能不唯一</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>并查集的路径压缩和按秩合并？复杂度？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>两个操作：find(找根) 和 union(合并)。</p>
+<ul>
+<li><b>路径压缩</b>：find时将路径上所有结点直接指向根，降低树高</li>
+<li><b>按秩合并</b>：将矮树合并到高树上，保持平衡</li>
+</ul>
+<p>两种优化同时使用，均摊O(α(n))，α是反阿克曼函数，增长极慢可视为O(1)。</p>
+<p>应用：Kruskal判环、连通性问题、集合合并。</p>
+</div>
+</details>
+</div>
+
+<!-- ========== 第八章 ========== -->
+<div class="chap" id="ch8">
+<div class="chap-title">八、排序 <span class="count">5题</span></div>
+
+<details>
+<summary>各排序算法对比表（思想/复杂度/稳定性/场景）<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th>算法</th><th>最好</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定</th><th>场景</th></tr>
+<tr><td>插入排序</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✓</td><td>小数据/基本有序</td></tr>
+<tr><td>冒泡排序</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✓</td><td>教学</td></tr>
+<tr><td>选择排序</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✗</td><td>交换次数少</td></tr>
+<tr><td>希尔排序</td><td>O(n)</td><td>O(n^1.3)</td><td>O(n²)</td><td>O(1)</td><td>✗</td><td>中等数据量</td></tr>
+<tr><td>快速排序</td><td>O(nlogn)</td><td>O(nlogn)</td><td>O(n²)</td><td>O(logn)</td><td>✗</td><td>内部排序首选</td></tr>
+<tr><td>归并排序</td><td>O(nlogn)</td><td>O(nlogn)</td><td>O(nlogn)</td><td>O(n)</td><td>✓</td><td>链表/外部排序</td></tr>
+<tr><td>堆排序</td><td>O(nlogn)</td><td>O(nlogn)</td><td>O(nlogn)</td><td>O(1)</td><td>✗</td><td>TopK/空间受限</td></tr>
+<tr><td>基数排序</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(r)</td><td>✓</td><td>位数少的整数</td></tr>
+</table>
+<div class="key-point"><b>不稳定口诀</b>："希选堆快"不稳定，其余稳定。</div>
+</div>
+</details>
+
+<details>
+<summary>快速排序为什么平均O(nlog n)？最坏O(n²)？怎么避免最坏？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p><b>平均O(nlog n)</b>：每次partition大致将数组分成两半，递归深度O(log n)，每层O(n)比较，总O(nlog n)。</p>
+<p><b>最坏O(n²)</b>：每次选的pivot是最值（已有序+选端点），每次分出空区和n-1区，递归深度n，总n(n-1)/2。</p>
+<h4>避免最坏的方法</h4>
+<ul>
+<li><b>随机选pivot</b>：期望O(nlog n)</li>
+<li><b>三数取中</b>：首、中、尾的中位数</li>
+<li><b>小数组改插入排序</b>：n<10时插入更快</li>
+<li><b>三路划分</b>：将等于pivot的单独分组，避免大量重复元素退化</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>手撕：快速排序partition（Lomuto和Hoare两种）<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<h4>Lomuto版（简单，选最后一个做pivot）</h4>
+<div class="code-block"><span class="type">int</span> partition(<span class="type">int</span> a[], <span class="type">int</span> lo, <span class="type">int</span> hi) {
+    <span class="type">int</span> pivot = a[hi], i = lo;
+    <span class="kw">for</span> (<span class="type">int</span> j = lo; j < hi; j++)
+        <span class="kw">if</span> (a[j] < pivot) swap(a[i++], a[j]);
+    swap(a[i], a[hi]);
+    <span class="kw">return</span> i;
+}</div>
+<h4>Hoare版（双指针对向，效率更高）</h4>
+<div class="code-block"><span class="type">int</span> partition(<span class="type">int</span> a[], <span class="type">int</span> lo, <span class="type">int</span> hi) {
+    <span class="type">int</span> pivot = a[lo + (hi-lo)/2];  <span class="com">// 三数取中</span>
+    <span class="type">int</span> i = lo - 1, j = hi + 1;
+    <span class="kw">while</span> (<span class="kw">true</span>) {
+        <span class="kw">do</span> i++; <span class="kw">while</span> (a[i] < pivot);
+        <span class="kw">do</span> j--; <span class="kw">while</span> (a[j] > pivot);
+        <span class="kw">if</span> (i >= j) <span class="kw">return</span> j;
+        swap(a[i], a[j]);
+    }
+}</div>
+</div>
+</details>
+
+<details>
+<summary>冒泡和快排最坏各比较几次？<span class="tag tag-follow">追问</span></summary>
+<div class="body">
+<p>两者最坏都是 <code>n(n-1)/2</code> 次。</p>
+<ul>
+<li><b>冒泡最坏</b>：完全逆序，每轮比较n-i-1次</li>
+<li><b>快排最坏</b>：已有序+选端点pivot，每次分出空区+n-1区</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>归并排序为什么适合链表排序和外部排序？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p><b>链表排序</b>：归并不需要随机访问（不像快排要partition跳跃），链表合并只需修改指针，空间O(1)。快排对链表无法高效partition。</p>
+<p><b>外部排序</b>：数据超过内存时分块排序写回磁盘，然后多路归并。归并的顺序访问模式对磁盘I/O友好。可用败者树优化多路归并比较次数。</p>
+</div>
+</details>
+</div>
+
+<!-- ========== 第九章 ========== -->
+<div class="chap" id="ch9">
+<div class="chap-title">九、查找 <span class="count">3题</span></div>
+
+<details>
+<summary>二分查找的前提条件、写法和易错点？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<p><b>前提</b>：有序 + 顺序存储（链表不行，因为无法O(1)访问中间元素）。</p>
+<h4>标准写法</h4>
+<div class="code-block"><span class="type">int</span> binarySearch(<span class="type">int</span> a[], <span class="type">int</span> n, <span class="type">int</span> target) {
+    <span class="type">int</span> lo = 0, hi = n - 1;
+    <span class="kw">while</span> (lo <= hi) {           <span class="com">// 注意 <= 不是 <</span>
+        <span class="type">int</span> mid = lo + (hi - lo) / 2;  <span class="com">// 防溢出</span>
+        <span class="kw">if</span> (a[mid] == target) <span class="kw">return</span> mid;
+        <span class="kw">else if</span> (a[mid] < target) lo = mid + 1;
+        <span class="kw">else</span> hi = mid - 1;
+    }
+    <span class="kw">return</span> -1;
+}</div>
+<div class="key-point"><b>易错</b>：① <code>lo <= hi</code> 还是 <code>lo < hi</code> 取决于区间定义；② <code>mid = lo + (hi-lo)/2</code> 防止整数溢出；③ 查找左边界/右边界/插入位置变体中 <code>lo = mid</code> 还是 <code>lo = mid+1</code> 要仔细。</div>
+</div>
+</details>
+
+<details>
+<summary>分块查找的思想？它和二分查找的关系？<span class="tag tag-basic">基础</span></summary>
+<div class="body">
+<p>将数据分成若干块，<b>块间有序、块内无序</b>。查找时先在索引表中确定所在块（二分或顺序），再在块内顺序查找。</p>
+<p>是顺序查找和二分查找的折中方案。若n个元素分√n块每块√n个，查找时间O(√n)。</p>
+</div>
+</details>
+
+<details>
+<summary>字典树（Trie）的原理和应用？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>利用字符串公共前缀构建多叉树，根到某结点路径上字符连接即为对应字符串。</p>
+<ul>
+<li>查找/插入O(m)，m为字符串长度，与存储的字符串数量无关</li>
+<li>应用：搜索引擎自动补全、词频统计、IP路由最长前缀匹配、拼写检查</li>
+</ul>
+</div>
+</details>
+</div>
+
+<!-- ========== 第十章 ========== -->
+<div class="chap" id="ch10">
+<div class="chap-title">十、递归与算法思想 <span class="count">3题</span></div>
+
+<details>
+<summary>贪心、动态规划、分治三者的区别？<span class="tag tag-hot">高频</span></summary>
+<div class="body">
+<table class="table">
+<tr><th></th><th>贪心</th><th>动态规划</th><th>分治</th></tr>
+<tr><td>策略</td><td>每步选当前最优</td><td>考虑所有子问题</td><td>分解为独立子问题</td></tr>
+<tr><td>方向</td><td>自顶向下</td><td>自底向上</td><td>递归</td></tr>
+<tr><td>子问题重叠</td><td>无</td><td>有</td><td>无</td></tr>
+<tr><td>全局最优</td><td><b>不一定</b></td><td>保证</td><td>取决于合并</td></tr>
+<tr><td>例子</td><td>Dijkstra、Huffman、Prim</td><td>Floyd、背包、LCS</td><td>归并、快排</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>递归转非递归一般怎么做？为什么有时候要转？<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>递归转非递归通常借助<b>栈</b>来模拟系统调用栈。</p>
+<p><b>需要转的原因</b>：① 递归深度大时栈溢出；② 递归有额外函数调用开销（保存返回地址、局部变量等）；③ 尾递归可直接优化为循环。</p>
+<p>例如二叉树前序遍历的递归→用显式栈模拟：根入栈→弹出访问→右入栈→左入栈→循环。</p>
+</div>
+</details>
+
+<details>
+<summary>时间复杂度的分析方法（主定理/递推式）<span class="tag tag-adv">进阶</span></summary>
+<div class="body">
+<p>递归算法复杂度通过<b>递推关系</b>求解：</p>
+<ul>
+<li><b>归并排序</b>：T(n) = 2T(n/2) + O(n) → O(n log n)</li>
+<li><b>快排平均</b>：T(n) = 2T(n/2) + O(n) → O(n log n)</li>
+<li><b>快排最坏</b>：T(n) = T(n-1) + O(n) → O(n²)</li>
+<li><b>二分查找</b>：T(n) = T(n/2) + O(1) → O(log n)</li>
+</ul>
+<p><b>主定理（Master Theorem）</b>：T(n) = aT(n/b) + f(n)，比较 f(n) 与 n^(log_b a) 的大小关系确定渐近复杂度。</p>
+</div>
+</details>
+</div>
+
+<!-- ========== 第十一章 ========== -->
+<div class="chap" id="ch11">
+<div class="chap-title">高频必背30题 <span class="count">面试命中率最高的30个问题</span></div>
+
+<div class="hot-list">
+<details><summary><span class="hot-num"></span>数组与链表的区别及选择策略</summary><div class="body"><p>数组O(1)访问O(n)插入删除；链表O(1)插入删除O(n)访问。读多写少选数组，频繁增删选链表。</p></div></details>
+<details><summary><span class="hot-num"></span>反转单链表（迭代+递归）</summary><div class="body"><p>迭代：三指针prev/curr/next逐个翻转。递归：reverse(head->next)后令head->next->next=head。</p></div></details>
+<details><summary><span class="hot-num"></span>判断链表有环 + 找环入口</summary><div class="body"><p>快慢指针判环；相遇后一个回head同步走找入口。</p></div></details>
+<details><summary><span class="hot-num"></span>查找链表倒数第k个结点</summary><div class="body"><p>快指针先走k步，然后快慢同步走，快到NULL时慢在倒数第k。</p></div></details>
+<details><summary><span class="hot-num"></span>栈和队列的区别与应用</summary><div class="body"><p>LIFO vs FIFO。栈：函数调用/括号匹配/DFS；队列：调度/BFS/缓冲区。</p></div></details>
+<details><summary><span class="hot-num"></span>循环队列判空判满 + 元素个数公式</summary><div class="body"><p>牺牲单元法：(rear+1)%Max==front满。个数=(rear-front+Max)%Max。</p></div></details>
+<details><summary><span class="hot-num"></span>用两个栈实现队列</summary><div class="body"><p>push压instack；pop时outstack空则倒入再弹。均摊O(1)。</p></div></details>
+<details><summary><span class="hot-num"></span>KMP算法核心与next数组</summary><div class="body"><p>失配不回退主串，next数组=最长公共前后缀长度。O(n+m)。</p></div></details>
+<details><summary><span class="hot-num"></span>二叉树非递归遍历（中序+层序）</summary><div class="body"><p>中序用栈模拟左走到底→弹栈访问→转右。层序用队列。</p></div></details>
+<details><summary><span class="hot-num"></span>由先序+中序构造二叉树，先序+后序为什么不行</summary><div class="body"><p>先序首为根，中序分左右。先+后无法区分单孩子是左还是右。</p></div></details>
+<details><summary><span class="hot-num"></span>BST的定义、查找/插入/删除</summary><div class="body"><p>左<根<右，中序有序。删除三情况：叶子/一孩子/两孩子(用前驱或后继替代)。</p></div></details>
+<details><summary><span class="hot-num"></span>AVL树四种旋转</summary><div class="body"><p>LL右旋/RR左旋/LR先左后右/RL先右后左。</p></div></details>
+<details><summary><span class="hot-num"></span>红黑树五大性质 + 与AVL对比</summary><div class="body"><p>根叶黑/不红红/黑路同。近似平衡旋转少，适合频繁增删。</p></div></details>
+<details><summary><span class="hot-num"></span>B树vs B+树，为什么数据库用B+树</summary><div class="body"><p>B+树非叶不存数据→树更矮→I/O少；叶子链表→范围查询快。</p></div></details>
+<details><summary><span class="hot-num"></span>堆的插入删除 + 建堆为什么O(n)</summary><div class="body"><p>插入上浮O(logn)，删顶下沉O(logn)。建堆从n/2开始下沉，总O(n)。</p></div></details>
+<details><summary><span class="hot-num"></span>堆排序过程</summary><div class="body"><p>建大顶堆→堆顶换末尾→缩小堆→下沉调整。O(nlogn) O(1) 不稳定。</p></div></details>
+<details><summary><span class="hot-num"></span>Top K问题解法对比</summary><div class="body"><p>最小堆O(nlogK)适合流式/内存有限；快速选择平均O(n)适合一次性。</p></div></details>
+<details><summary><span class="hot-num"></span>哈希冲突四种解决方法</summary><div class="body"><p>开放定址(线性探测/二次探测)/链地址/再哈希/公共溢出区。</p></div></details>
+<details><summary><span class="hot-num"></span>哈希表平均O(1)最坏O(n)的原因</summary><div class="body"><p>均匀分布→O(1)；全部冲突→链表O(n)。用扩容+好哈希函数避免。</p></div></details>
+<details><summary><span class="hot-num"></span>邻接矩阵vs邻接表</summary><div class="body"><p>矩阵O(V²)适合稠密图；邻接表O(V+E)适合稀疏图。</p></div></details>
+<details><summary><span class="hot-num"></span>DFS vs BFS（实现/复杂度/应用）</summary><div class="body"><p>DFS用栈适合找路径/连通/拓扑；BFS用队列适合最短路径/层序。</p></div></details>
+<details><summary><span class="hot-num"></span>Prim vs Kruskal</summary><div class="body"><p>Prim加点法O(V²)适合稠密图；Kruskal加边法O(ElogE)适合稀疏图。</p></div></details>
+<details><summary><span class="hot-num"></span>Dijkstra vs Floyd</summary><div class="body"><p>Dijkstra单源贪心O(V²)不能负权；Floyd多源DP O(V³)可负权。</p></div></details>
+<details><summary><span class="hot-num"></span>拓扑排序 + 判环</summary><div class="body"><p>选入度0的点输出删除，不能全部输出则有环。</p></div></details>
+<details><summary><span class="hot-num"></span>排序算法对比表（复杂度/稳定性/场景）</summary><div class="body"><p>快排首选O(nlogn)；归并稳定适合链表/外部排序；堆排O(1)空间。"希选堆快"不稳定。</p></div></details>
+<details><summary><span class="hot-num"></span>快排为什么O(nlogn)及如何避免O(n²)</summary><div class="body"><p>平均分区平衡O(nlogn)；最坏选pivot不当→随机选/三数取中/三路划分。</p></div></details>
+<details><summary><span class="hot-num"></span>快排partition手撕（Lomuto/Hoare）</summary><div class="body"><p>Lomuto选末pivot单指针；Hoare双指针对向交换。</p></div></details>
+<details><summary><span class="hot-num"></span>二分查找的前提和易错点</summary><div class="body"><p>有序+顺序存储。lo<=hi，mid=lo+(hi-lo)/2防溢出，变体注意边界。</p></div></details>
+<details><summary><span class="hot-num"></span>贪心/动态规划/分治的区别</summary><div class="body"><p>贪心局部最优不一定全局；DP自底向上保全局最优有重叠子问题；分治子问题独立。</p></div></details>
+<details><summary><span class="hot-num"></span>并查集路径压缩+按秩合并</summary><div class="body"><p>find时路径全指向根；union时矮树并高树。均摊O(α(n))≈O(1)。</p></div></details>
+</div>
+</div>
+
+<!-- ========== 第十二章 ========== -->
+<div class="chap" id="ch12">
+<div class="chap-title">面试前最后复习清单 <span class="count">逐条过一遍</span></div>
+
+<div class="checklist">
+<ul>
+<li><b>链表</b>：反转（迭代+递归）、有环判断+找入口、倒数第k个、两个链表交点 — 能手撕</li>
+<li><b>栈/队列</b>：循环队列判空满+个数公式、两个栈实现队列、O(1)最小栈 — 能手撕</li>
+<li><b>二叉树</b>：前/中/后/层序非递归写法、先序+中序构造、BST删除三情况 — 能手撕</li>
+<li><b>平衡树</b>：AVL四种旋转（LL/RR/LR/RL）、红黑树五大性质（根叶黑/不红红/黑路同）— 能口述</li>
+<li><b>B/B+树</b>：核心区别（数据位置/叶子链表/子树数）、数据库选B+树的两个原因 — 能口述</li>
+<li><b>堆</b>：插入上浮/删除下沉、建堆O(n)原因、堆排序过程 — 能手撕建堆+排序</li>
+<li><b>哈希</b>：四种冲突解决、装填因子0.75、平均O(1)最坏O(n)原因 — 能口述</li>
+<li><b>图遍历</b>：DFS用栈/BFS用队列、各自应用场景 — 能口述+手撕BFS</li>
+<li><b>最小生成树</b>：Prim加点(稠密图)/Kruskal加边+并查集(稀疏图) — 能口述</li>
+<li><b>最短路径</b>：Dijkstra单源贪心(不处理负权)/Floyd多源DP O(V³) — 能口述</li>
+<li><b>拓扑排序</b>：Kahn算法(入度0入队)、判环方法 — 能手撕</li>
+<li><b>排序对比</b>：八种排序的最好/平均/最坏/空间/稳定性 — 背表</li>
+<li><b>快排</b>：partition两种写法(Lomuto/Hoare)、避免O(n²)的方法 — 能手撕</li>
+<li><b>归并</b>：为什么适合链表和外部排序 — 能口述</li>
+<li><b>二分查找</b>：前提(有序+顺序存储)、lo<=hi、mid防溢出、变体边界 — 能手撕</li>
+<li><b>KMP</b>：next数组含义、主串不回退原理、nextval优化 — 能口述</li>
+<li><b>算法思想</b>：贪心/DP/分治区别、递归转非递归(用栈) — 能口述</li>
+<li><b>Top K</b>：堆O(nlogK) vs 快速选择O(n)、各自适用场景 — 能口述</li>
+<li><b>布隆过滤器</b>：不会漏判的原因、不支持删除 — 能口述</li>
+<li><b>哈夫曼树</b>：构造过程、前缀编码、无度为1结点 — 能口述</li>
+<li><b>复杂度</b>：常见递推式(归并2T(n/2)+n→O(nlogn)、二分T(n/2)+1→O(logn)) — 能推导</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>数据结构 · 预推免面试复习问答 · 按面试考察频率组织</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>操作系统 · 预推免面试复习问答</title>
+<style>
+:root{
+  --nav-bg:#0a1a2e;--nav-bg2:#0d2340;--nav-text:#a8c4e0;--nav-active:#4ecca3;
+  --nav-hover:#1a3a5c;--content-bg:#f8fbff;--card-bg:#ffffff;
+  --title-blue:#1a5fb4;--title-blue2:#2563eb;--green:#0d9488;--green-light:#14b8a6;
+  --text:#1e293b;--text-light:#475569;--border:#e2e8f0;
+  --code-bg:#0f172a;--code-text:#e2e8f0;--quote-bg:#f0fdf4;--quote-border:#10b981;
+  --tip-bg:#eff6ff;--tip-border:#3b82f6;--warn-bg:#fff7ed;--warn-border:#f97316;
+  --star:#7dd3fc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:var(--content-bg);color:var(--text);line-height:1.8;font-size:15px;}
+#sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:linear-gradient(180deg,var(--nav-bg) 0%,var(--nav-bg2) 100%);overflow-y:auto;z-index:100;}
+#sidebar::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 60% 70%,rgba(125,211,252,.5),transparent),radial-gradient(1px 1px at 40% 50%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 80% 20%,rgba(78,204,163,.4),transparent),radial-gradient(1px 1px at 30% 80%,rgba(255,255,255,.3),transparent),radial-gradient(2px 2px at 70% 40%,rgba(125,211,252,.3),transparent),radial-gradient(1px 1px at 50% 10%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 90% 60%,rgba(78,204,163,.3),transparent),radial-gradient(1px 1px at 10% 60%,rgba(255,255,255,.4),transparent),radial-gradient(2px 2px at 85% 85%,rgba(255,255,255,.3),transparent);pointer-events:none;}
+.sidebar-title{padding:24px 20px 16px;font-size:18px;font-weight:700;color:#fff;border-bottom:1px solid rgba(125,211,252,.15);position:relative;z-index:1;}
+.sidebar-title span{color:var(--nav-active);font-size:13px;display:block;margin-top:4px;font-weight:400;}
+.nav-section{position:relative;z-index:1;}
+.nav-section-title{padding:10px 20px 6px;font-size:11px;font-weight:600;color:var(--star);letter-spacing:1px;text-transform:uppercase;opacity:.7;}
+.nav-item{display:block;padding:7px 20px 7px 28px;font-size:13px;color:var(--nav-text);text-decoration:none;border-left:3px solid transparent;transition:all .15s;position:relative;z-index:1;line-height:1.5;}
+.nav-item:hover{background:var(--nav-hover);color:#fff;}
+.nav-item.active{background:var(--nav-hover);color:var(--nav-active);border-left-color:var(--nav-active);}
+.nav-item.sub{padding-left:36px;font-size:12px;}
+#main{margin-left:260px;padding:32px 48px;max-width:calc(100vw - 260px);}
+.hero{background:linear-gradient(135deg,#0a1a2e 0%,#0d2340 50%,#134e4a 100%);border-radius:12px;padding:36px 40px;color:#fff;margin-bottom:32px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 40% 60%,rgba(125,211,252,.4),transparent),radial-gradient(2px 2px at 70% 30%,rgba(78,204,163,.3),transparent),radial-gradient(1px 1px at 90% 70%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 20% 80%,rgba(125,211,252,.3),transparent),radial-gradient(1px 1px at 60% 90%,rgba(255,255,255,.2),transparent);}
+.hero h1{font-size:26px;position:relative;z-index:1;margin-bottom:8px;}
+.hero p{font-size:14px;color:var(--star);position:relative;z-index:1;max-width:700px;}
+.hero .badge{display:inline-block;background:rgba(78,204,163,.2);color:var(--nav-active);border:1px solid rgba(78,204,163,.3);border-radius:20px;padding:2px 12px;font-size:12px;margin:4px 6px 4px 0;position:relative;z-index:1;}
+.part{margin-bottom:40px;scroll-margin-top:20px;}
+.part-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.part-num{background:linear-gradient(135deg,var(--title-blue),var(--green));color:#fff;font-size:13px;font-weight:700;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.part-title{font-size:21px;font-weight:700;color:var(--title-blue);}
+.part-desc{font-size:13px;color:var(--text-light);margin-left:auto;}
+.qa{margin-bottom:10px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card-bg);}
+details summary{cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:600;color:var(--title-blue2);list-style:none;display:flex;align-items:flex-start;gap:8px;transition:background .12s;}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{content:'▶';font-size:10px;color:var(--green);margin-top:5px;flex-shrink:0;transition:transform .15s;}
+details[open] summary::before{transform:rotate(90deg);}
+details summary:hover{background:#f0f7ff;}
+.qa-body{padding:0 18px 16px 34px;font-size:14px;color:var(--text);line-height:1.85;}
+.qa-body p{margin-bottom:8px;}
+.qa-body ul,.qa-body ol{margin:6px 0 8px 18px;}
+.qa-body li{margin-bottom:4px;}
+.qa-body strong{color:var(--title-blue);font-weight:600;}
+.qa-body em{color:var(--green);font-style:normal;font-weight:500;}
+.qa-body code{background:#f1f5f9;color:#be123c;padding:1px 5px;border-radius:4px;font-size:13px;font-family:"Consolas","Courier New",monospace;}
+pre{background:var(--code-bg);color:var(--code-text);padding:12px 16px;border-radius:8px;overflow-x:auto;font-size:13px;font-family:"Consolas","Courier New",monospace;margin:8px 0;line-height:1.5;}
+pre code{background:none;color:inherit;padding:0;border-radius:0;}
+blockquote{background:var(--quote-bg);border-left:3px solid var(--quote-border);border-radius:0 6px 6px 0;padding:6px 14px;margin:8px 0;font-size:13px;color:var(--text-light);width:fit-content;max-width:100%;}
+.tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 6px 6px 0;padding:8px 14px;margin:8px 0;font-size:13px;color:var(--text-light);}
+.warn{background:var(--warn-bg);border-left:3px solid var(--warn-border);border-radius:0 6px 6px 0;padding:8px 14px;margin:8px 0;font-size:13px;color:var(--text-light);}
+.tip::before{content:'💡 ';font-size:14px;}.warn::before{content:'⚠️ ';font-size:14px;}
+.tag{display:inline-block;background:#e0f2fe;color:var(--title-blue);border-radius:4px;padding:1px 8px;font-size:12px;margin:2px;}
+.tag.green{background:#d1fae5;color:var(--green);}.tag.red{background:#fee2e2;color:#dc2626;}.tag.orange{background:#ffedd5;color:#ea580c;}.tag.purple{background:#f3e8ff;color:#7c3aed;}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;}
+th{background:#f1f5f9;color:var(--title-blue);font-weight:600;}
+tr:nth-child(even){background:#f8fafc;}
+.compare-table th:first-child{background:var(--nav-bg);color:#fff;}
+.step{display:flex;gap:10px;margin:8px 0;align-items:flex-start;}
+.step-num{background:var(--green);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.step-content{flex:1;}
+.formula{text-align:center;margin:10px 0;font-size:14px;background:#f8fafc;padding:8px;border-radius:6px;border:1px dashed var(--border);}
+.follow-chain{background:linear-gradient(135deg,#f0f9ff,#f0fdfa);border:1px solid #bae6fd;border-radius:8px;padding:14px 18px;margin:10px 0;}
+.follow-chain .chain-title{font-weight:700;color:var(--title-blue);margin-bottom:8px;font-size:14px;}
+.follow-chain .chain-item{margin:6px 0;padding-left:12px;border-left:2px solid var(--green-light);font-size:13.5px;}
+.follow-chain .chain-q{color:var(--title-blue2);font-weight:600;}
+.follow-chain .chain-a{color:var(--text);margin-top:2px;}
+.cheat-box{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:16px;}
+.cheat-box h3{color:var(--title-blue);font-size:16px;margin-bottom:8px;}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.cheat-item{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:13px;}
+.cheat-item strong{color:var(--title-blue);}
+.cheat-item .desc{color:var(--text-light);font-size:12px;margin-top:2px;}
+.back-top{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--title-blue),var(--green));color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.back-top.show{opacity:1;}
+@media(max-width:900px){#sidebar{width:200px;}#main{margin-left:200px;padding:24px 20px;max-width:calc(100vw - 200px);}}
+@media(max-width:600px){#sidebar{width:0;}#main{margin-left:0;padding:16px;}}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+<div class="sidebar-title">操作系统面试复习<span>预推免 · 夏令营 · 考研复试</span></div>
+<div class="nav-section">
+<div class="nav-section-title">基础与进程</div>
+<a class="nav-item" href="#part1">一、OS概述</a>
+<a class="nav-item sub" href="#part1">功能/并发并行/用户态内核态</a>
+<a class="nav-item" href="#part2">二、进程与线程</a>
+<a class="nav-item sub" href="#part2">PCB/线程/用户级内核级/进程vs线程</a>
+<a class="nav-item" href="#part3">三、进程状态与通信</a>
+<a class="nav-item sub" href="#part3">状态转换/孤儿僵尸/上下文切换/IPC</a>
+<a class="nav-item" href="#part4">四、CPU调度</a>
+<a class="nav-item sub" href="#part4">FCFS/SJF/RR/多级反馈队列/计算</a>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">同步与死锁</div>
+<a class="nav-item" href="#part5">五、同步与互斥</a>
+<a class="nav-item sub" href="#part5">临界区/锁/信号量/生产者消费者</a>
+<a class="nav-item" href="#part6">六、死锁</a>
+<a class="nav-item sub" href="#part6">四条件/银行家/预防/检测</a>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">内存管理</div>
+<a class="nav-item" href="#part7">七、内存管理</a>
+<a class="nav-item sub" href="#part7">分区/分页/分段/段页式/碎片</a>
+<a class="nav-item" href="#part8">八、虚拟内存</a>
+<a class="nav-item sub" href="#part8">页面置换/缺页/工作集/抖动/COW</a>
+<a class="nav-item" href="#part9">九、页表与TLB</a>
+<a class="nav-item sub" href="#part9">多级页表/TLB/地址转换</a>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">文件与IO</div>
+<a class="nav-item" href="#part10">十、文件系统</a>
+<a class="nav-item sub" href="#part10">inode/硬软链接/文件打开/磁盘管理</a>
+<a class="nav-item" href="#part11">十一、I/O与设备</a>
+<a class="nav-item sub" href="#part11">DMA/select/poll/epoll/阻塞非阻塞</a>
+<a class="nav-item" href="#part12">十二、中断与系统调用</a>
+<a class="nav-item sub" href="#part12">中断/软中断/陷入/fork/exec/wait</a>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">实战与速记</div>
+<a class="nav-item" href="#part13">十三、Linux机制</a>
+<a class="nav-item sub" href="#part13">Linux进程/调度/epoll/Page Cache</a>
+<a class="nav-item" href="#part14">十四、经典流程题</a>
+<a class="nav-item sub" href="#part14">进程创建/文件打开/缺页/IO流程</a>
+<a class="nav-item" href="#part15">十五、高频必背</a>
+<a class="nav-item" href="#part16">十六、核心概念对比</a>
+<a class="nav-item" href="#part17">十七、经典流程速查</a>
+<a class="nav-item" href="#part18">十八、计算题速查</a>
+<a class="nav-item" href="#part19">十九、连续追问链</a>
+<a class="nav-item" href="#part20">二十、面试前速刷</a>
+</div>
+</nav>
+
+<div id="main">
+
+<div class="hero">
+<h1>操作系统 · 预推免面试复习问答</h1>
+<p>从零基础到深度追问，覆盖OS全流程核心知识、高频考点、经典流程与计算题。每道题可点击展开答案。</p>
+<div>
+<span class="badge">基于华五/985保研真实面经</span>
+<span class="badge">2023夏令营预推免亲历整理</span>
+<span class="badge">内存管理·进程管理为重点</span>
+<span class="badge">含计算题与流程题</span>
+</div>
+</div>
+
+<!-- Part 1: OS概述 -->
+<div class="part" id="part1">
+<div class="part-header"><div class="part-num">1</div><div class="part-title">操作系统概述</div><div class="part-desc">OS功能 · 并发vs并行 · 用户态vs内核态 · 中断</div></div>
+
+<details><summary>1.1 操作系统是什么？它的功能有哪些？</summary>
+<div class="qa-body">
+<p><strong>操作系统（OS）</strong>是管理计算机硬件和软件资源的系统软件，是用户与计算机之间的接口，是<strong>最核心的系统软件</strong>。</p>
+<p>OS的五大核心功能：</p>
+<ul>
+<li><strong>进程管理</strong>：进程的创建、销毁、切换、调度、进程间通信</li>
+<li><strong>内存管理</strong>：内存的分配与回收、虚拟内存、地址转换、内存保护</li>
+<li><strong>文件系统管理</strong>：文件的创建/删除/读写、目录结构、磁盘空间分配</li>
+<li><strong>设备管理</strong>：设备驱动、设备分配、中断处理、I/O控制</li>
+<li><strong>网络系统</strong>：网络协议栈管理、提供socket等网络系统调用</li>
+</ul>
+<blockquote>面试要点：能说出五大功能模块，并简述每个模块做什么。保研面经中此题为★★★★★高频题。</blockquote>
+</div></details>
+
+<details><summary>1.2 并发和并行有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th></th><th>并发（Concurrency）</th><th>并行（Parallelism）</th></tr>
+<tr><td>定义</td><td>同一时间间隔内交替处理多个任务</td><td>同一时刻同时处理多个任务</td></tr>
+<tr><td>CPU要求</td><td>单核即可（快速切换）</td><td>需要多核/多CPU</td></tr>
+<tr><td>本质</td><td>宏观同时，微观交替</td><td>真正同时</td></tr>
+<tr><td>类比</td><td>一个人同时做两道菜（来回切换）</td><td>两个人各做一道菜</td></tr>
+</table>
+<p><strong>并发</strong>：一个CPU在多个任务间快速切换（时间片轮转），宏观上看似同时，微观上是交替执行。</p>
+<p><strong>并行</strong>：多个CPU各自同时执行不同任务，是物理上的真正同时。</p>
+<blockquote>单核CPU只能并发不能并行。多核CPU既可并发也可并行。</blockquote>
+</div></details>
+
+<details><summary>1.3 什么是用户态和内核态？为什么要区分？</summary>
+<div class="qa-body">
+<p><strong>用户态（User Mode）</strong>：CPU只能执行非特权指令，不能直接访问硬件。</p>
+<p><strong>内核态（Kernel Mode）</strong>：CPU可以执行全部指令（包括特权指令），能直接访问硬件。</p>
+<p><strong>为什么要区分</strong>：</p>
+<ul>
+<li><strong>安全性</strong>：防止用户程序直接操作硬件或访问其他进程的内存，避免恶意或意外破坏</li>
+<li><strong>稳定性</strong>：用户程序崩溃不会影响整个系统；内核态代码出错才会蓝屏/panic</li>
+<li><strong>权限隔离</strong>：关键操作（I/O、内存分配、进程创建）只能由内核完成</li>
+</ul>
+<p>什么时候从用户态切换到内核态？</p>
+<ul>
+<li><strong>系统调用</strong>：用户程序主动请求内核服务（如 read、write、fork）</li>
+<li><strong>异常/陷阱</strong>：程序执行出错（如除零、缺页）触发进入内核</li>
+<li><strong>中断</strong>：外部设备发出中断信号（如时钟中断、I/O完成中断）</li>
+</ul>
+<blockquote>保研高频题（★★★★★）。面试官追问：切换的代价是什么？答：保存/恢复寄存器、切换页表（TLB可能flush）、特权级别切换，开销较大。</blockquote>
+</div></details>
+
+<details><summary>1.4 中断和系统调用有什么区别？</summary>
+<div class="qa-body">
+<p><strong>中断（Interrupt）</strong>：CPU对异步事件的响应，暂停当前执行，保存上下文，转去处理中断，完成后返回。</p>
+<p>中断分为两类：</p>
+<ul>
+<li><strong>硬中断（外部中断）</strong>：由外部硬件发出，如时钟中断、I/O完成、键盘输入。是<strong>异步</strong>的。</li>
+<li><strong>软中断（内部中断/异常）</strong>：由CPU执行指令时产生，如除零、缺页、系统调用。是<strong>同步</strong>的。</li>
+</ul>
+<p><strong>系统调用</strong>是一种特殊的软中断：用户程序通过执行陷入指令（如 int 0x80 / syscall）主动产生中断，进入内核态请求服务。</p>
+<table>
+<tr><th>维度</th><th>硬中断</th><th>软中断/异常</th><th>系统调用</th></tr>
+<tr><td>来源</td><td>外部硬件</td><td>CPU执行指令</td><td>用户程序主动请求</td></tr>
+<tr><td>时机</td><td>异步（随时可能）</td><td>同步（指令执行时）</td><td>同步（程序主动发起）</td></tr>
+<tr><td>关系</td><td>—</td><td>包含系统调用</td><td>是软中断的一种</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 1 -->
+
+<!-- Part 2: 进程与线程 -->
+<div class="part" id="part2">
+<div class="part-header"><div class="part-num">2</div><div class="part-title">进程与线程</div><div class="part-desc">程序vs进程 · PCB · 线程 · 用户级/内核级线程 · 进程vs线程</div></div>
+
+<details><summary>2.1 程序和进程有什么区别？什么是进程？</summary>
+<div class="qa-body">
+<p><strong>程序</strong>是静态的，是存放在磁盘上的可执行文件，是代码的集合。</p>
+<p><strong>进程</strong>是程序的一次执行过程，是动态的，是<strong>系统进行资源分配和调度的基本单位</strong>。</p>
+<table>
+<tr><th>维度</th><th>程序</th><th>进程</th></tr>
+<tr><td>性质</td><td>静态（磁盘上的文件）</td><td>动态（执行中的实例）</td></tr>
+<tr><td>生命周期</td><td>永久存在（直到删除）</td><td>有创建和终止</td></tr>
+<tr><td>资源</td><td>不占内存等资源</td><td>占有内存、打开的文件等</td></tr>
+<tr><td>对应关系</td><td>一个程序可对应多个进程</td><td>一个进程对应一个程序</td></tr>
+</table>
+<p>类比：程序是菜谱（静态文本），进程是按菜谱做菜的过程（动态执行）。</p>
+</div></details>
+
+<details><summary>2.2 什么是PCB？为什么需要PCB？</summary>
+<div class="qa-body">
+<p><strong>PCB（Process Control Block，进程控制块）</strong>是操作系统为每个进程维护的数据结构，记录进程的全部管理信息。<strong>PCB是进程存在的唯一标志</strong>——有PCB就有进程，PCB被回收则进程终止。</p>
+<p>PCB中包含的信息：</p>
+<ul>
+<li><strong>进程标识信息</strong>：PID（进程ID）、PPID（父进程ID）、UID（用户ID）</li>
+<li><strong>处理器状态</strong>：寄存器值、程序计数器（PC）、栈指针（保存上下文用于切换）</li>
+<li><strong>进程调度信息</strong>：进程状态、优先级、调度所需信息</li>
+<li><strong>进程控制信息</strong>：内存指针（页表/段表）、打开的文件列表、信号量、IPC信息</li>
+</ul>
+<p><strong>为什么需要PCB</strong>：进程切换时需要保存当前进程的所有状态（寄存器、PC等），以便后续恢复执行。PCB就是保存这些信息的"档案"。</p>
+</div></details>
+
+<details><summary>2.3 什么是线程？为什么有了进程还需要线程？</summary>
+<div class="qa-body">
+<p><strong>线程（Thread）</strong>是进程内的执行单元，是<strong>CPU调度的基本单位</strong>。一个进程可以包含多个线程，它们共享进程的资源（内存空间、文件描述符等），但各自有独立的栈、寄存器和PC。</p>
+<p><strong>为什么需要线程</strong>：</p>
+<ul>
+<li><strong>进程切换开销大</strong>：进程切换需要切换页表、刷新TLB、保存/恢复大量上下文</li>
+<li><strong>进程间通信复杂</strong>：进程间内存隔离，需要IPC（管道、消息队列等）开销大</li>
+<li><strong>线程更轻量</strong>：同一进程的线程共享内存，切换不需切换页表，通信直接通过共享变量</li>
+<li><strong>提高并发性</strong>：多线程可以在多核CPU上真正并行执行</li>
+</ul>
+<table>
+<tr><th>维度</th><th>进程</th><th>线程</th></tr>
+<tr><td>基本单位</td><td>资源分配的基本单位</td><td>CPU调度的基本单位</td></tr>
+<tr><td>地址空间</td><td>独立（隔离）</td><td>共享（同一进程的线程）</td></tr>
+<tr><td>切换开销</td><td>大（切换页表等）</td><td>小（不切页表）</td></tr>
+<tr><td>通信</td><td>需IPC（管道/消息队列等）</td><td>直接共享内存</td></tr>
+<tr><td>崩溃影响</td><td>进程崩溃不影响其他进程</td><td>线程崩溃导致整个进程崩溃</td></tr>
+<tr><td>拥有资源</td><td>拥有独立的地址空间和资源</td><td>共享进程资源，只有独立栈和PC</td></tr>
+</table>
+<blockquote>保研最高频题（★★★★★★）。追问：线程为什么切换更轻量？答：同一进程的线程共享页表和地址空间，切换时不需要切换页表、不需要flush TLB，只需保存/恢复寄存器和栈指针。</blockquote>
+</div></details>
+
+<details><summary>2.4 用户级线程和内核级线程有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>维度</th><th>用户级线程</th><th>内核级线程</th></tr>
+<tr><td>管理方</td><td>用户空间的线程库（如 pthread）</td><td>操作系统内核</td></tr>
+<tr><td>内核可见性</td><td>内核不知道其存在（只看到进程）</td><td>内核直接管理</td></tr>
+<tr><td>调度</td><td>由线程库调度，不参与内核调度</td><td>由内核调度</td></tr>
+<tr><td>系统调用阻塞</td><td>一个线程阻塞→整个进程阻塞</td><td>一个线程阻塞→其他线程可执行</td></tr>
+<tr><td>多核利用</td><td>不能利用多核（内核只给一个CPU）</td><td>能利用多核</td></tr>
+<tr><td>切换开销</td><td>极小（用户态完成）</td><td>较大（需进入内核态）</td></tr>
+</table>
+<p><strong>线程模型（映射方式）</strong>：</p>
+<ul>
+<li><strong>1:1模型</strong>：每个用户线程对应一个内核线程（Linux pthread 默认）。优点：可利用多核；缺点：创建开销大</li>
+<li><strong>N:1模型</strong>：多个用户线程映射到一个内核线程。优点：切换快；缺点：不能用多核、一个阻塞全阻塞</li>
+<li><strong>N:M模型</strong>：多个用户线程映射到多个内核线程。结合两者优点，如 Go 的 goroutine</li>
+</ul>
+</div></details>
+
+<details><summary>2.5 上下文切换到底切换了什么？</summary>
+<div class="qa-body">
+<p><strong>上下文切换（Context Switch）</strong>是CPU从执行一个进程/线程切换到另一个的过程。</p>
+<p>切换的具体内容：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>保存当前进程上下文</strong>：将当前CPU寄存器值、程序计数器（PC）、栈指针（SP）保存到当前进程的PCB中</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>加载新进程上下文</strong>：从新进程的PCB中恢复寄存器、PC、SP</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>切换页表</strong>（仅进程切换时）：将页表基址寄存器指向新进程的页表，可能导致TLB flush</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>切换地址空间</strong>（仅进程切换时）：虚拟内存映射改变</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>cache影响</strong>：切换后cache可能大量miss，需要预热</div></div>
+
+<p><strong>进程切换 vs 线程切换</strong>：</p>
+<ul>
+<li>进程切换：需要切换页表、地址空间 → 开销大（TLB flush、cache miss）</li>
+<li>同进程线程切换：共享地址空间，不切页表 → 开销小（只切寄存器和栈）</li>
+</ul>
+<blockquote>追问链高频：什么是上下文切换→切换了什么→为什么进程切换比线程慢→页表切换→TLB flush→cache miss。</blockquote>
+</div></details>
+
+</div><!-- end Part 2 -->
+
+<!-- Part 3: 进程状态与通信 -->
+<div class="part" id="part3">
+<div class="part-header"><div class="part-num">3</div><div class="part-title">进程状态与通信</div><div class="part-desc">进程状态转换 · 孤儿/僵尸进程 · IPC</div></div>
+
+<details><summary>3.1 进程有哪些状态？状态如何转换？</summary>
+<div class="qa-body">
+<p>进程的三种基本状态：</p>
+<ul>
+<li><strong>就绪（Ready）</strong>：已获得除CPU外的所有资源，等待被调度执行</li>
+<li><strong>运行（Running）</strong>：正在CPU上执行</li>
+<li><strong>阻塞（Blocked/Waiting）</strong>：等待某事件（如I/O完成、信号量）</li>
+</ul>
+<pre><code>       时间片到/被抢占
+    ┌──────────────────┐
+    ▼                   │
+  就绪 ←───────────── 运行
+    │  调度获得CPU  ▲
+    │               │ 事件完成(I/O done)
+    ▼               │
+  阻塞 ────────────┘
+    等待I/O等事件</code></pre>
+<p>五状态模型（加上创建和终止）：</p>
+<pre><code>创建 → 就绪 ⇄ 运行 → 终止
+            │  │
+            ▼  │
+          阻塞─┘</code></pre>
+<p><strong>关键规则</strong>：</p>
+<ul>
+<li>阻塞态<strong>不能直接转为运行态</strong>，必须先转为就绪态</li>
+<li>运行态→阻塞态是主动的（等待I/O等）；运行态→就绪态是被动的（时间片到/被抢占）</li>
+<li>只有就绪态→运行态需要调度器参与</li>
+</ul>
+<blockquote>保研高频考点：阻塞不能直接到运行。这个规则在多个面经中被提及。</blockquote>
+</div></details>
+
+<details><summary>3.2 什么是孤儿进程和僵尸进程？</summary>
+<div class="qa-body">
+<p><strong>孤儿进程（Orphan Process）</strong>：父进程先于子进程结束，子进程成为孤儿。</p>
+<ul>
+<li>孤儿进程会被 init 进程（PID=1）收养</li>
+<li>孤儿进程<strong>没有危害</strong>，init 会负责回收它们</li>
+</ul>
+<p><strong>僵尸进程（Zombie Process）</strong>：子进程已结束，但父进程<strong>没有调用 wait/waitpid 回收</strong>，子进程的PCB仍留在系统中。</p>
+<ul>
+<li>僵尸进程占用PID和少量内存（PCB）</li>
+<li>大量僵尸进程会<strong>耗尽PID资源</strong>，导致无法创建新进程</li>
+<li><strong>解决方法</strong>：①父进程调用 wait/waitpid 回收 ②杀掉父进程让init收养后回收</li>
+</ul>
+<pre><code>Linux进程状态中:
+  Z = Zombie（僵尸状态）
+  R = Running
+  S = Interruptible Sleep（可中断睡眠）
+  D = Uninterruptible Sleep（不可中断睡眠）
+  T = Stopped（停止）</code></pre>
+</div></details>
+
+<details><summary>3.3 进程间通信（IPC）有哪些方式？</summary>
+<div class="qa-body">
+<p><strong>进程间通信（IPC, Inter-Process Communication）</strong>方式：</p>
+<table>
+<tr><th>方式</th><th>原理</th><th>特点</th></tr>
+<tr><td>管道（Pipe）</td><td>内核缓冲区，一端写一端读</td><td>半双工；匿名管道需父子关系；命名管道不需</td></tr>
+<tr><td>消息队列</td><td>内核中的消息链表</td><td>克服管道无格式/大小限制；可独立读写</td></tr>
+<tr><td>共享内存</td><td>多个进程映射到同一物理内存</td><td><strong>最快的IPC方式</strong>；需配合同步机制</td></tr>
+<tr><td>信号量（Semaphore）</td><td>计数器控制资源访问</td><td>主要用于同步，不传数据</td></tr>
+<tr><td>信号（Signal）</td><td>软件中断通知</td><td>异步；如 SIGKILL、SIGINT</td></tr>
+<tr><td>Socket</td><td>网络通信接口</td><td>可跨主机；最通用</td></tr>
+</table>
+<p><strong>共享内存为什么最快</strong>：进程直接读写同一块物理内存，不需要内核拷贝数据（管道、消息队列都需要内核中转）。但需要额外的同步机制（信号量、互斥锁）来防止竞争。</p>
+<blockquote>保研高频题（★★★★★）。追问：管道和消息队列的区别？共享内存为什么最快？</blockquote>
+</div></details>
+
+<details><summary>3.4 管道、消息队列、共享内存、信号、Socket各有什么特点？</summary>
+<div class="qa-body">
+<p><strong>管道（Pipe）</strong>：</p>
+<ul>
+<li>本质是内核内存中的一块缓冲区</li>
+<li>匿名管道：只能用于有亲缘关系的进程（父子进程），半双工</li>
+<li>命名管道（FIFO）：任意进程可用，有文件系统中的路径名</li>
+<li>数据一旦读出就不存在（管道是字节流）</li>
+</ul>
+<p><strong>消息队列</strong>：</p>
+<ul>
+<li>内核中的消息链表，按消息为单位存取</li>
+<li>克服了管道的缺点：有消息边界、可独立读写、可按类型读取</li>
+<li>仍然需要内核拷贝（用户态→内核→用户态）</li>
+</ul>
+<p><strong>共享内存</strong>：</p>
+<ul>
+<li>多个进程的虚拟地址映射到同一物理页</li>
+<li>读写不需要经过内核，直接访问内存 → 最快</li>
+<li>需要配合信号量/互斥锁实现同步</li>
+</ul>
+<p><strong>信号（Signal）</strong>：</p>
+<ul>
+<li>异步通知机制，类似于硬件中断的软件模拟</li>
+<li>常用信号：SIGKILL(9)、SIGTERM(15)、SIGINT(Ctrl+C)、SIGCHLD、SIGSEGV</li>
+<li>只能传递信号编号，不能传大量数据</li>
+</ul>
+<p><strong>Socket</strong>：</p>
+<ul>
+<li>最通用的IPC，支持跨主机通信</li>
+<li>可用于TCP/UDP网络通信，也可用于本地Unix Domain Socket</li>
+</ul>
+</div></details>
+
+</div><!-- end Part 3 -->
+
+<!-- Part 4: CPU调度 -->
+<div class="part" id="part4">
+<div class="part-header"><div class="part-num">4</div><div class="part-title">CPU调度</div><div class="part-desc">调度目标 · FCFS · SJF · SRTF · 优先级 · RR · 多级反馈队列 · 计算题</div></div>
+
+<details><summary>4.1 CPU调度的目标是什么？有哪些性能指标？</summary>
+<div class="qa-body">
+<p>调度算法的设计目标：</p>
+<ul>
+<li><strong>CPU利用率</strong>：CPU忙的时间占总时间的比例（越高越好）</li>
+<li><strong>吞吐量</strong>：单位时间内完成的进程数（越高越好）</li>
+<li><strong>周转时间</strong> = 完成时间 - 到达时间（越短越好）</li>
+<li><strong>等待时间</strong> = 在就绪队列中等待的总时间（越短越好）</li>
+<li><strong>响应时间</strong>：从提交到首次响应的时间（交互系统关注）</li>
+<li><strong>公平性</strong>：各进程公平获得CPU时间</li>
+</ul>
+<p>关键公式：</p>
+<div class="formula">周转时间 = 完成时间 - 到达时间<br>等待时间 = 周转时间 - 运行时间<br>带权周转时间 = 周转时间 / 运行时间</div>
+</div></details>
+
+<details><summary>4.2 先来先服务（FCFS）和短作业优先（SJF）各有什么优缺点？</summary>
+<div class="qa-body">
+<table>
+<tr><th>算法</th><th>原理</th><th>优点</th><th>缺点</th></tr>
+<tr><td>FCFS（先来先服务）</td><td>按到达顺序排队执行</td><td>简单公平</td><td>护航效应（长作业拖慢短作业）；对I/O密集型不友好</td></tr>
+<tr><td>SJF（短作业优先）</td><td>优先执行估计时间最短的</td><td>平均等待时间最优</td><td>需要预知运行时间；长作业饥饿</td></tr>
+<tr><td>SRTF（短剩余时间优先）</td><td>SJF的抢占式版本</td><td>平均等待时间更优</td><td>需要频繁切换；长作业更易饥饿</td></tr>
+</table>
+<p><strong>护航效应（Convoy Effect）</strong>：一个长作业在前面，后面所有短作业都要等它完成，导致短作业等待时间很长。</p>
+</div></details>
+
+<details><summary>4.3 时间片轮转（RR）和多级反馈队列调度</summary>
+<div class="qa-body">
+<p><strong>时间片轮转（Round Robin, RR）</strong>：</p>
+<ul>
+<li>所有就绪进程排成队列，每个进程执行一个时间片后切换到下一个</li>
+<li>时间片到时发时钟中断，强制切换</li>
+<li>优点：公平、响应快，适合交互式系统</li>
+<li>缺点：时间片太小→切换开销大；太大→退化为FCFS</li>
+</ul>
+<p><strong>多级反馈队列调度（MLFQ）</strong>：</p>
+<ul>
+<li>设置多个就绪队列，优先级从高到低递减</li>
+<li>新进程先进入最高优先级队列</li>
+<li>如果时间片内没完成，降级到下一队列（时间片更长）</li>
+<li>只有高优先级队列为空时，才调度低优先级队列</li>
+<li>优点：兼顾短作业（快完成）和长作业（不饥饿）；不需要预知运行时间</li>
+</ul>
+<pre><code>多级反馈队列示意:
+  Q1(优先级最高, 时间片=2ms)  → 没完成则降级
+  Q2(优先级中,   时间片=4ms)  → 没完成则降级
+  Q3(优先级最低, 时间片=8ms)  → 没完成则继续在Q3轮转</code></pre>
+</div></details>
+
+<details><summary>4.4 【计算题】FCFS和SJF调度计算</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：有4个进程，到达时间和运行时间如下：</p>
+<table>
+<tr><th>进程</th><th>到达时间</th><th>运行时间</th></tr>
+<tr><td>P1</td><td>0</td><td>7</td></tr>
+<tr><td>P2</td><td>2</td><td>4</td></tr>
+<tr><td>P3</td><td>4</td><td>1</td></tr>
+<tr><td>P4</td><td>5</td><td>4</td></tr>
+</table>
+<p><strong>FCFS调度</strong>（按到达顺序执行）：</p>
+<pre><code>P1(0-7) → P2(7-11) → P3(11-12) → P4(12-16)
+
+进程  到达  运行  开始  完成  周转   等待
+P1    0     7     0     7     7      0
+P2    2     4     7     11    9      5
+P3    4     1     11    12    8      7
+P4    5     4     12    16    11     7
+
+平均周转时间 = (7+9+8+11)/4 = 8.75
+平均等待时间 = (0+5+7+7)/4 = 4.75</code></pre>
+<p><strong>SJF调度</strong>（非抢占式，在可运行进程中选最短的）：</p>
+<pre><code>t=0: 只有P1到达，执行P1
+t=7: P2,P3,P4都已到达，按运行时间排序: P3(1) < P2(4) = P4(4)
+     先执行P3
+P1(0-7) → P3(7-8) → P2(8-12) → P4(12-16)
+
+进程  到达  运行  开始  完成  周转   等待
+P1    0     7     0     7     7      0
+P2    2     4     8     12    10     6
+P3    4     1     7     8     4      3
+P4    5     4     12    16    11     7
+
+平均周转时间 = (7+10+4+11)/4 = 8.0
+平均等待时间 = (0+6+3+7)/4 = 4.0
+
+SJF的平均等待时间(4.0) < FCFS(4.75) ✓</code></pre>
+</div></details>
+
+<details><summary>4.5 【计算题】时间片轮转调度计算</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：同上4个进程，时间片 q=2ms，用RR调度。</p>
+<pre><code>就绪队列变化:
+t=0: [P1], P1执行
+t=2: P2到达, P1时间片到 → [P2, P1]
+t=4: P3到达, P2时间片到 → [P1, P3, P2]  (P1排到P2后面)
+
+执行轨迹:
+P1(0-2) → P2(2-4) → P1(4-6) → P3(6-7) → P2(7-9) → P4(9-11) → 
+P1(11-14) → P2(14-15)... 
+
+更详细的轨迹:
+t=0-2:  P1运行(剩5)
+t=2-4:  P2运行(剩2), P1到队尾
+t=4-6:  P1运行(剩3), P3到达排到P1后面, P2排到P3后面 → 队列[P3,P2,P1]
+  实际: t=4时P1开始, P3到达
+  正确队列管理: P1(剩3)放队尾, P3新到放队尾
+  → [P3(剩1), P2(剩2), P1(剩3)]
+t=6-7:  P3运行完成
+t=7-9:  P2运行完成(剩0), P4到达(5时刻已到)
+  → [P1(剩3), P4(剩4)]
+t=9-11: P1运行(剩1)
+t=11-13: P4运行(剩2)
+t=13-14: P1运行完成
+t=14-16: P4运行完成
+
+完成顺序: P3(7), P2(9), P1(14), P4(16)
+
+平均周转时间 = (14+9+7-4+16-5)/4 = (14+7+3+11)/4 = 8.75</code></pre>
+<div class="tip">RR的响应时间好但周转时间不一定优于SJF。关键在于正确跟踪就绪队列和时间片剩余。</div>
+</div></details>
+
+</div><!-- end Part 4 -->
+
+<!-- Part 5: 同步与互斥 -->
+<div class="part" id="part5">
+<div class="part-header"><div class="part-num">5</div><div class="part-title">同步与互斥</div><div class="part-desc">临界区 · 竞态条件 · 锁 · 信号量 · 条件变量 · 经典问题</div></div>
+
+<details><summary>5.1 什么是临界区、竞态条件？为什么需要锁？</summary>
+<div class="qa-body">
+<p><strong>临界区（Critical Section）</strong>：访问共享资源的代码段。多个进程/线程不能同时进入同一临界区。</p>
+<p><strong>竞态条件（Race Condition）</strong>：多个进程/线程并发访问共享资源，且至少一个是写操作，最终结果取决于执行顺序。</p>
+<pre><code>// 竞态条件示例
+int balance = 100;
+
+// 线程1: 存钱
+balance = balance + 50;  // 读balance(100) → 计算150 → 写150
+
+// 线程2: 取钱
+balance = balance - 30;  // 读balance(100?) → 计算70 → 写70
+
+// 如果两个线程交错执行:
+// T1读balance=100 → T2读balance=100 → T1写150 → T2写70
+// 结果: balance=70（错误！应该是120）</code></pre>
+<p><strong>为什么需要锁</strong>：确保同一时刻只有一个线程进入临界区，避免竞态条件。</p>
+<p>临界区管理的四个原则：</p>
+<ul>
+<li><strong>互斥</strong>：至多一个进程在临界区内</li>
+<li><strong>空闲让进</strong>：临界区空闲时，应允许一个进程进入</li>
+<li><strong>有限等待</strong>：等待者不能无限等待</li>
+<li><strong>让权等待</strong>：等待时不应占用CPU（应阻塞而非忙等）</li>
+</ul>
+</div></details>
+
+<details><summary>5.2 互斥锁、自旋锁、读写锁有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>锁类型</th><th>原理</th><th>优点</th><th>缺点</th><th>适用场景</th></tr>
+<tr><td>互斥锁（Mutex）</td><td>获取不到就睡眠（阻塞）</td><td>不占用CPU</td><td>切换开销（用户态→内核态）</td><td>临界区长、竞争不激烈</td></tr>
+<tr><td>自旋锁（Spinlock）</td><td>获取不到就忙等（循环检测）</td><td>无切换开销，响应快</td><td>浪费CPU</td><td>临界区极短、多核CPU</td></tr>
+<tr><td>读写锁（RWLock）</td><td>多个读者可同时进入，写者独占</td><td>读多写少时并发度高</td><td>实现复杂，写者可能饥饿</td><td>读多写少场景</td></tr>
+</table>
+<p><strong>互斥锁 vs 自旋锁</strong>关键区别：获取不到锁时的行为——互斥锁<strong>睡眠</strong>（让出CPU），自旋锁<strong>忙等</strong>（不释放CPU，循环检查）。</p>
+<blockquote>追问：自旋锁适合什么场景？答：临界区非常短 + 多核CPU。单核CPU上自旋锁没有意义（忙等浪费唯一的CPU）。</blockquote>
+</div></details>
+
+<details><summary>5.3 什么是信号量？它和锁有什么区别？</summary>
+<div class="qa-body">
+<p><strong>信号量（Semaphore）</strong>：由 Dijkstra 提出，是一个整型变量 S，配合两个原子操作 P 和 V：</p>
+<ul>
+<li><strong>P操作（wait/down）</strong>：S = S - 1；如果 S &lt; 0，则阻塞等待</li>
+<li><strong>V操作（signal/up）</strong>：S = S + 1；如果 S ≤ 0，则唤醒一个等待进程</li>
+</ul>
+<p><strong>信号量的两种用法</strong>：</p>
+<ul>
+<li><strong>互斥</strong>：S 初值 = 1。P→临界区→V。等价于互斥锁。</li>
+<li><strong>同步</strong>：S 初值 = 0。一个进程 V，另一个进程 P。用于前驱后继关系。</li>
+</ul>
+<p><strong>信号量 vs 锁</strong>：</p>
+<table>
+<tr><th>维度</th><th>锁（Mutex）</th><th>信号量（Semaphore）</th></tr>
+<tr><td>值范围</td><td>0或1（二元）</td><td>任意非负整数</td></tr>
+<tr><td>主要用途</td><td>互斥（保护临界区）</td><td>互斥 + 同步（控制执行顺序）</td></tr>
+<tr><td>加锁/解锁</td><td>必须由同一线程解锁</td><td>P和V可由不同进程执行</td></tr>
+<tr><td>计数</td><td>不可计数</td><td>可计数（控制N个资源）</td></tr>
+</table>
+<blockquote>锁是信号量（值为1）的特例。信号量更通用，既能互斥又能同步。</blockquote>
+</div></details>
+
+<details><summary>5.4 生产者-消费者问题如何用信号量解决？</summary>
+<div class="qa-body">
+<pre><code>buffer[N];  // 共享缓冲区
+int in=0, out=0;
+
+// 三个信号量
+semaphore mutex = 1;    // 互斥访问缓冲区
+semaphore empty = N;    // 空槽数量（初始N个空位）
+semaphore full = 0;     // 满槽数量（初始0个数据）
+
+// 生产者
+producer() {
+    while(true) {
+        生产一个产品;
+        P(empty);      // 等待空位（空位-1）
+        P(mutex);      // 获取缓冲区访问权
+        buffer[in] = 产品;
+        in = (in+1) % N;
+        V(mutex);      // 释放缓冲区
+        V(full);        // 增加满槽数（通知消费者）
+    }
+}
+
+// 消费者
+consumer() {
+    while(true) {
+        P(full);       // 等待数据（满槽-1）
+        P(mutex);      // 获取缓冲区访问权
+        产品 = buffer[out];
+        out = (out+1) % N;
+        V(mutex);      // 释放缓冲区
+        V(empty);       // 增加空位数（通知生产者）
+        消费产品;
+    }
+}</code></pre>
+<p><strong>关键点</strong>：</p>
+<ul>
+<li>P(empty) 和 P(full) 在 P(mutex) 之前——否则可能死锁（持有互斥锁后无法获取资源）</li>
+<li>三个信号量各自的角色：mutex管互斥，empty和full管同步</li>
+</ul>
+<div class="warn">如果 P(mutex) 在 P(empty) 之前：生产者获取mutex后等empty，消费者等mutex → 死锁！</div>
+</div></details>
+
+<details><summary>5.5 读者-写者问题和哲学家进餐问题</summary>
+<div class="qa-body">
+<p><strong>读者-写者问题</strong>：</p>
+<ul>
+<li>读者可同时读，写者必须独占</li>
+<li>写者优先 vs 读者优先 vs 公平策略</li>
+<li>用信号量实现：一个互斥锁保护读计数器，一个互斥锁保护数据</li>
+</ul>
+<p><strong>哲学家进餐问题</strong>：</p>
+<p>5个哲学家围圆桌，每人左右各一根筷子，需要两根筷子才能吃饭。</p>
+<p>解决方案：</p>
+<ol>
+<li><strong>限制并发数</strong>：最多允许4个哲学家同时拿筷子（至少有一人能拿到两根）</li>
+<li><strong>奇偶策略</strong>：奇数号先拿左，偶数号先拿右（打破循环等待）</li>
+<li><strong>一次拿两根</strong>：要么同时拿两根，要么都不拿（原子操作）</li>
+</ol>
+<blockquote>哲学家进餐是死锁的经典模型。解决方案本质都是破坏死锁的某个必要条件。</blockquote>
+</div></details>
+
+</div><!-- end Part 5 -->
+
+<!-- Part 6: 死锁 -->
+<div class="part" id="part6">
+<div class="part-header"><div class="part-num">6</div><div class="part-title">死锁</div><div class="part-desc">四条件 · 预防 · 避免 · 银行家算法 · 检测 · 死锁vs饥饿vs活锁</div></div>
+
+<details><summary>6.1 什么是死锁？产生死锁的四个必要条件是什么？</summary>
+<div class="qa-body">
+<p><strong>死锁（Deadlock）</strong>：多个进程因竞争资源而互相等待，若无外力作用都无法继续推进。</p>
+<p><strong>四个必要条件</strong>（缺一不可）：</p>
+<table>
+<tr><th>条件</th><th>含义</th></tr>
+<tr><td><strong>互斥</strong></td><td>资源一次只能被一个进程占用</td></tr>
+<tr><td><strong>请求和保持</strong></td><td>进程已占有资源，又请求新资源，但不释放已占有的</td></tr>
+<tr><td><strong>不可抢占（不可剥夺）</strong></td><td>已分配的资源不能被强行夺取，只能由占有者释放</td></tr>
+<tr><td><strong>循环等待</strong></td><td>存在进程-资源的循环等待链</td></tr>
+</table>
+<blockquote>保研最高频题（★★★★★★）。必须能准确说出四个条件。追问：哪个条件最难破坏？答：互斥条件——某些资源（如打印机）天然就是互斥的，无法共享。</blockquote>
+</div></details>
+
+<details><summary>6.2 如何预防和避免死锁？</summary>
+<div class="qa-body">
+<p><strong>死锁预防</strong>：破坏四个必要条件之一。</p>
+<table>
+<tr><th>破坏条件</th><th>方法</th><th>代价</th></tr>
+<tr><td>互斥</td><td>Spooling技术（如将打印机改为共享服务）</td><td>不是所有资源都能变为可共享</td></tr>
+<tr><td>请求和保持</td><td>一次性分配所有资源</td><td>资源利用率低</td></tr>
+<tr><td>不可抢占</td><td>得不到就释放已占有资源</td><td>实现复杂，可能丢失工作</td></tr>
+<tr><td>循环等待</td><td>资源有序分配（按编号递增请求）</td><td>限制灵活性，可能降低效率</td></tr>
+</table>
+<p><strong>死锁避免</strong>：不破坏条件，而是在分配前检查是否安全。</p>
+<ul>
+<li><strong>安全状态</strong>：存在一个安全序列，能让所有进程按序完成</li>
+<li><strong>不安全状态</strong>：可能发展为死锁（但不一定真死锁）</li>
+<li>代表算法：<strong>银行家算法</strong></li>
+</ul>
+</div></details>
+
+<details><summary>6.3 什么是银行家算法？</summary>
+<div class="qa-body">
+<p><strong>银行家算法</strong>：在每次资源请求时，试探性分配，然后检查系统是否仍处于安全状态。安全则真正分配，否则拒绝（等待）。</p>
+<p>四个数据结构：</p>
+<ul>
+<li><strong>Available</strong>：当前各类资源的可用数量</li>
+<li><strong>Max</strong>：每个进程对各类资源的最大需求</li>
+<li><strong>Allocation</strong>：已分配给每个进程的资源数</li>
+<li><strong>Need = Max - Allocation</strong>：每个进程还需要的资源</li>
+</ul>
+<p><strong>安全性算法</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">设 Work = Available, Finish[i] = false</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">找到一个进程 Pi：Finish[i]=false 且 Need[i] ≤ Work</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">Work += Allocation[i]（Pi完成后释放资源），Finish[i]=true，回到步骤2</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">如果所有 Finish[i]=true → 安全；否则不安全</div></div>
+<blockquote>银行家算法需要预先知道最大需求量，实际中很难做到。因此多用于教学，实际系统多用死锁检测+恢复或鸵鸟策略（忽略死锁）。</blockquote>
+</div></details>
+
+<details><summary>6.4 死锁、饥饿、活锁有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>概念</th><th>定义</th><th>特征</th><th>举例</th></tr>
+<tr><td>死锁</td><td>互相等待，都不前进</td><td>进程<strong>不执行</strong>，卡住</td><td>哲学家各拿一根筷子等对方</td></tr>
+<tr><td>饥饿</td><td>持续得不到资源</td><td>进程<strong>可能执行</strong>但始终拿不到</td><td>SJF中长作业永远等不到CPU</td></tr>
+<tr><td>活锁</td><td>不断改变状态但无法前进</td><td>进程<strong>在执行</strong>但不前进</td><td>两人同时让路又同时不让</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 6 -->
+
+<!-- Part 7: 内存管理 -->
+<div class="part" id="part7">
+<div class="part-header"><div class="part-num">7</div><div class="part-title">内存管理</div><div class="part-desc">连续分配 · 分区 · 分页 · 分段 · 段页式 · 碎片</div></div>
+
+<details><summary>7.1 内存管理有哪些方式？连续分配和非连续分配的区别？</summary>
+<div class="qa-body">
+<p>内存管理方式从简单到复杂：</p>
+<ul>
+<li><strong>单一连续分配</strong>：整个内存分为系统区+用户区，一次只跑一个用户程序</li>
+<li><strong>固定分区分配</strong>：内存分为固定大小的分区，每个分区放一个进程</li>
+<li><strong>动态分区分配</strong>：按需分配分区大小，灵活</li>
+<li><strong>分页（Paging）</strong>：进程拆成固定大小的页，离散存放</li>
+<li><strong>分段（Segmentation）</strong>：按逻辑段（代码段、数据段等）离散存放</li>
+<li><strong>段页式</strong>：先分段，每段再分页</li>
+</ul>
+<p>连续分配 vs 非连续分配：</p>
+<table>
+<tr><th>维度</th><th>连续分配</th><th>非连续分配（分页/分段）</th></tr>
+<tr><td>存放方式</td><td>进程连续存放</td><td>离散存放</td></tr>
+<tr><td>碎片类型</td><td>外部碎片</td><td>内部碎片（分页）</td></tr>
+<tr><td>地址转换</td><td>简单（基地址+偏移）</td><td>需要页表/段表</td></tr>
+<tr><td>内存利用率</td><td>低（碎片大）</td><td>高</td></tr>
+</table>
+</div></details>
+
+<details><summary>7.2 内部碎片和外部碎片有什么区别？</summary>
+<div class="qa-body">
+<p><strong>内部碎片（Internal Fragmentation）</strong>：分配的空间大于实际需要，浪费在已分配区域内部。</p>
+<ul>
+<li>例如固定分区：分区大小10KB，进程只需7KB，浪费3KB</li>
+<li>分页系统：页大小4KB，进程最后一页只用2KB，浪费2KB</li>
+</ul>
+<p><strong>外部碎片（External Fragmentation）</strong>：空闲空间总量足够，但不连续，无法满足大请求。</p>
+<ul>
+<li>例如动态分区：内存有多个小空闲块，每个2KB，总和10KB，但无法满足一个5KB的请求</li>
+</ul>
+<blockquote>分页产生内部碎片（最后一页可能不满），分段产生外部碎片（段间有空隙）。</blockquote>
+</div></details>
+
+<details><summary>7.3 分页和分段有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>维度</th><th>分页（Paging）</th><th>分段（Segmentation）</th></tr>
+<tr><td>划分依据</td><td>物理大小（固定页大小）</td><td>逻辑意义（代码段、数据段、栈段等）</td></tr>
+<tr><td>大小</td><td>固定（由OS决定，如4KB）</td><td>可变（由程序决定）</td></tr>
+<tr><td>地址结构</td><td>页号+页内偏移</td><td>段号+段内偏移</td></tr>
+<tr><td>碎片</td><td>内部碎片</td><td>外部碎片</td></tr>
+<tr><td>可见性</td><td>对用户透明（OS管理）</td><td>对用户可见（逻辑段）</td></tr>
+<tr><td>共享/保护</td><td>难以按逻辑共享</td><td>容易（按段共享/保护）</td></tr>
+</table>
+</div></details>
+
+<details><summary>7.4 动态分区分配有哪些算法？</summary>
+<div class="qa-body">
+<table>
+<tr><th>算法</th><th>策略</th><th>优点</th><th>缺点</th></tr>
+<tr><td>首次适应（First Fit）</td><td>从头找第一个够大的空闲块</td><td>简单高效</td><td>低地址碎片多</td></tr>
+<tr><td>最佳适应（Best Fit）</td><td>找最小的能满足的空闲块</td><td>大块保留</td><td>产生很多小碎片</td></tr>
+<tr><td>最差适应（Worst Fit）</td><td>找最大的空闲块分配</td><td>减少小碎片</td><td>大块被消耗</td></tr>
+<tr><td>循环首次适应（Next Fit）</td><td>从上次位置开始找</td><td>均匀分配</td><td>可能缺乏大块</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 7 -->
+
+<!-- Part 8: 虚拟内存 -->
+<div class="part" id="part8">
+<div class="part-header"><div class="part-num">8</div><div class="part-title">虚拟内存</div><div class="part-desc">虚拟内存 · 页面置换 · 缺页中断 · 工作集 · 抖动 · COW</div></div>
+
+<details><summary>8.1 什么是虚拟内存？为什么需要虚拟内存？</summary>
+<div class="qa-body">
+<p><strong>虚拟内存</strong>：为每个进程提供独立的、逻辑上连续的地址空间，实际数据可部分在物理内存、部分在磁盘。通过<strong>按需加载</strong>和<strong>页面置换</strong>实现"用小内存跑大程序"的效果。</p>
+<p><strong>为什么需要虚拟内存</strong>：</p>
+<ul>
+<li><strong>隔离性</strong>：每个进程有独立地址空间，互不干扰（安全）</li>
+<li><strong>内存扩展</strong>：虚拟空间可大于物理内存，用磁盘做后备</li>
+<li><strong>高效利用</strong>：只加载需要的页，不常用的页放磁盘</li>
+<li><strong>简化编程</strong>：程序不用管物理内存布局，统一从0开始编址</li>
+<li><strong>内存共享</strong>：不同进程的虚拟页可映射到同一物理页（如共享库）</li>
+</ul>
+<p>虚拟内存的工作模式：<strong>地址映射 → 按需加载 → 缺页中断 → 页面置换</strong></p>
+<blockquote>保研最高频题（★★★★★★）。追问链：虚拟内存→地址转换→TLB→缺页→页面置换。</blockquote>
+</div></details>
+
+<details><summary>8.2 虚拟地址怎么转换成物理地址？</summary>
+<div class="qa-body">
+<p><strong>地址转换过程</strong>（分页机制下）：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">CPU生成<strong>虚拟地址</strong>（VA），分为<strong>页号（VPN）</strong>和<strong>页内偏移（Offset）</strong></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>查TLB</strong>：用页号查TLB（快表/翻译后备缓冲器）</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>TLB命中</strong>：直接获得物理页框号（PFN）→ 拼成物理地址</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>TLB未命中</strong>：查页表（Page Table）——遍历页表找到页表项（PTE）</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>页表项有效位=1</strong>（页在内存中）：取物理页框号，更新TLB → 物理地址</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content"><strong>页表项有效位=0</strong>（页不在内存中）：触发<strong>缺页中断</strong> → 从磁盘加载页面</div></div>
+
+<pre><code>虚拟地址 VA:  | 页号(VPN) | 页内偏移(Offset) |
+                              |
+                    查 TLB ──┤
+                              |
+              命中 → 物理页框号(PFN)
+                              |
+              未命中 → 查页表 ──┤
+                              |
+         有效位=1 → 物理页框号(PFN), 更新TLB
+         有效位=0 → 缺页中断!
+                              |
+                    物理地址 PA:  | 物理页框号(PFN) | 页内偏移(Offset) |</code></pre>
+</div></details>
+
+<details><summary>8.3 什么是缺页中断？缺页之后发生什么？</summary>
+<div class="qa-body">
+<p><strong>缺页中断（Page Fault）</strong>：CPU访问的虚拟页不在物理内存中（页表项有效位=0），触发中断，由操作系统从磁盘加载该页。</p>
+<p><strong>缺页处理流程</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">硬件检测到页表项有效位=0，触发缺页中断（陷入内核态）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">OS保存当前进程上下文</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">OS查找该页在磁盘上的位置</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>如果物理内存有空闲页框</strong>：直接从磁盘读入该页</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>如果物理内存已满</strong>：运行<strong>页面置换算法</strong>，选一页淘汰；如果被淘汰页是脏页（修改过），先写回磁盘</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content">将缺页从磁盘读入空闲页框</div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content">更新页表（有效位=1，记录物理页框号），更新TLB</div></div>
+<div class="step"><div class="step-num">8</div><div class="step-content">恢复进程上下文，<strong>重新执行</strong>触发缺页的那条指令</div></div>
+<blockquote>追问链高频：缺页后发生什么→内存满了怎么办→页面置换→脏页要写回→重新执行指令。</blockquote>
+</div></details>
+
+<details><summary>8.4 页面置换算法有哪些？FIFO、LRU、Clock各有什么特点？</summary>
+<div class="qa-body">
+<table>
+<tr><th>算法</th><th>原理</th><th>优点</th><th>缺点</th></tr>
+<tr><td><strong>FIFO</strong></td><td>先进先出，淘汰最早进入的页</td><td>实现简单</td><td>有Belady异常；可能淘汰常用页</td></tr>
+<tr><td><strong>LRU</strong></td><td>淘汰最近最久未使用的页</td><td>效果好，近似最优</td><td>实现复杂（需记录时间戳/维护链表）</td></tr>
+<tr><td><strong>Clock（时钟/NRU）</strong></td><td>循环扫描，访问位=0则淘汰，=1则清0跳过</td><td>近似LRU且实现简单</td><td>不如LRU精确</td></tr>
+<tr><td><strong>OPT（最优）</strong></td><td>淘汰未来最长时间不用的页</td><td>理论最优（缺页最少）</td><td>无法实现（需预知未来）</td></tr>
+</table>
+<p><strong>Belady异常</strong>：FIFO算法中，增加物理页框数反而导致缺页率上升。LRU和OPT不会出现此异常。</p>
+<blockquote>Clock算法是LRU的实用近似：每个页有一个访问位，被访问时置1。时钟指针扫描，遇到访问位=0的页就淘汰，遇到=1的清0跳过。比LRU实现简单很多。</blockquote>
+</div></details>
+
+<details><summary>8.5 【计算题】FIFO和LRU页面置换</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：3个物理页框，访问序列为 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1。求FIFO和LRU的缺页次数。</p>
+<p><strong>FIFO</strong>（淘汰最先进入的）：</p>
+<pre><code>访问序列: 7  0  1  2  0  3  0  4  2  3  0  3  2  1  2  0  1
+
+页框1:   7  7  7  2  2  2  4  4  4  0  0  0  3  3  3  2  2
+页框2:   -  0  0  0  0  3  3  3  2  2  2  2  2  1  1  1  1
+页框3:   -  -  1  1  1  1  0  0  3  3  3  3  0  0  0  0  0
+
+缺页?    ✓  ✓  ✓  ✓  ×  ✓  ✓  ✓  ✓  ✓  ✓  ×  ✓  ✓  ×  ✓  ×
+
+FIFO缺页次数: 14次</code></pre>
+<p><strong>LRU</strong>（淘汰最近最久未使用的）：</p>
+<pre><code>访问序列: 7  0  1  2  0  3  0  4  2  3  0  3  2  1  2  0  1
+
+页框1:   7  7  7  2  2  3  3  4  4  3  3  3  3  1  1  1  1
+页框2:   -  0  0  0  0  0  0  0  2  2  2  2  2  2  2  0  0
+页框3:   -  -  1  1  1  1  1  1  0  0  0  0  0  0  3  3  3
+
+缺页?    ✓  ✓  ✓  ✓  ×  ✓  ×  ✓  ✓  ✓  ✓  ×  ×  ✓  ×  ✓  ×
+
+LRU缺页次数: 11次</code></pre>
+<p>LRU(11) &lt; FIFO(14)，LRU效果更好。</p>
+</div></details>
+
+<details><summary>8.6 什么是工作集和抖动（颠簸）？</summary>
+<div class="qa-body">
+<p><strong>工作集（Working Set）</strong>：进程在最近一段时间窗口 Δ 内访问的页面集合。工作集大小反映进程对内存的需求量。</p>
+<p><strong>抖动/颠簸（Thrashing）</strong>：进程频繁缺页，页面不断换入换出，CPU利用率急剧下降。</p>
+<p>抖动产生的原因：</p>
+<ul>
+<li>并发进程太多，每个进程分到的物理页框太少，小于其工作集</li>
+<li>缺页 → 换页 → I/O等待 → CPU空闲 → 调度更多进程 → 页框更少 → 更多缺页（恶性循环）</li>
+</ul>
+<p><strong>解决抖动</strong>：</p>
+<ul>
+<li>减少并发进程数（降低多道程序度）</li>
+<li>增加物理内存</li>
+<li>使用局部置换（只在本进程页框内置换，不影响其他进程）</li>
+<li>工作集策略：保证每个进程的工作集都在内存中</li>
+</ul>
+</div></details>
+
+<details><summary>8.7 什么是Copy-on-Write（写时复制）？</summary>
+<div class="qa-body">
+<p><strong>写时复制（Copy-on-Write, COW）</strong>：fork() 创建子进程时，不立即复制父进程的全部内存页，而是让父子进程共享同一物理页，标记为只读。只有当某一方<strong>写入</strong>时，才复制该页到新物理页。</p>
+<pre><code>fork() 时:
+  父进程页表 ──→ 物理页A (只读标记)
+  子进程页表 ──→ 物理页A (只读标记, 共享!)
+
+  子进程写入页A → 触发缺页(保护错误)
+  → 内核复制A到新的物理页B
+  → 子进程页表指向B(可写)
+  → 父进程页表恢复A为可写</code></pre>
+<p>COW 的好处：</p>
+<ul>
+<li>减少 fork 的内存复制开销（只复制实际修改的页）</li>
+<li>如果 fork 后立即 exec（如 shell），根本不需要复制任何页</li>
+<li>提高 fork 的速度</li>
+</ul>
+<blockquote>追问：fork 后立即 exec 时 COW 有什么优势？答：exec 会替换整个地址空间，COW 意味着 fork 时根本不复制页，直接丢弃。所以 fork+exec 极其高效。</blockquote>
+</div></details>
+
+</div><!-- end Part 8 -->
+
+<!-- Part 9: 页表与TLB -->
+<div class="part" id="part9">
+<div class="part-header"><div class="part-num">9</div><div class="part-title">页表与TLB</div><div class="part-desc">页表 · 多级页表 · 页表项 · TLB · 地址转换</div></div>
+
+<details><summary>9.1 什么是页表？页表项包含什么信息？</summary>
+<div class="qa-body">
+<p><strong>页表（Page Table）</strong>是存储虚拟页号到物理页框号映射关系的数据结构。每个进程有自己的页表。</p>
+<p><strong>页表项（PTE）</strong>包含的信息：</p>
+<ul>
+<li><strong>物理页框号（PFN）</strong>：虚拟页映射到的物理页框</li>
+<li><strong>有效位（Valid/Present bit）</strong>：该页是否在物理内存中（0=不在，需缺页处理）</li>
+<li><strong>读写/执行权限位</strong>：读、写、执行权限（用于内存保护）</li>
+<li><strong>修改位（Dirty bit）</strong>：该页是否被修改过（置换时需写回磁盘）</li>
+<li><strong>访问位（Reference bit）</strong>：该页是否被访问过（用于LRU近似）</li>
+<li><strong>用户/内核位</strong>：用户态是否可访问</li>
+</ul>
+</div></details>
+
+<details><summary>9.2 为什么需要多级页表？</summary>
+<div class="qa-body">
+<p><strong>问题</strong>：32位系统中，虚拟地址空间4GB，页大小4KB → 需要100万个页表项。每个PTE占4字节 → 单级页表需4MB。<strong>每个进程</strong>都需要4MB的页表，且大部分虚拟地址空间未使用，浪费巨大。</p>
+<p><strong>多级页表</strong>的解决方案：</p>
+<ul>
+<li>将页表分级：顶级页目录 → 二级页表 → 物理页框</li>
+<li>只有实际使用的虚拟地址才需要创建底层页表</li>
+<li>未使用的部分在顶级页目录中标记为无效，不分配下层页表</li>
+</ul>
+<p>例如x86的<strong>二级页表</strong>：</p>
+<pre><code>虚拟地址: | 页目录号(10位) | 页表号(10位) | 页内偏移(12位) |
+
+  页目录(1024项) → 页表(1024项) → 物理页框(4KB)
+
+  未使用的虚拟空间: 页目录项=无效 → 不分配页表 → 省内存!</code></pre>
+<p>64位系统通常用<strong>四级页表</strong>（如x86-64）：CR3 → PML4 → PDPT → PD → PT → 物理页</p>
+<blockquote>追问链高频：为什么需要多级页表→单级太大→多级只分配使用的部分→代价是多次内存访问→TLB解决这个问题。</blockquote>
+</div></details>
+
+<details><summary>9.3 什么是TLB？TLB为什么存在？TLB miss之后发生什么？</summary>
+<div class="qa-body">
+<p><strong>TLB（Translation Lookaside Buffer，翻译后备缓冲器/快表）</strong>是CPU内部的一个高速缓存，缓存最近使用的<strong>页表项</strong>（虚拟页号→物理页框号的映射）。</p>
+<p><strong>TLB为什么存在</strong>：</p>
+<ul>
+<li>没有TLB时，每次地址转换都要访问内存中的页表（多级页表可能需访问2-4次内存）</li>
+<li>CPU速度远快于内存，查页表的开销极大</li>
+<li>TLB在CPU芯片内，访问速度接近寄存器，命中时一步完成地址转换</li>
+</ul>
+<p><strong>TLB miss之后发生什么</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">TLB未命中 → 硬件（MMU）或软件（OS）遍历页表</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">找到页表项后，将其加载到TLB中（TLB填入）</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">如果TLB已满，需要替换一个旧的条目（LRU策略）</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">用新的TLB条目完成地址转换</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">如果页表项有效位=0 → 触发缺页中断</div></div>
+<blockquote>追问链高频：TLB为什么存在→TLB miss怎么办→miss后查页表→有效位=0则缺页→缺页处理。这是面试中最常见的连续追问之一。</blockquote>
+</div></details>
+
+</div><!-- end Part 9 -->
+
+<!-- Part 10: 文件系统 -->
+<div class="part" id="part10">
+<div class="part-header"><div class="part-num">10</div><div class="part-title">文件系统</div><div class="part-desc">inode · 硬链接/软链接 · 文件打开 · 磁盘管理 · Page Cache</div></div>
+
+<details><summary>10.1 什么是inode？文件描述符和inode有什么关系？</summary>
+<div class="qa-body">
+<p><strong>inode（索引节点）</strong>是文件系统中的一个数据结构，存储文件的<strong>元数据</strong>和<strong>数据块位置</strong>。</p>
+<p>inode包含的信息：</p>
+<ul>
+<li>文件类型和权限</li>
+<li>所有者（UID/GID）</li>
+<li>文件大小</li>
+<li>时间戳（创建、修改、访问）</li>
+<li>数据块的磁盘地址（直接块、间接块、双间接块、三间接块指针）</li>
+<li>硬链接计数</li>
+</ul>
+<p><strong>inode不包含文件名</strong>——文件名存在目录项中。</p>
+<p><strong>文件描述符（fd）</strong>是进程级别的概念：每个进程有一个文件描述符表，fd 是表中的索引，指向系统级打开文件表中的一个条目，再指向 inode。三层间接：</p>
+<pre><code>fd(进程级) → 系统打开文件表 → inode(文件系统级)
+
+  进程A fd=3 ──→ 打开文件表项 ──→ inode #12345
+  进程B fd=5 ──→ 打开文件表项 ──→ inode #12345 (同一文件)</code></pre>
+</div></details>
+
+<details><summary>10.2 硬链接和软链接有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>维度</th><th>硬链接（Hard Link）</th><th>软链接（Symbolic Link/Soft Link）</th></tr>
+<tr><td>本质</td><td>多个文件名指向<strong>同一个inode</strong></td><td>一个文件，内容是<strong>另一个文件的路径</strong></td></tr>
+<tr><td>inode</td><td>共享同一个inode</td><td>有自己独立的inode</td></tr>
+<tr><td>删除原文件</td><td>硬链接仍可访问（只是链接计数-1）</td><td>软链接失效（悬空链接）</td></tr>
+<tr><td>跨文件系统</td><td>不能（inode是文件系统内的）</td><td>能（路径可以是任意的）</td></tr>
+<tr><td>链接目录</td><td>通常不允许</td><td>可以</td></tr>
+<tr><td>创建命令</td><td>ln source target</td><td>ln -s source target</td></tr>
+</table>
+<blockquote>追问：为什么硬链接不能跨文件系统？因为inode号是文件系统内唯一的，不同文件系统的inode号可能重复。</blockquote>
+</div></details>
+
+<details><summary>10.3 打开一个文件之后内核内部发生什么？</summary>
+<div class="qa-body">
+<p><code>open("/home/user/file.txt", O_RDONLY)</code> 的内核流程：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">用户态调用 open() → 触发系统调用 → 进入内核态</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">内核解析路径：从根目录(/)的inode开始，逐级查找目录项</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">找到 home → user → file.txt 的目录项，获取目标文件的 inode 号</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">检查权限：当前用户是否有读权限？</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">在<strong>系统打开文件表</strong>中创建一个条目（记录打开模式、文件偏移量等）</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content">在<strong>进程的文件描述符表</strong>中分配最小的空闲fd，指向系统打开文件表条目</div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content">返回文件描述符 fd 给用户态</div></div>
+<blockquote>追问链高频：打开文件内核做什么→路径解析→inode→权限检查→分配fd→返回。</blockquote>
+</div></details>
+
+<details><summary>10.4 什么是Page Cache和Buffer Cache？</summary>
+<div class="qa-body">
+<p><strong>Page Cache</strong>：内核用于缓存文件数据的内存区域。当程序 read/write 文件时，数据先经过 Page Cache，减少直接磁盘 I/O。</p>
+<ul>
+<li>读文件时：先查 Page Cache，命中则直接返回，未命中则从磁盘读入</li>
+<li>写文件时：先写入 Page Cache（标记为脏页），延迟写回磁盘（write-back）</li>
+</ul>
+<p><strong>Buffer Cache</strong>：早期Unix中用于缓存磁盘块数据的缓存。现代Linux中，Buffer Cache 和 Page Cache 已统一，都通过 Page Cache 实现。</p>
+<blockquote>追问：为什么需要 Page Cache？答：磁盘 I/O 比内存慢几个数量级，缓存热点数据可极大提升性能。但数据在 Page Cache 中未写回时断电会丢失（可调用 fsync 强制写回）。</blockquote>
+</div></details>
+
+</div><!-- end Part 10 -->
+
+<!-- Part 11: I/O与设备 -->
+<div class="part" id="part11">
+<div class="part-header"><div class="part-num">11</div><div class="part-title">I/O与设备</div><div class="part-desc">I/O方式 · DMA · select/poll/epoll · 阻塞/非阻塞I/O</div></div>
+
+<details><summary>11.1 I/O有哪些方式？程序控制I/O、中断驱动I/O、DMA有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>方式</th><th>原理</th><th>CPU参与</th><th>效率</th></tr>
+<tr><td>程序控制I/O（轮询）</td><td>CPU反复查询设备状态</td><td>全程占用</td><td>最低</td></tr>
+<tr><td>中断驱动I/O</td><td>CPU发I/O请求后去做别的，设备完成后发中断</td><td>发起+中断处理</td><td>中</td></tr>
+<tr><td>DMA（直接存储器访问）</td><td>DMA控制器直接在设备与内存间传输数据</td><td>仅发起+完成中断</td><td>高</td></tr>
+</table>
+<p><strong>DMA和中断的关系</strong>：</p>
+<ul>
+<li>中断驱动I/O：每个数据传输（如每1字节）都中断CPU一次 → 中断开销大</li>
+<li>DMA：CPU只需发起一次请求，DMA控制器完成整块数据传输后，只发一次中断通知CPU → 大幅减少中断次数</li>
+</ul>
+<blockquote>追问链高频：DMA和中断是什么关系？答：DMA使用中断来通知完成，但大幅减少了中断次数（从每字节一次变为整块一次）。</blockquote>
+</div></details>
+
+<details><summary>11.2 select、poll、epoll有什么区别？为什么epoll适合大量连接？</summary>
+<div class="qa-body">
+<table>
+<tr><th>维度</th><th>select</th><th>poll</th><th>epoll</th></tr>
+<tr><td>数据结构</td><td>位图（fd_set）</td><td>链表</td><td>红黑树+就绪链表</td></tr>
+<tr><td>fd上限</td><td>1024（FD_SETSIZE）</td><td>无上限</td><td>无上限</td></tr>
+<tr><td>拷贝开销</td><td>每次调用全量拷贝fd集</td><td>每次全量拷贝</td><td>只需首次注册(epoll_ctl)，之后内核维护</td></tr>
+<tr><td>就绪检测</td><td>遍历所有fd（O(n)）</td><td>遍历所有fd（O(n)）</td><td>直接取就绪链表（O(1)）</td></tr>
+<tr><td>触发方式</td><td>LT（水平触发）</td><td>LT</td><td>LT+ET（边缘触发）</td></tr>
+</table>
+<p><strong>为什么epoll适合大量连接</strong>：</p>
+<ul>
+<li><strong>O(1)获取就绪fd</strong>：select/poll需要遍历所有fd检查就绪状态，epoll直接从就绪链表取，与总fd数无关</li>
+<li><strong>无需重复拷贝</strong>：epoll_ctl 注册一次后内核维护fd，不需要每次调用都拷贝</li>
+<li><strong>ET模式</strong>：状态变化时才通知，减少 epoll_wait 的唤醒次数</li>
+</ul>
+<blockquote>追问链高频：epoll为什么比select/poll适合大量连接→O(1)就绪检测→红黑树+就绪链表→ET vs LT。</blockquote>
+</div></details>
+
+<details><summary>11.3 阻塞I/O、非阻塞I/O、同步I/O、异步I/O有什么区别？</summary>
+<div class="qa-body">
+<p>五个I/O模型：</p>
+<ul>
+<li><strong>阻塞I/O</strong>：调用后一直等待直到完成（如默认的 read）</li>
+<li><strong>非阻塞I/O</strong>：调用后立即返回，数据没准备好就返回错误，需轮询</li>
+<li><strong>I/O多路复用</strong>：一个线程同时监听多个fd（select/poll/epoll），有就绪的才处理</li>
+<li><strong>信号驱动I/O</strong>：注册信号处理函数，数据就绪时内核发信号</li>
+<li><strong>异步I/O（AIO）</strong>：发起I/O后立即返回，内核完成数据拷贝后通知用户（真正的异步）</li>
+</ul>
+<p><strong>同步 vs 异步</strong>的核心区别：谁做数据拷贝？</p>
+<ul>
+<li>同步I/O（前四种）：用户进程自己等待并拷贝数据</li>
+<li>异步I/O：内核完成全部工作（包括数据拷贝），再通知用户</li>
+</ul>
+</div></details>
+
+</div><!-- end Part 11 -->
+
+<!-- Part 12: 中断与系统调用 -->
+<div class="part" id="part12">
+<div class="part-header"><div class="part-num">12</div><div class="part-title">中断与系统调用</div><div class="part-desc">中断处理 · 系统调用流程 · fork · exec · wait · exit</div></div>
+
+<details><summary>12.1 中断处理流程是什么？</summary>
+<div class="qa-body">
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>中断检测</strong>：CPU在每条指令执行完后检查是否有中断信号</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>保存上下文</strong>：保存PC、寄存器等到栈中</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>切换到内核态</strong>：CPU特权级从用户态切换到内核态</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>查中断向量表</strong>：根据中断号找到对应的中断处理程序入口地址</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>执行中断处理程序</strong>：处理中断事件</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content"><strong>恢复上下文</strong>：从栈中恢复PC、寄存器</div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content"><strong>返回用户态</strong>：CPU回到被中断的位置继续执行</div></div>
+</div></details>
+
+<details><summary>12.2 系统调用的过程是什么？为什么要进入内核态？</summary>
+<div class="qa-body">
+<p><strong>系统调用流程</strong>（以 read() 为例）：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">用户程序调用 read() → C库包装函数</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">将系统调用号放入寄存器（如 EAX），参数放入其他寄存器</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">执行<strong>陷入指令</strong>（如 int 0x80 / syscall / sysenter）→ CPU切换到内核态</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">内核查<strong>系统调用表</strong>，根据调用号找到对应的内核函数</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">内核执行操作（检查权限、执行I/O等）</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content">结果放入寄存器，返回用户态</div></div>
+<p><strong>为什么要进入内核态</strong>：</p>
+<ul>
+<li>硬件操作（I/O、内存管理）需要特权指令，用户态不能执行</li>
+<li>安全性：防止用户程序直接操控硬件或访问其他进程数据</li>
+<li>统一管理：所有硬件访问通过内核统一调度，避免冲突</li>
+</ul>
+</div></details>
+
+<details><summary>12.3 fork和exec有什么区别？</summary>
+<div class="qa-body">
+<table>
+<tr><th>维度</th><th>fork()</th><th>exec()</th></tr>
+<tr><td>作用</td><td>创建子进程（复制父进程）</td><td>用新程序替换当前进程的地址空间</td></tr>
+<tr><td>返回值</td><td>父进程返回子进程PID，子进程返回0</td><td>成功不返回（地址空间已替换）</td></tr>
+<tr><td>PID</td><td>子进程获得新PID</td><td>PID不变（还是原进程）</td></tr>
+<tr><td>代码</td><td>父子进程执行相同代码</td><td>代码被新程序完全替换</td></tr>
+<tr><td>内存</td><td>COW复制父进程内存</td><td>丢弃旧内存，加载新程序</td></tr>
+</table>
+<p>典型的 fork+exec 模式（如 shell 执行命令）：</p>
+<pre><code>pid = fork();        // 创建子进程
+if (pid == 0) {
+    // 子进程
+    exec("ls", ...);  // 加载ls程序替换地址空间
+    // exec成功后，下面的代码不会执行
+}
+// 父进程
+wait(pid);           // 等待子进程结束</code></pre>
+<blockquote>fork+exec 是 Unix 哲学的核心：进程创建和程序加载分离。fork 负责复制进程，exec 负责加载新程序。COW 技术使 fork+exec 极其高效。</blockquote>
+</div></details>
+
+<details><summary>12.4 fork、exec、wait、exit各自做什么？</summary>
+<div class="qa-body">
+<ul>
+<li><strong>fork()</strong>：创建子进程，复制父进程的地址空间（COW）、文件描述符等。子进程是父进程的副本。</li>
+<li><strong>exec()</strong>：用新程序替换当前进程的代码、数据、堆栈。PID不变，但程序完全变了。</li>
+<li><strong>wait()/waitpid()</strong>：父进程等待子进程结束，回收子进程的PCB（避免僵尸进程），获取子进程的退出状态。</li>
+<li><strong>exit()</strong>：进程主动结束，释放资源（内存、文件描述符等），但保留PCB中的退出状态（变成僵尸状态），等待父进程 wait 回收。</li>
+</ul>
+<pre><code>进程生命周期:
+  fork() → 运行 → exit() → 僵尸(Zombie) → 父进程wait() → PCB回收
+
+  不调wait → 僵尸进程残留 → PID耗尽
+  父进程先exit → 子进程变孤儿 → init收养 → init负责wait</code></pre>
+</div></details>
+
+</div><!-- end Part 12 -->
+
+<!-- Part 13: Linux机制 -->
+<div class="part" id="part13">
+<div class="part-header"><div class="part-num">13</div><div class="part-title">Linux机制</div><div class="part-desc">Linux进程/线程 · 调度 · 虚拟内存 · epoll · Page Cache</div></div>
+
+<details><summary>13.1 Linux中进程和线程有什么区别？</summary>
+<div class="qa-body">
+<p>Linux 内核<strong>不区分进程和线程</strong>——线程在 Linux 中被称为"轻量级进程（LWP）"。</p>
+<ul>
+<li>创建进程：clone() 不共享资源</li>
+<li>创建线程：clone() 共享地址空间、文件描述符表、信号处理等</li>
+<li>本质上都是 task_struct，只是共享程度不同</li>
+</ul>
+<p>Linux 的 clone() 系统调用通过标志位控制共享什么：</p>
+<pre><code>CLONE_VM      → 共享虚拟内存（线程）
+CLONE_FILES    → 共享文件描述符表
+CLONE_SIGHAND  → 共享信号处理
+CLONE_THREAD   → 同一线程组
+
+fork()   = clone(不共享任何)
+pthread_create() = clone(共享全部)</code></pre>
+</div></details>
+
+<details><summary>13.2 Linux的调度器是什么？CFS有什么特点？</summary>
+<div class="qa-body">
+<p>Linux 使用 <strong>CFS（Completely Fair Scheduler，完全公平调度器）</strong>作为默认调度算法。</p>
+<p>CFS 的核心思想：</p>
+<ul>
+<li><strong>公平性</strong>：每个进程获得公平的CPU时间份额（按权重/nice值分配比例）</li>
+<li><strong>红黑树</strong>：按 vruntime（虚拟运行时间）组织就绪进程，最左侧（vruntime最小）的进程先执行</li>
+<li><strong>无时间片概念</strong>：不固定时间片，而是根据进程数和权重动态计算运行时间</li>
+<li><strong>nice值</strong>：-20到+19，值越低优先级越高（权重越大，分到更多CPU时间）</li>
+</ul>
+</div></details>
+
+<details><summary>13.3 Linux中常见命令背后的机制</summary>
+<div class="qa-body">
+<table>
+<tr><th>命令</th><th>背后机制</th></tr>
+<tr><td>ls</td><td>opendir→readdir→stat→格式化输出</td></tr>
+<tr><td>cp</td><td>open(src)+open(dst)→read/write循环→close</td></tr>
+<tr><td>mv（同分区）</td><td>修改目录项（rename系统调用），不移动数据</td></tr>
+<tr><td>mv（跨分区）</td><td>copy+delete（实际数据移动）</td></tr>
+<tr><td>rm</td><td>unlink→减少硬链接计数→计数为0则释放inode和数据块</td></tr>
+<tr><td>cat</td><td>open→read→write(stdout)→close</td></tr>
+<tr><td>grep</td><td>逐行read→正则匹配→write匹配行</td></tr>
+<tr><td>ps</td><td>读取 /proc 文件系统中的进程信息</td></tr>
+<tr><td>kill</td><td>kill(pid, signal) 系统调用发送信号</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 13 -->
+
+<!-- Part 14: 经典流程题 -->
+<div class="part" id="part14">
+<div class="part-header"><div class="part-num">14</div><div class="part-title">经典流程题</div><div class="part-desc">进程创建 · 文件打开 · 缺页处理 · 系统调用 · I/O流程</div></div>
+
+<details><summary>14.1 【流程题】从程序执行到出结果，经历哪些步骤？</summary>
+<div class="qa-body">
+<pre><code>用户输入命令 ./a.out
+  │
+  ▼
+① Shell 调用 fork() 创建子进程（COW）
+  │
+  ▼
+② 子进程调用 exec() 加载 a.out
+  → 替换地址空间 → 加载 ELF → 设置入口地址
+  │
+  ▼
+③ 开始执行 main()
+  → CPU取指 → 生成虚拟地址 → MMU地址转换
+  → 查TLB → 查页表 → 访问内存/缺页
+  │
+  ▼
+④ 执行 printf()
+  → write() 系统调用 → 进入内核态
+  → 内核将数据写入终端设备的缓冲区
+  → 设备驱动程序控制显卡输出
+  │
+  ▼
+⑤ main() 返回 → exit() → 释放资源 → 变僵尸
+  │
+  ▼
+⑥ Shell 调用 wait() 回收子进程 → PCB释放</code></pre>
+</div></details>
+
+<details><summary>14.2 【流程题】缺页中断的完整处理流程</summary>
+<div class="qa-body">
+<div class="step"><div class="step-num">1</div><div class="step-content">CPU执行指令，访问虚拟地址</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">MMU查TLB→miss→查页表→发现有效位=0</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">触发缺页中断，进入内核态</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">OS检查该虚拟地址是否合法（是否在进程地址空间内）</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">合法→查找该页在磁盘交换区中的位置</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content">检查物理内存是否有空闲页框：
+  <ul>
+  <li>有空闲→直接分配</li>
+  <li>无空闲→页面置换算法选淘汰页→若是脏页先写回磁盘→释放页框</li>
+  </ul></div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content">从磁盘读取缺页到物理页框（磁盘I/O，进程阻塞）</div></div>
+<div class="step"><div class="step-num">8</div><div class="step-content">I/O完成→中断唤醒进程</div></div>
+<div class="step"><div class="step-num">9</div><div class="step-content">更新页表（有效位=1，填入物理页框号）</div></div>
+<div class="step"><div class="step-num">10</div><div class="step-content">更新TLB</div></div>
+<div class="step"><div class="step-num">11</div><div class="step-content">恢复进程上下文，重新执行触发缺页的指令</div></div>
+</div></details>
+
+<details><summary>14.3 【流程题】read()系统调用的完整流程</summary>
+<div class="qa-body">
+<div class="step"><div class="step-num">1</div><div class="step-content">用户程序调用 read(fd, buf, count)</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">C库包装 → 执行 syscall 指令 → 陷入内核态</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">内核查系统调用表 → 调用 sys_read()</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">通过 fd 找到打开文件表项 → 找到 inode</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">检查 Page Cache 是否有数据
+  <ul><li>命中 → 直接拷贝到用户 buf → 返回</li></ul></div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content">未命中 → 向设备驱动发送I/O请求 → 进程阻塞等待</div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content">设备驱动通过 DMA 从磁盘读取数据到内核缓冲区</div></div>
+<div class="step"><div class="step-num">8</div><div class="step-content">DMA完成 → 发中断 → 唤醒进程</div></div>
+<div class="step"><div class="step-num">9</div><div class="step-content">内核将数据从内核缓冲区拷贝到用户 buf</div></div>
+<div class="step"><div class="step-num">10</div><div class="step-content">更新文件偏移量 → 返回读取字节数 → 返回用户态</div></div>
+</div></details>
+
+</div><!-- end Part 14 -->
+
+<!-- Part 15: 高频必背 -->
+<div class="part" id="part15">
+<div class="part-header"><div class="part-num">15</div><div class="part-title">OS高频必背</div><div class="part-desc">保研面试中出现频率最高的知识点</div></div>
+
+<div class="cheat-box">
+<h3>十大最高频考点（必背）</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>进程vs线程</strong><div class="desc">进程=资源分配单位，线程=调度单位</div></div>
+<div class="cheat-item"><strong>死锁四条件</strong><div class="desc">互斥、请求保持、不可抢占、循环等待</div></div>
+<div class="cheat-item"><strong>虚拟内存</strong><div class="desc">逻辑地址空间，按需加载+页面置换</div></div>
+<div class="cheat-item"><strong>用户态vs内核态</strong><div class="desc">用户态不能执行特权指令</div></div>
+<div class="cheat-item"><strong>进程间通信</strong><div class="desc">管道/消息队列/共享内存/信号/Socket</div></div>
+<div class="cheat-item"><strong>分页vs分段</strong><div class="desc">固定vs可变，内部vs外部碎片</div></div>
+<div class="cheat-item"><strong>页面置换</strong><div class="desc">FIFO/LRU/Clock，Belady异常</div></div>
+<div class="cheat-item"><strong>fork+exec</strong><div class="desc">创建子进程+加载新程序</div></div>
+<div class="cheat-item"><strong>epoll</strong><div class="desc">O(1)就绪检测，红黑树+就绪链表</div></div>
+<div class="cheat-item"><strong>银行家算法</strong><div class="desc">安全序列检查，避免死锁</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>进程状态五状态图（必背）</h3>
+<pre><code>创建 → 就绪 ⇄ 运行 → 终止
+          │    │
+          ▼    │
+        阻塞──┘
+  关键：阻塞不能直接到运行！必须先到就绪</code></pre>
+</div>
+
+<div class="cheat-box">
+<h3>死锁四条件（必背）</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>①互斥</strong><div class="desc">资源只能被一个进程占用</div></div>
+<div class="cheat-item"><strong>②请求和保持</strong><div class="desc">持有资源又请求新资源</div></div>
+<div class="cheat-item"><strong>③不可抢占</strong><div class="desc">不能强行夺取</div></div>
+<div class="cheat-item"><strong>④循环等待</strong><div class="desc">存在循环等待链</div></div>
+</div>
+</div>
+
+</div><!-- end Part 15 -->
+
+<!-- Part 16: 核心概念对比 -->
+<div class="part" id="part16">
+<div class="part-header"><div class="part-num">16</div><div class="part-title">核心概念对比</div><div class="part-desc">易混淆概念横向对比</div></div>
+
+<details><summary>进程 vs 线程</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>进程</th><th>线程</th></tr>
+<tr><td>基本单位</td><td>资源分配</td><td>CPU调度</td></tr>
+<tr><td>地址空间</td><td>独立隔离</td><td>共享（同进程内）</td></tr>
+<tr><td>切换开销</td><td>大（切页表）</td><td>小（不切页表）</td></tr>
+<tr><td>通信</td><td>需IPC</td><td>直接共享内存</td></tr>
+<tr><td>崩溃影响</td><td>不影响其他进程</td><td>整个进程崩溃</td></tr>
+</table>
+</div></details>
+
+<details><summary>并发 vs 并行</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>并发</th><th>并行</th></tr>
+<tr><td>时刻</td><td>宏观同时，微观交替</td><td>真正同时</td></tr>
+<tr><td>CPU</td><td>单核即可</td><td>需要多核</td></tr>
+</table>
+</div></details>
+
+<details><summary>分页 vs 分段</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>分页</th><th>分段</th></tr>
+<tr><td>划分</td><td>固定大小</td><td>逻辑段（可变）</td></tr>
+<tr><td>碎片</td><td>内部碎片</td><td>外部碎片</td></tr>
+<tr><td>可见性</td><td>对用户透明</td><td>对用户可见</td></tr>
+</table>
+</div></details>
+
+<details><summary>内部碎片 vs 外部碎片</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>内部碎片</th><th>外部碎片</th></tr>
+<tr><td>位置</td><td>已分配区域内</td><td>未分配的空闲区域间</td></tr>
+<tr><td>原因</td><td>分配>需求</td><td>空闲块太小不连续</td></tr>
+<tr><td>关联</td><td>分页系统</td><td>分段/动态分区</td></tr>
+</table>
+</div></details>
+
+<details><summary>硬链接 vs 软链接</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>硬链接</th><th>软链接</th></tr>
+<tr><td>inode</td><td>共享同一inode</td><td>独立inode</td></tr>
+<tr><td>删原文件</td><td>可继续访问</td><td>失效</td></tr>
+<tr><td>跨文件系统</td><td>不能</td><td>能</td></tr>
+</table>
+</div></details>
+
+<details><summary>互斥锁 vs 信号量 vs 条件变量</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>互斥锁</th><th>信号量</th><th>条件变量</th></tr>
+<tr><td>值</td><td>0/1</td><td>任意非负</td><td>—</td></tr>
+<tr><td>用途</td><td>互斥</td><td>互斥+同步</td><td>同步(等待条件)</td></tr>
+<tr><td>解锁者</td><td>同一线程</td><td>任意线程</td><td>—</td></tr>
+</table>
+</div></details>
+
+<details><summary>死锁 vs 饥饿 vs 活锁</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>死锁</th><th>饥饿</th><th>活锁</th></tr>
+<tr><td>状态</td><td>卡住不执行</td><td>执行但得不到资源</td><td>在执行但不前进</td></tr>
+<tr><td>CPU</td><td>不占CPU</td><td>可能占CPU</td><td>占CPU</td></tr>
+</table>
+</div></details>
+
+<details><summary>select vs poll vs epoll</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>select</th><th>poll</th><th>epoll</th></tr>
+<tr><td>fd上限</td><td>1024</td><td>无限制</td><td>无限制</td></tr>
+<tr><td>就绪检测</td><td>O(n)遍历</td><td>O(n)遍历</td><td>O(1)就绪链表</td></tr>
+<tr><td>拷贝</td><td>每次全量</td><td>每次全量</td><td>仅注册时</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 16 -->
+
+<!-- Part 17: 经典流程速查 -->
+<div class="part" id="part17">
+<div class="part-header"><div class="part-num">17</div><div class="part-title">经典流程速查</div><div class="part-desc">核心流程一览表</div></div>
+
+<table>
+<tr><th>流程</th><th>关键步骤</th></tr>
+<tr><td>地址转换</td><td>虚拟地址→查TLB→(miss)查页表→有效位=1→物理地址 / 有效位=0→缺页中断</td></tr>
+<tr><td>缺页处理</td><td>陷入内核→检查合法性→找磁盘位置→有空闲页框?(无则置换)→从磁盘读入→更新页表+TLB→重新执行</td></tr>
+<tr><td>系统调用</td><td>用户调用→设参数→syscall指令→内核态→查系统调用表→执行→返回用户态</td></tr>
+<tr><td>fork+exec</td><td>fork创建子进程(COW)→exec加载新程序→替换地址空间→开始执行</td></tr>
+<tr><td>文件打开</td><td>open()→解析路径→找inode→权限检查→系统打开文件表→分配fd→返回fd</td></tr>
+<tr><td>read()流程</td><td>syscall→查PageCache→(miss)DMA读磁盘→拷贝到用户buf→返回</td></tr>
+<tr><td>中断处理</td><td>检测中断→保存上下文→切内核态→查中断向量表→执行处理程序→恢复上下文→返回</td></tr>
+<tr><td>上下文切换</td><td>保存PC/寄存器到PCB→加载新进程PCB→切页表→恢复执行</td></tr>
+</table>
+</div><!-- end Part 17 -->
+
+<!-- Part 18: 计算题速查 -->
+<div class="part" id="part18">
+<div class="part-header"><div class="part-num">18</div><div class="part-title">计算题速查</div><div class="part-desc">常考计算题型与公式</div></div>
+
+<div class="cheat-box">
+<h3>调度算法计算</h3>
+<div class="formula">周转时间 = 完成时间 - 到达时间<br>等待时间 = 周转时间 - 运行时间<br>带权周转 = 周转时间 / 运行时间</div>
+<p>必考算法：FCFS、SJF、SRTF、RR。注意SJF是平均等待时间最优的非抢占算法。</p>
+</div>
+
+<div class="cheat-box">
+<h3>页面置换计算</h3>
+<p>给定访问序列和页框数，用FIFO/LRU/Clock计算缺页次数和缺页率。</p>
+<div class="formula">缺页率 = 缺页次数 / 总访问次数</div>
+<p>注意：FIFO有Belady异常（页框增加缺页可能增加），LRU不会。</p>
+</div>
+
+<div class="cheat-box">
+<h3>银行家算法计算</h3>
+<p>给定Available、Max、Allocation，求Need = Max - Allocation，然后找安全序列。</p>
+<div class="formula">Need[i,j] = Max[i,j] - Allocation[i,j]<br>安全性检查: Work=Available, 找Need≤Work的进程→Work+=Allocation→重复</div>
+</div>
+
+<div class="cheat-box">
+<h3>地址转换计算</h3>
+<p>给定页大小、虚拟地址、页表，求物理地址。</p>
+<div class="formula">页号 = 虚拟地址 / 页大小<br>页内偏移 = 虚拟地址 % 页大小<br>物理地址 = 页框号 × 页大小 + 页内偏移</div>
+</div>
+
+</div><!-- end Part 18 -->
+
+<!-- Part 19: 连续追问链 -->
+<div class="part" id="part19">
+<div class="part-header"><div class="part-num">19</div><div class="part-title">连续追问链</div><div class="part-desc">模拟面试官连续追问</div></div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链一：进程与线程</div>
+<div class="chain-item"><div class="chain-q">Q1：什么是进程？</div><div class="chain-a">程序的一次执行过程，资源分配的基本单位。</div></div>
+<div class="chain-item"><div class="chain-q">Q2：进程和线程有什么区别？</div><div class="chain-a">进程是资源分配单位，线程是调度单位。线程共享进程地址空间，切换更轻量。</div></div>
+<div class="chain-item"><div class="chain-q">Q3：线程为什么切换更轻量？</div><div class="chain-a">同进程线程共享页表和地址空间，切换时不切页表、不flush TLB，只切寄存器和栈。</div></div>
+<div class="chain-item"><div class="chain-q">Q4：上下文切换到底切换了什么？</div><div class="chain-a">保存/恢复寄存器、PC、栈指针。进程切换还需切换页表（TLB可能flush），线程切换不需要。</div></div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链二：虚拟内存与地址转换</div>
+<div class="chain-item"><div class="chain-q">Q1：为什么需要虚拟内存？</div><div class="chain-a">隔离进程地址空间、扩展内存、按需加载、简化编程。</div></div>
+<div class="chain-item"><div class="chain-q">Q2：虚拟地址怎么转换成物理地址？</div><div class="chain-a">查TLB→(miss)查页表→有效位=1得到物理页框号→拼接物理地址。</div></div>
+<div class="chain-item"><div class="chain-q">Q3：TLB为什么存在？</div><div class="chain-a">缓存最近使用的页表项，避免每次地址转换都访问内存中的页表，大幅加速。</div></div>
+<div class="chain-item"><div class="chain-q">Q4：TLB miss之后发生什么？</div><div class="chain-a">硬件/软件遍历页表，找到PTE加载到TLB。如果PTE有效位=0→触发缺页中断。</div></div>
+<div class="chain-item"><div class="chain-q">Q5：缺页之后发生什么？</div><div class="chain-a">陷入内核→查磁盘位置→内存满则页面置换→从磁盘读入→更新页表+TLB→重新执行指令。</div></div>
+<div class="chain-item"><div class="chain-q">Q6：为什么需要多级页表？</div><div class="chain-a">单级页表太大（32位系统每个进程4MB），多级页表只为实际使用的虚拟地址创建底层页表，省内存。</div></div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链三：锁与同步</div>
+<div class="chain-item"><div class="chain-q">Q1：为什么需要锁？</div><div class="chain-a">防止竞态条件，确保同一时刻只有一个线程进入临界区。</div></div>
+<div class="chain-item"><div class="chain-q">Q2：锁和信号量有什么区别？</div><div class="chain-a">锁是二元信号量（值0/1），只能互斥。信号量可取任意值，既能互斥又能同步。锁必须同一线程解锁，信号量P/V可不同线程。</div></div>
+<div class="chain-item"><div class="chain-q">Q3：互斥锁和自旋锁有什么区别？</div><div class="chain-a">互斥锁获取不到就睡眠（阻塞），自旋锁获取不到就忙等（循环检查）。自旋锁适合临界区极短+多核。</div></div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链四：死锁</div>
+<div class="chain-item"><div class="chain-q">Q1：死锁为什么发生？</div><div class="chain-a">四个必要条件同时满足：互斥、请求保持、不可抢占、循环等待。</div></div>
+<div class="chain-item"><div class="chain-q">Q2：如何解决死锁？</div><div class="chain-a">预防（破坏条件）、避免（银行家算法）、检测+恢复、鸵鸟策略（忽略）。</div></div>
+<div class="chain-item"><div class="chain-q">Q3：银行家算法怎么工作？</div><div class="chain-a">每次分配前试探性分配，然后检查是否存在安全序列。有则真正分配，无则拒绝。</div></div>
+<div class="chain-item"><div class="chain-q">Q4：死锁和饥饿有什么区别？</div><div class="chain-a">死锁是互相等待都不执行；饥饿是得不到资源但可能执行；活锁是不断改变状态但不前进。</div></div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链五：系统调用与I/O</div>
+<div class="chain-item"><div class="chain-q">Q1：系统调用为什么要进入内核态？</div><div class="chain-a">硬件操作需特权指令，用户态不能执行。进入内核态由内核统一管理，保证安全和稳定。</div></div>
+<div class="chain-item"><div class="chain-q">Q2：fork和exec有什么区别？</div><div class="chain-a">fork创建子进程（复制地址空间），exec加载新程序替换地址空间。fork+exec是Unix进程创建的经典模式。</div></div>
+<div class="chain-item"><div class="chain-q">Q3：epoll为什么比select/poll适合大量连接？</div><div class="chain-a">epoll用红黑树+就绪链表，O(1)获取就绪fd，无需遍历全部fd。且只需注册一次，不需每次拷贝。</div></div>
+<div class="chain-item"><div class="chain-q">Q4：DMA和中断是什么关系？</div><div class="chain-a">DMA利用中断通知CPU数据传输完成，但大幅减少了中断次数（从每字节一次变为整块一次）。</div></div>
+<div class="chain-item"><div class="chain-q">Q5：打开一个文件之后内核内部发生什么？</div><div class="chain-a">解析路径找到inode→权限检查→系统打开文件表创建条目→分配fd→返回fd给用户。</div></div>
+</div>
+
+</div><!-- end Part 19 -->
+
+<!-- Part 20: 面试前速刷 -->
+<div class="part" id="part20">
+<div class="part-header"><div class="part-num">20</div><div class="part-title">面试前速刷</div><div class="part-desc">面试前30分钟快速过一遍</div></div>
+
+<div class="cheat-box">
+<h3>30秒速答</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>OS五大功能</strong><div class="desc">进程/内存/文件/设备/网络管理</div></div>
+<div class="cheat-item"><strong>并发vs并行</strong><div class="desc">并发=交替(单核)，并行=同时(多核)</div></div>
+<div class="cheat-item"><strong>用户态vs内核态</strong><div class="desc">用户态不能执行特权指令</div></div>
+<div class="cheat-item"><strong>进程vs线程</strong><div class="desc">进程=资源分配，线程=调度</div></div>
+<div class="cheat-item"><strong>线程切换更轻量</strong><div class="desc">不切页表，不flush TLB</div></div>
+<div class="cheat-item"><strong>阻塞不能到运行</strong><div class="desc">必须先到就绪</div></div>
+<div class="cheat-item"><strong>PCB</strong><div class="desc">进程存在的唯一标志</div></div>
+<div class="cheat-item"><strong>死锁四条件</strong><div class="desc">互斥/请求保持/不可抢占/循环等待</div></div>
+<div class="cheat-item"><strong>IPC方式</strong><div class="desc">管道/消息队列/共享内存/信号/Socket</div></div>
+<div class="cheat-item"><strong>共享内存最快</strong><div class="desc">不需内核拷贝，直接访问</div></div>
+<div class="cheat-item"><strong>虚拟内存</strong><div class="desc">按需加载+页面置换+地址映射</div></div>
+<div class="cheat-item"><strong>TLB</strong><div class="desc">缓存页表项，加速地址转换</div></div>
+<div class="cheat-item"><strong>多级页表</strong><div class="desc">只为使用的地址创建页表，省内存</div></div>
+<div class="cheat-item"><strong>缺页中断</strong><div class="desc">页不在内存→磁盘读入→可能置换</div></div>
+<div class="cheat-item"><strong>FIFO Belady异常</strong><div class="desc">页框增加缺页可能增加</div></div>
+<div class="cheat-item"><strong>内部碎片</strong><div class="desc">分页（分配>需求）</div></div>
+<div class="cheat-item"><strong>外部碎片</strong><div class="desc">分段/动态分区（空闲不连续）</div></div>
+<div class="cheat-item"><strong>fork+exec</strong><div class="desc">创建子进程+加载新程序</div></div>
+<div class="cheat-item"><strong>COW</strong><div class="desc">写时复制，fork时不复制页</div></div>
+<div class="cheat-item"><strong>epoll O(1)</strong><div class="desc">红黑树+就绪链表</div></div>
+<div class="cheat-item"><strong>DMA</strong><div class="desc">直接内存访问，减少中断次数</div></div>
+<div class="cheat-item"><strong>硬链接vs软链接</strong><div class="desc">硬链接共享inode，软链接存路径</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>追问链关键词</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>进程→线程→切换→页表→TLB</strong><div class="desc">进程线程深度链</div></div>
+<div class="cheat-item"><strong>虚拟内存→地址转换→TLB→缺页→置换</strong><div class="desc">内存管理深度链</div></div>
+<div class="cheat-item"><strong>锁→信号量→死锁→四条件→银行家</strong><div class="desc">同步死锁链</div></div>
+<div class="cheat-item"><strong>fork→exec→wait→exit→僵尸</strong><div class="desc">进程生命周期链</div></div>
+<div class="cheat-item"><strong>系统调用→内核态→中断→DMA→epoll</strong><div class="desc">系统机制链</div></div>
+<div class="cheat-item"><strong>文件→inode→打开→PageCache→读写</strong><div class="desc">文件系统链</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>必做计算题类型</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>调度算法</strong><div class="desc">FCFS/SJF/RR求周转/等待时间</div></div>
+<div class="cheat-item"><strong>页面置换</strong><div class="desc">FIFO/LRU求缺页次数</div></div>
+<div class="cheat-item"><strong>银行家算法</strong><div class="desc">求安全序列</div></div>
+<div class="cheat-item"><strong>地址转换</strong><div class="desc">虚拟地址→物理地址</div></div>
+</div>
+</div>
+
+</div><!-- end Part 20 -->
+
+</div><!-- end #main -->
+
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+
+<script>
+var navItems=document.querySelectorAll('.nav-item[href^="#part"]');
+var parts=document.querySelectorAll('.part');
+var backTop=document.getElementById('backTop');
+window.addEventListener('scroll',function(){
+  if(window.scrollY>300){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  var scrollPos=window.scrollY+100;var current='';
+  parts.forEach(function(part){if(part.offsetTop<=scrollPos){current=part.id;}});
+  navItems.forEach(function(item){
+    if(item.getAttribute('href')==='#'+current){item.classList.add('active');}else{item.classList.remove('active');}
+  });
+});
+backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+navItems.forEach(function(item){
+  item.addEventListener('click',function(e){
+    var targetId=this.getAttribute('href').substring(1);
+    var target=document.getElementById(targetId);
+    if(target){e.preventDefault();window.scrollTo({top:target.offsetTop-20,behavior:'smooth'});}
+  });
+});
+</script>
+
+</body>
+</html>

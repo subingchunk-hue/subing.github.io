@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>编译原理 · 预推免面试复习问答</title>
+<style>
+:root{
+  --nav-bg:#0a1a2e;
+  --nav-bg2:#0d2340;
+  --nav-text:#a8c4e0;
+  --nav-active:#4ecca3;
+  --nav-hover:#1a3a5c;
+  --content-bg:#f8fbff;
+  --card-bg:#ffffff;
+  --title-blue:#1a5fb4;
+  --title-blue2:#2563eb;
+  --green:#0d9488;
+  --green-light:#14b8a6;
+  --text:#1e293b;
+  --text-light:#475569;
+  --border:#e2e8f0;
+  --code-bg:#0f172a;
+  --code-text:#e2e8f0;
+  --quote-bg:#f0fdf4;
+  --quote-border:#10b981;
+  --tip-bg:#eff6ff;
+  --tip-border:#3b82f6;
+  --warn-bg:#fff7ed;
+  --warn-border:#f97316;
+  --star:#7dd3fc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:var(--content-bg);color:var(--text);line-height:1.8;font-size:15px;}
+/* 星空侧边栏 */
+#sidebar{
+  position:fixed;left:0;top:0;width:260px;height:100vh;
+  background:linear-gradient(180deg,var(--nav-bg) 0%,var(--nav-bg2) 100%);
+  overflow-y:auto;z-index:100;
+}
+#sidebar::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1px 1px at 60% 70%,rgba(125,211,252,.5),transparent),
+    radial-gradient(1px 1px at 40% 50%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 80% 20%,rgba(78,204,163,.4),transparent),
+    radial-gradient(1px 1px at 30% 80%,rgba(255,255,255,.3),transparent),
+    radial-gradient(2px 2px at 70% 40%,rgba(125,211,252,.3),transparent),
+    radial-gradient(1px 1px at 50% 10%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 90% 60%,rgba(78,204,163,.3),transparent),
+    radial-gradient(1px 1px at 10% 60%,rgba(255,255,255,.4),transparent),
+    radial-gradient(2px 2px at 85% 85%,rgba(255,255,255,.3),transparent);
+  pointer-events:none;
+}
+.sidebar-title{
+  padding:24px 20px 16px;font-size:18px;font-weight:700;color:#fff;
+  border-bottom:1px solid rgba(125,211,252,.15);position:relative;z-index:1;
+}
+.sidebar-title span{color:var(--nav-active);font-size:13px;display:block;margin-top:4px;font-weight:400;}
+.nav-section{position:relative;z-index:1;}
+.nav-section-title{
+  padding:10px 20px 6px;font-size:11px;font-weight:600;
+  color:var(--star);letter-spacing:1px;text-transform:uppercase;
+  opacity:.7;
+}
+.nav-item{
+  display:block;padding:7px 20px 7px 28px;font-size:13px;
+  color:var(--nav-text);text-decoration:none;
+  border-left:3px solid transparent;transition:all .15s;
+  position:relative;z-index:1;line-height:1.5;
+}
+.nav-item:hover{background:var(--nav-hover);color:#fff;}
+.nav-item.active{background:var(--nav-hover);color:var(--nav-active);border-left-color:var(--nav-active);}
+.nav-item.sub{padding-left:36px;font-size:12px;}
+/* 主内容区 */
+#main{margin-left:260px;padding:32px 48px;max-width:calc(100vw - 260px);}
+.hero{
+  background:linear-gradient(135deg,#0a1a2e 0%,#0d2340 50%,#134e4a 100%);
+  border-radius:12px;padding:36px 40px;color:#fff;margin-bottom:32px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 40% 60%,rgba(125,211,252,.4),transparent),
+    radial-gradient(2px 2px at 70% 30%,rgba(78,204,163,.3),transparent),
+    radial-gradient(1px 1px at 90% 70%,rgba(255,255,255,.3),transparent),
+    radial-gradient(1px 1px at 20% 80%,rgba(125,211,252,.3),transparent),
+    radial-gradient(1px 1px at 60% 90%,rgba(255,255,255,.2),transparent);
+}
+.hero h1{font-size:26px;position:relative;z-index:1;margin-bottom:8px;}
+.hero p{font-size:14px;color:var(--star);position:relative;z-index:1;max-width:700px;}
+.hero .badge{display:inline-block;background:rgba(78,204,163,.2);color:var(--nav-active);
+  border:1px solid rgba(78,204,163,.3);border-radius:20px;padding:2px 12px;
+  font-size:12px;margin:4px 6px 4px 0;position:relative;z-index:1;}
+.part{margin-bottom:40px;scroll-margin-top:20px;}
+.part-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  padding-bottom:10px;border-bottom:2px solid var(--border);
+}
+.part-num{
+  background:linear-gradient(135deg,var(--title-blue),var(--green));
+  color:#fff;font-size:13px;font-weight:700;
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.part-title{font-size:21px;font-weight:700;color:var(--title-blue);}
+.part-desc{font-size:13px;color:var(--text-light);margin-left:auto;}
+.qa{margin-bottom:10px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card-bg);}
+details summary{
+  cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:600;
+  color:var(--title-blue2);list-style:none;
+  display:flex;align-items:flex-start;gap:8px;
+  transition:background .12s;
+}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{
+  content:'▶';font-size:10px;color:var(--green);margin-top:5px;flex-shrink:0;
+  transition:transform .15s;
+}
+details[open] summary::before{transform:rotate(90deg);}
+details summary:hover{background:#f0f7ff;}
+.qa-body{padding:0 18px 16px 34px;font-size:14px;color:var(--text);line-height:1.85;}
+.qa-body p{margin-bottom:8px;}
+.qa-body ul,.qa-body ol{margin:6px 0 8px 18px;}
+.qa-body li{margin-bottom:4px;}
+.qa-body strong{color:var(--title-blue);font-weight:600;}
+.qa-body em{color:var(--green);font-style:normal;font-weight:500;}
+.qa-body code{
+  background:#f1f5f9;color:#be123c;padding:1px 5px;
+  border-radius:4px;font-size:13px;font-family:"Consolas","Courier New",monospace;
+}
+pre{
+  background:var(--code-bg);color:var(--code-text);
+  padding:12px 16px;border-radius:8px;overflow-x:auto;
+  font-size:13px;font-family:"Consolas","Courier New",monospace;
+  margin:8px 0;line-height:1.5;
+}
+pre code{background:none;color:inherit;padding:0;border-radius:0;}
+blockquote{
+  background:var(--quote-bg);border-left:3px solid var(--quote-border);
+  border-radius:0 6px 6px 0;padding:6px 14px;margin:8px 0;
+  font-size:13px;color:var(--text-light);width:fit-content;max-width:100%;
+}
+.tip{
+  background:var(--tip-bg);border-left:3px solid var(--tip-border);
+  border-radius:0 6px 6px 0;padding:8px 14px;margin:8px 0;
+  font-size:13px;color:var(--text-light);
+}
+.warn{
+  background:var(--warn-bg);border-left:3px solid var(--warn-border);
+  border-radius:0 6px 6px 0;padding:8px 14px;margin:8px 0;
+  font-size:13px;color:var(--text-light);
+}
+.tip::before{content:'💡 ';font-size:14px;}
+.warn::before{content:'⚠️ ';font-size:14px;}
+.tag{display:inline-block;background:#e0f2fe;color:var(--title-blue);
+  border-radius:4px;padding:1px 8px;font-size:12px;margin:2px;}
+.tag.green{background:#d1fae5;color:var(--green);}
+.tag.red{background:#fee2e2;color:#dc2626;}
+.tag.orange{background:#ffedd5;color:#ea580c;}
+.tag.purple{background:#f3e8ff;color:#7c3aed;}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;}
+th{background:#f1f5f9;color:var(--title-blue);font-weight:600;}
+tr:nth-child(even){background:#f8fafc;}
+.highlight{background:#fef9c3;padding:1px 4px;border-radius:3px;}
+.compare-table th:first-child{background:var(--nav-bg);color:#fff;}
+.step{display:flex;gap:10px;margin:8px 0;align-items:flex-start;}
+.step-num{background:var(--green);color:#fff;width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.step-content{flex:1;}
+.formula{text-align:center;margin:10px 0;font-size:14px;
+  background:#f8fafc;padding:8px;border-radius:6px;border:1px dashed var(--border);}
+.follow-chain{
+  background:linear-gradient(135deg,#f0f9ff,#f0fdfa);
+  border:1px solid #bae6fd;border-radius:8px;padding:14px 18px;margin:10px 0;
+}
+.follow-chain .chain-title{font-weight:700;color:var(--title-blue);margin-bottom:8px;font-size:14px;}
+.follow-chain .chain-item{margin:6px 0;padding-left:12px;border-left:2px solid var(--green-light);font-size:13.5px;}
+.follow-chain .chain-q{color:var(--title-blue2);font-weight:600;}
+.follow-chain .chain-a{color:var(--text);margin-top:2px;}
+.cheat-box{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:16px 20px;margin-bottom:16px;
+}
+.cheat-box h3{color:var(--title-blue);font-size:16px;margin-bottom:8px;}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.cheat-item{
+  background:#f8fafc;border:1px solid var(--border);border-radius:6px;
+  padding:8px 12px;font-size:13px;
+}
+.cheat-item strong{color:var(--title-blue);}
+.cheat-item .desc{color:var(--text-light);font-size:12px;margin-top:2px;}
+.back-top{
+  position:fixed;bottom:24px;right:24px;
+  background:linear-gradient(135deg,var(--title-blue),var(--green));
+  color:#fff;border:none;border-radius:50%;
+  width:44px;height:44px;font-size:18px;cursor:pointer;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+}
+.back-top.show{opacity:1;}
+@media(max-width:900px){
+  #sidebar{width:200px;}
+  #main{margin-left:200px;padding:24px 20px;max-width:calc(100vw - 200px);}
+}
+@media(max-width:600px){
+  #sidebar{width:0;}
+  #main{margin-left:0;padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 左侧导航 ============ -->
+<nav id="sidebar">
+  <div class="sidebar-title">编译原理面试复习<span>预推免 · 夏令营 · 考研复试</span></div>
+  <div class="nav-section">
+    <div class="nav-section-title">基础与概述</div>
+    <a class="nav-item" href="#part1">一、编译器概述</a>
+    <a class="nav-item sub" href="#part1">编译器是什么/为什么/前端后端/编译vs解释</a>
+    <a class="nav-item" href="#part2">二、词法分析</a>
+    <a class="nav-item sub" href="#part2">Token/正则/自动机/NFA/DFA</a>
+    <a class="nav-item" href="#part3">三、语法分析</a>
+    <a class="nav-item sub" href="#part3">CFG/推导/二义性/AST/FIRST/FOLLOW/LL/LR</a>
+    <a class="nav-item" href="#part4">四、语义分析</a>
+    <a class="nav-item sub" href="#part4">类型检查/符号表/作用域/静态检查</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">中间表示与优化</div>
+    <a class="nav-item" href="#part5">五、中间代码生成</a>
+    <a class="nav-item sub" href="#part5">三地址码/四元式/基本块/控制流图</a>
+    <a class="nav-item" href="#part6">六、代码优化</a>
+    <a class="nav-item sub" href="#part6">局部/全局优化/常量传播/数据流</a>
+    <a class="nav-item" href="#part7">七、运行时环境</a>
+    <a class="nav-item sub" href="#part7">栈/堆/活动记录/函数调用/参数传递</a>
+    <a class="nav-item" href="#part8">八、目标代码生成</a>
+    <a class="nav-item sub" href="#part8">指令选择/寄存器分配</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">实战与速记</div>
+    <a class="nav-item" href="#part9">九、经典分析题</a>
+    <a class="nav-item sub" href="#part9">FIRST/FOLLOW/NFA转DFA/移进规约/三地址码</a>
+    <a class="nav-item" href="#part10">十、深度追问链</a>
+    <a class="nav-item sub" href="#part10">面试官连续追问模拟</a>
+    <a class="nav-item" href="#part11">十一、高频必背清单</a>
+    <a class="nav-item" href="#part12">十二、编译流程速查</a>
+    <a class="nav-item" href="#part13">十三、核心概念对比</a>
+    <a class="nav-item" href="#part14">十四、面试前速刷清单</a>
+  </div>
+</nav>
+
+<!-- ============ 主内容区 ============ -->
+<div id="main">
+
+<div class="hero">
+  <h1>编译原理 · 预推免面试复习问答</h1>
+  <p>从零基础到深度追问，覆盖编译器全流程核心知识、经典算法与分析题。每道题可点击展开答案。</p>
+  <div>
+    <span class="badge">基于真实面经整理</span>
+    <span class="badge">同济/北航/南大等保研面经</span>
+    <span class="badge">牛客30万面试题统计</span>
+    <span class="badge">龙书知识体系</span>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- Part 1: 编译器概述 -->
+<!-- ================================================================ -->
+<div class="part" id="part1">
+<div class="part-header">
+  <div class="part-num">1</div>
+  <div class="part-title">编译器概述</div>
+  <div class="part-desc">编译器是什么 · 为什么需要 · 前端后端 · 编译vs解释</div>
+</div>
+
+<details><summary>1.1 什么是编译器？它的基本作用是什么？</summary>
+<div class="qa-body">
+<p><strong>编译器（Compiler）</strong>是一种系统程序，它将<strong>高级语言（源语言）</strong>编写的程序（源程序）翻译成等价的<strong>汇编语言或机器语言（目标语言）</strong>程序（目标程序）。</p>
+
+<p>简单理解：编译器就是一个"翻译官"，把人类易读的高级代码翻译成计算机能执行的机器代码。</p>
+<pre><code>源程序（如 C 代码）  →  [编译器]  →  目标程序（如机器码）</code></pre>
+<p>编译器的本质特征：<strong>先完整翻译，再整体执行</strong>。翻译过程产生独立的目标程序，之后可以脱离源程序反复运行。</p>
+<blockquote>关键词记忆：源语言→目标语言、高级→低级、翻译后再执行</blockquote>
+</div></details>
+
+<details><summary>1.2 为什么需要编译器？人类为什么不直接写机器码？</summary>
+<div class="qa-body">
+<p>机器码（0/1序列）是CPU唯一能直接执行的指令，但人类直接编写机器码面临巨大困难：</p>
+<ul>
+<li><strong>可读性极差</strong>：0/1序列对人毫无意义，阅读和编写效率极低</li>
+<li><strong>平台相关</strong>：不同CPU架构的指令集不同，换一台机器就要重写</li>
+<li><strong>维护困难</strong>：没有变量名、函数名、控制结构，修改和调试几乎不可能</li>
+<li><strong>无法表达抽象</strong>：无法直接表达"循环""条件判断""函数调用"等高级概念</li>
+</ul>
+<p>编译器的价值在于<strong>解耦</strong>：让人用接近自然语言的高级语言编程，由编译器自动完成到机器码的翻译。一次编写，多平台编译运行（通过不同后端）。</p>
+<blockquote>一句话总结：编译器让"人类友好"和"机器高效"兼得。</blockquote>
+</div></details>
+
+<details><summary>1.3 源程序到目标程序的完整编译过程是什么？</summary>
+<div class="qa-body">
+<p>编译过程通常分为<strong>六个阶段</strong>，每个阶段的输入是上一阶段的输出：</p>
+<pre><code>源程序
+  │
+  ▼
+① 词法分析 ──→ Token 序列
+  │
+  ▼
+② 语法分析 ──→ 语法树 / AST
+  │
+  ▼
+③ 语义分析 ──→ 标注语义的 AST + 符号表
+  │
+  ▼
+④ 中间代码生成 ──→ 中间表示（如三地址码）
+  │
+  ▼
+⑤ 代码优化 ──→ 优化后的中间代码
+  │
+  ▼
+⑥ 目标代码生成 ──→ 目标程序（机器码/汇编）
+  │
+  ▼
+目标程序</code></pre>
+
+<p>贯穿全程的两个辅助模块：</p>
+<ul>
+<li><strong>符号表管理</strong>：记录所有标识符的属性（类型、作用域、内存地址等），供各阶段查询</li>
+<li><strong>出错处理</strong>：发现错误后报告错误类型和位置，尽量继续编译（错误恢复）</li>
+</ul>
+
+<div class="tip">面试重点：要能口述每个阶段"输入是什么→做什么→输出是什么"。同济大学保研笔试曾考"写出编译的过程"。</div>
+</div></details>
+
+<details><summary>1.4 编译器和解释器有什么区别？</summary>
+<div class="qa-body">
+<p>这是<strong>最高频面试题之一</strong>，必须清晰回答。</p>
+<table>
+<tr><th>对比维度</th><th>编译器（Compiler）</th><th>解释器（Interpreter）</th></tr>
+<tr><td>工作方式</td><td>先完整翻译，再整体执行</td><td>边解释，边执行</td></tr>
+<tr><td>是否产生目标程序</td><td>是，产生独立的目标程序</td><td>否，不产生目标程序</td></tr>
+<tr><td>执行速度</td><td>快（目标程序已优化）</td><td>慢（每次运行都要解释）</td></tr>
+<tr><td>启动速度</td><td>慢（需要先编译）</td><td>快（直接开始执行）</td></tr>
+<tr><td>错误发现时机</td><td>编译时发现（静态）</td><td>运行时发现（动态）</td></tr>
+<tr><td>代表语言</td><td>C、C++、Go、Rust</td><td>Python、JavaScript、Ruby</td></tr>
+<tr><td>独立运行</td><td>编译后可脱离编译器运行</td><td>运行时必须依赖解释器</td></tr>
+</table>
+<p>深入理解：</p>
+<ul>
+<li>编译器像<strong>翻译一本书</strong>：先把整本书翻译好，读者直接看译文。解释器像<strong>同声传译</strong>：说一句翻译一句，不存译文。</li>
+<li>现代语言常混合使用：如 <strong>Java 先编译成字节码（.class），再由 JVM 解释/JIT 编译执行</strong>。</li>
+<li><strong>JIT（即时编译）</strong>：解释器在运行时将热点代码编译成机器码，兼具两者优点。</li>
+</ul>
+<blockquote>追问点：Java属于编译型还是解释型？答：两者结合。.java → javac编译 → .class字节码 → JVM解释/JIT执行。</blockquote>
+</div></details>
+
+<details><summary>1.5 编译器的逻辑结构如何划分？什么是前端和后端？</summary>
+<div class="qa-body">
+<p>编译器在逻辑上可以划分为<strong>前端</strong>和<strong>后端</strong>，中间通过<strong>中间表示（IR）</strong>衔接。</p>
+<pre><code>源程序 → [前端] → 中间表示(IR) → [后端] → 目标程序
+                        ↑
+                   与机器无关     与机器相关</code></pre>
+
+<table>
+<tr><th></th><th>前端（Front-End）</th><th>后端（Back-End）</th></tr>
+<tr><td>包含阶段</td><td>词法分析、语法分析、语义分析、中间代码生成</td><td>目标代码生成、与机器相关的优化</td></tr>
+<tr><td>关注点</td><td>源语言的结构和语义</td><td>目标机器的指令集和寄存器</td></tr>
+<tr><td>是否依赖源语言</td><td>是</td><td>否（只看IR）</td></tr>
+<tr><td>是否依赖目标机器</td><td>否</td><td>是</td></tr>
+</table>
+<p><strong>前后端分离的好处</strong>：</p>
+<ul>
+<li>同一个前端 + 不同后端 = 一门语言支持多平台（如 C → x86/ARM/RISC-V）</li>
+<li>不同前端 + 同一个后端 = 多门语言共享同一后端（如 LLVM 支持 C/C++/Rust/Swift）</li>
+</ul>
+<blockquote>LLVM 的核心设计思想就是：统一中间表示（LLVM IR），让前端和后端自由组合。这是现代编译器的重要趋势。</blockquote>
+</div></details>
+
+<details><summary>1.6 什么是Chomsky文法分类？它和编译原理有什么关系？</summary>
+<div class="qa-body">
+<p>Chomsky 将文法分为四型，从强到弱层层嵌套：</p>
+<table>
+<tr><th>类型</th><th>名称</th><th>产生式限制</th><th>对应识别装置</th><th>编译中的角色</th></tr>
+<tr><td>0型</td><td>无限制文法</td><td>α→β（无限制）</td><td>图灵机</td><td>—</td></tr>
+<tr><td>1型</td><td>上下文有关文法（CSG）</td><td>|β|≥|α|</td><td>线性界限自动机</td><td>—</td></tr>
+<tr><td><strong>2型</strong></td><td><strong>上下文无关文法（CFG）</strong></td><td>左部为单个非终结符</td><td><strong>下推自动机</strong></td><td><strong>描述语法</strong></td></tr>
+<tr><td><strong>3型</strong></td><td><strong>正则文法（RG）</strong></td><td>A→aB 或 A→a</td><td><strong>有限自动机</strong></td><td><strong>描述词法</strong></td></tr>
+</table>
+<p><strong>核心结论</strong>（面试必背）：</p>
+<ul>
+<li><strong>2型文法（上下文无关文法）</strong>是描述程序设计语言<strong>语法</strong>的形式化工具</li>
+<li><strong>3型文法（正则文法）</strong>是描述程序设计语言<strong>词法</strong>的形式化工具</li>
+<li>语言包含关系：0型 ⊃ 1型 ⊃ 2型 ⊃ 3型（表达能力递减）</li>
+</ul>
+<blockquote>为什么词法分析用3型、语法分析用2型？因为词法规则简单（正则就够），而语法结构（嵌套、递归）需要更强的2型文法。正则文法无法描述嵌套结构（如配对括号），而上下文无关文法可以。</blockquote>
+</div></details>
+
+<details><summary>1.7 什么是图灵机？它和编译器有什么关系？</summary>
+<div class="qa-body">
+<p><strong>图灵机（Turing Machine）</strong>是 Alan Turing 提出的一种抽象计算模型，它有一条无限长的纸带、一个读写头和一组状态规则，通过读取纸带上的符号、结合内部状态来执行动作（写符号、移动、转换状态）。</p>
+<p>图灵机的意义：它是<strong>"可计算性"的理论极限</strong>——任何在有限步骤内可完成的计算，都能用图灵机模拟。</p>
+<p>与编译原理的关系：</p>
+<ul>
+<li>编译过程本身就是一个计算过程，理论上可以用图灵机模拟</li>
+<li>0型文法产生的语言 = 图灵机可识别的语言</li>
+<li>编译器的功能就是将一种语言翻译成另一种语言，本质上是一个"可计算函数"的实现</li>
+</ul>
+<blockquote>面试时一般不会深入追问图灵机，了解概念即可。重点记住：图灵机识别0型语言，下推自动机识别2型语言，有限自动机识别3型语言。</blockquote>
+</div></details>
+
+</div><!-- end Part 1 -->
+
+<!-- ================================================================ -->
+<!-- Part 2: 词法分析 -->
+<!-- ================================================================ -->
+<div class="part" id="part2">
+<div class="part-header">
+  <div class="part-num">2</div>
+  <div class="part-title">词法分析</div>
+  <div class="part-desc">Token · 正则表达式 · 有限自动机 · NFA · DFA · NFA转DFA · 词法分析器</div>
+</div>
+
+<details><summary>2.1 词法分析阶段做什么？输入和输出分别是什么？</summary>
+<div class="qa-body">
+<p><strong>词法分析（Lexical Analysis）</strong>是编译的第一个阶段，也叫<strong>扫描（Scanning）</strong>。</p>
+<ul>
+<li><strong>输入</strong>：源程序的字符流（如 <code>int x = 10;</code> 的一串字符）</li>
+<li><strong>处理</strong>：从左到右逐个字符扫描，将字符组合成有意义的单词（Token），同时跳过空白和注释，检查词法错误</li>
+<li><strong>输出</strong>：Token 序列</li>
+</ul>
+<pre><code>输入: i n t   x   =   1 0 ;
+       ─────  ─  ─  ───  ─
+Token:  int   x  =   10   ;
+
+输出: [(int, 关键字), (x, 标识符), (=, 运算符), (10, 整数常量), (;, 界限符)]</code></pre>
+<p><strong>为什么词法分析要独立成阶段？</strong></p>
+<ul>
+<li><strong>简化设计</strong>：词法规则用正则描述，语法规则用CFG描述，分开处理更清晰</li>
+<li><strong>提高效率</strong>：词法分析用高效的有限自动机，语法分析用更复杂的算法，分离后各自优化</li>
+<li><strong>可移植性</strong>：词法分析与具体语法无关，可以独立模块化（如 lex/flex 工具）</li>
+</ul>
+<blockquote>词法分析像一个"门卫"，先把一串字符拆成有意义的"单词"，再交给语法分析检查"句子结构"是否正确。</blockquote>
+</div></details>
+
+<details><summary>2.2 什么是Token？Token的结构是什么？</summary>
+<div class="qa-body">
+<p><strong>Token（单词/记号）</strong>是词法分析的输出单位，是源程序中具有独立含义的最小语法单位。</p>
+<p>一个 Token 通常包含两部分信息：</p>
+<div class="formula"><code>Token = &lt;类型（词法类别）, 属性值（词义/值）&gt;</code></div>
+<p>例如 <code>int x = 10;</code> 产生的 Token：</p>
+<table>
+<tr><th>Token</th><th>类型</th><th>属性值</th></tr>
+<tr><td>int</td><td>关键字（KEYWORD）</td><td>"int"</td></tr>
+<tr><td>x</td><td>标识符（IDENTIFIER）</td><td>指向符号表中"x"的指针</td></tr>
+<tr><td>=</td><td>赋值运算符（OP）</td><td>"="</td></tr>
+<tr><td>10</td><td>整型常量（INT_CONST）</td><td>10</td></tr>
+<tr><td>;</td><td>界限符（DELIMITER）</td><td>";"</td></tr>
+</table>
+<p>常见的 Token 分类：</p>
+<ul>
+<li><strong>关键字</strong>：int、if、while、return 等（语言保留的标识符）</li>
+<li><strong>标识符</strong>：用户自定义的变量名、函数名等</li>
+<li><strong>常量</strong>：整数、浮点数、字符串等字面量</li>
+<li><strong>运算符</strong>：+、-、*、=、==、&& 等</li>
+<li><strong>界限符</strong>：;、()、{}、, 等</li>
+</ul>
+</div></details>
+
+<details><summary>2.3 为什么需要正则表达式？它解决什么问题？</summary>
+<div class="qa-body">
+<p><strong>正则表达式（Regular Expression）</strong>是一种用有限的表达式描述无限字符串集合的形式化工具。</p>
+<p><strong>它解决的核心问题</strong>：如何精确、简洁地描述"什么样的字符串是合法的Token"。</p>
+<p>举例：标识符的规则是"字母开头，后跟字母或数字"。用自然语言描述容易有歧义，用正则表达式可以精确描述：</p>
+<pre><code>identifier → letter (letter | digit)*</code></pre>
+<p>这个正则表达式虽然只有一行，却能匹配无限多的字符串：x、abc、a1、x1234、myVar……</p>
+<p><strong>正则的基本运算</strong>：</p>
+<table>
+<tr><th>运算</th><th>符号</th><th>含义</th><th>例子</th></tr>
+<tr><td>连接</td><td>rs</td><td>r 后接 s</td><td>ab 匹配 "ab"</td></tr>
+<tr><td>选择</td><td>r|s</td><td>r 或 s</td><td>a|b 匹配 "a" 或 "b"</td></tr>
+<tr><td>闭包</td><td>r*</td><td>重复0次或多次</td><td>a* 匹配 ""、"a"、"aa"…</td></tr>
+<tr><td>正闭包</td><td>r+</td><td>重复1次或多次</td><td>a+ 匹配 "a"、"aa"…（至少一次）</td></tr>
+<tr><td>可选</td><td>r?</td><td>出现0次或1次</td><td>a? 匹配 "" 或 "a"</td></tr>
+</table>
+<p><strong>正则与有限自动机的关系</strong>：正则表达式与有限自动机是<strong>等价的</strong>——任何正则表达式都可以转化为等价的有限自动机（NFA），反之亦然。这就是为什么词法分析器可以用自动机来实现。</p>
+<blockquote>追问链：正则表达式 → 描述词法规则 → 转化为NFA → NFA转DFA → DFA最小化 → 实现词法分析器。这就是 lex/flex 的工作流程。</blockquote>
+</div></details>
+
+<details><summary>2.4 什么是有限自动机（FA）？</summary>
+<div class="qa-body">
+<p><strong>有限自动机（Finite Automaton, FA）</strong>是一种具有离散输入输出的数学模型，它能识别正则语言（即正则表达式描述的语言）。</p>
+<p>有限自动机的五要素：</p>
+<ul>
+<li><strong>Q</strong>：有限状态集</li>
+<li><strong>Σ</strong>：有限输入字母表</li>
+<li><strong>δ</strong>：转移函数（当前状态 + 输入 → 新状态）</li>
+<li><strong>q₀</strong>：唯一初始状态</li>
+<li><strong>F</strong>：接受状态集（终态集）</li>
+</ul>
+<p>工作过程：从初始状态 q₀ 出发，逐个读入输入符号，根据转移函数 δ 在状态间转移。当输入读完时，如果当前状态在 F 中，则接受该输入串，否则拒绝。</p>
+<pre><code>示例：识别 "ab" 的自动机
+
+  →(q0) --a--> (q1) --b--> ((q2))
+   初始        中间         接受(双圈)
+
+输入 "ab"：q0 →a→ q1 →b→ q2(接受) ✓
+输入 "a" ：q0 →a→ q1     (未到接受态) ✗
+输入 "ba"：q0 →b→ 无转移  ✗</code></pre>
+</div></details>
+
+<details><summary>2.5 NFA和DFA有什么区别？</summary>
+<div class="qa-body">
+<p>有限自动机分为两类：<strong>DFA（确定型有限自动机）</strong>和<strong>NFA（非确定型有限自动机）</strong>。</p>
+<table>
+<tr><th>对比维度</th><th>DFA（确定型）</th><th>NFA（非确定型）</th></tr>
+<tr><td>转移确定性</td><td>每个状态+输入只有<strong>唯一</strong>转移</td><td>可能有<strong>多个</strong>转移或无转移</td></tr>
+<tr><td>ε转移</td><td>不允许</td><td>允许（不读入字符即可转移）</td></tr>
+<tr><td>初始状态</td><td>1个</td><td>1个（但可通过ε到达多个）</td></tr>
+<tr><td>接受判定</td><td>输入读完→当前状态是否接受态</td><td>输入读完→<strong>是否存在</strong>一条路径到达接受态</td></tr>
+<tr><td>表达能力</td><td><strong>等价</strong>（与NFA表达能力相同）</td><td><strong>等价</strong>（与DFA表达能力相同）</td></tr>
+<tr><td>实现效率</td><td>高（每步O(1)确定转移）</td><td>低（需同时跟踪多个状态或回溯）</td></tr>
+<tr><td>状态数</td><td>可能较多（指数膨胀）</td><td>通常较少</td></tr>
+</table>
+<p><strong>NFA的"非确定"体现在</strong>：</p>
+<ol>
+<li>同一状态对同一输入可能有多个转移目标</li>
+<li>可能有 ε（空）转移，不消费输入就跳转</li>
+</ol>
+<pre><code>NFA 示例（有非确定性）：
+        a
+  →(q0) ──→ (q1)
+    │   a         │ ε
+    └──→ (q2)    (q3)(接受)
+
+输入 "a" 时，q0 既可以到 q1 也可以到 q2，不确定走哪条路。</code></pre>
+<p><strong>DFA 示例（确定）</strong>：每个状态对每个输入只有一条出路，没有任何不确定性。</p>
+<blockquote>核心要点：NFA和DFA表达能力完全等价（都能识别所有正则语言），但DFA更容易编程实现（每步确定转移），所以通常将NFA转换为DFA再实现词法分析器。</blockquote>
+</div></details>
+
+<details><summary>2.6 为什么NFA可以转换为DFA？怎么转换？（子集构造法）</summary>
+<div class="qa-body">
+<p><strong>为什么可以转换</strong>：NFA和DFA识别的语言（正则语言）完全相同，所以对任何NFA，一定存在一个等价的DFA。核心思想是<strong>用"状态集合"来模拟NFA的不确定性</strong>。</p>
+<p><strong>子集构造法（Subset Construction）</strong>的思路：</p>
+<ul>
+<li>DFA的每个状态 = NFA的一组状态的集合（子集）</li>
+<li>DFA状态代表的含义："NFA此刻可能处于的所有状态的集合"</li>
+<li>这样原本NFA的不确定多路转移，变成了DFA的确定性转移</li>
+</ul>
+<p><strong>转换步骤</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">求初始状态：DFA的初始状态 = NFA初始状态的<strong>ε闭包</strong>（从初始状态经ε转移能到达的所有状态）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">对当前DFA状态的每个输入符号 a：求 NFA中当前状态集经 a 转移后的状态的ε闭包，得到新的DFA状态</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">重复步骤2，直到不再产生新的DFA状态</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">确定接受状态：包含NFA任何接受状态的DFA状态子集，就是DFA的接受状态</div></div>
+
+<p><strong>ε闭包</strong>的定义：从某个状态出发，不读入任何字符（仅通过ε转移）能到达的所有状态的集合。</p>
+<div class="warn">最坏情况下，NFA有n个状态，转换后的DFA可能有 2^n 个状态（指数膨胀）。但实际上大多数情况远没有这么糟。</div>
+<blockquote>面试常考：给定NFA状态图，手算子集构造法转换成DFA。详见第九部分分析题。</blockquote>
+</div></details>
+
+<details><summary>2.7 什么是词法分析器？如何实现一个词法分析器？</summary>
+<div class="qa-body">
+<p><strong>词法分析器（Lexer / Scanner）</strong>是实现词法分析的程序模块，它的输入是字符流，输出是Token序列。</p>
+<p>实现词法分析器的典型流程：</p>
+<pre><code>① 用正则表达式描述每类Token的词法规则
+       ↓
+② 将正则表达式转为 NFA（Thompson构造法）
+       ↓
+③ 将 NFA 转为 DFA（子集构造法）
+       ↓
+④ （可选）DFA 最小化
+       ↓
+⑤ 根据 DFA 编写代码（状态转移表驱动 / 手写状态机）</code></pre>
+<p>实际工程中两种方式：</p>
+<ul>
+<li><strong>自动生成</strong>：用 lex / flex 工具，只需写正则规则，自动生成C代码的词法分析器</li>
+<li><strong>手写</strong>：大型编译器（如 GCC、Clang）为了性能，通常手写词法分析器</li>
+</ul>
+<p>一个简单的手写词法分析器伪代码：</p>
+<pre><code>while (还有字符) {
+    跳过空白字符;
+    if (是字母) {
+        读入连续的字母和数字 → 识别为标识符或关键字;
+        查关键字表; 不是关键字则登记到符号表;
+    }
+    else if (是数字) {
+        读入连续的数字 → 识别为数值常量;
+    }
+    else if (是运算符/界符字符) {
+        识别运算符（注意多字符如 ==、>=）;
+    }
+    else 报告词法错误;
+}</code></pre>
+</div></details>
+
+<details><summary>2.8 词法分析和语法分析有什么区别？</summary>
+<div class="qa-body">
+<p>这是高频面试题，要从多个角度回答：</p>
+<table>
+<tr><th>对比维度</th><th>词法分析</th><th>语法分析</th></tr>
+<tr><td>处理对象</td><td>字符流</td><td>Token序列</td></tr>
+<tr><td>输出</td><td>Token序列</td><td>语法树/AST</td></tr>
+<tr><td>理论基础</td><td>正则文法（3型）</td><td>上下文无关文法（2型）</td></tr>
+<tr><td>识别装置</td><td>有限自动机（FA）</td><td>下推自动机（PDA）</td></tr>
+<tr><td>解决的问题</td><td>"这些字符组成什么单词？"</td><td>"这些单词构成什么语法结构？"</td></tr>
+<tr><td>能否处理嵌套</td><td>不能（正则无法描述配对括号等嵌套）</td><td>能（CFG可以递归描述嵌套）</td></tr>
+<tr><td>工具</td><td>lex / flex</td><td>yacc / bison</td></tr>
+</table>
+<p>类比：词法分析像把"abc"识别成单词"int"；语法分析像把"int x = 10;"识别成一个声明语句。</p>
+<blockquote>追问点：为什么词法分析和语法分析要分开？答：正则文法能力不足以描述嵌套结构（如配对括号、if-then-else嵌套），需要更强的上下文无关文法来描述语法。</blockquote>
+</div></details>
+
+</div><!-- end Part 2 -->
+
+<!-- ================================================================ -->
+<!-- Part 3: 语法分析 -->
+<!-- ================================================================ -->
+<div class="part" id="part3">
+<div class="part-header">
+  <div class="part-num">3</div>
+  <div class="part-title">语法分析</div>
+  <div class="part-desc">CFG · 推导 · 二义性 · 语法树/AST · FIRST/FOLLOW · LL(1) · 递归下降 · LR · SLR · LALR · 移进规约 · 冲突</div>
+</div>
+
+<details><summary>3.1 语法分析阶段做什么？输入和输出分别是什么？</summary>
+<div class="qa-body">
+<p><strong>语法分析（Syntax Analysis / Parsing）</strong>是编译的第二个阶段。</p>
+<ul>
+<li><strong>输入</strong>：词法分析产生的 Token 序列</li>
+<li><strong>处理</strong>：根据语言的语法规则（上下文无关文法），将Token序列组织成语法结构</li>
+<li><strong>输出</strong>：语法树（Parse Tree）/ 抽象语法树（AST）</li>
+</ul>
+<p>语法分析的核心任务：判断 Token 序列是否符合语法规则，如果符合则构造出语法树；如果不符合则报告语法错误。</p>
+<pre><code>Token序列: int x = 10 ;
+           ↓ 语法分析
+语法树:
+       声明语句
+      /    |    \
+   int    x    赋值
+               |
+              10</code></pre>
+<p>语法分析按策略分为两大类：</p>
+<ul>
+<li><strong>自顶向下（Top-Down）</strong>：从开始符号出发，尝试推导出输入串。代表：LL(1)、递归下降</li>
+<li><strong>自底向上（Bottom-Up）</strong>：从输入串出发，尝试归约到开始符号。代表：LR(0)、SLR(1)、LALR(1)、LR(1)</li>
+</ul>
+</div></details>
+
+<details><summary>3.2 什么是上下文无关文法（CFG）？</summary>
+<div class="qa-body">
+<p><strong>上下文无关文法（Context-Free Grammar, CFG）</strong>是一个四元组 G = (V_T, V_N, S, P)：</p>
+<ul>
+<li><strong>V_T</strong>：终结符集合（Token/单词，不可再分，如 int、id、+、*）</li>
+<li><strong>V_N</strong>：非终结符集合（语法变量，可被替换，如 E、T、F、声明语句）</li>
+<li><strong>S</strong>：开始符号（V_N 中的一个特殊元素，整个推导的起点）</li>
+<li><strong>P</strong>：产生式集合（规则），形如 <strong>A → α</strong>，其中 A 是单个非终结符，α 是终结符和非终结符的序列</li>
+</ul>
+<p>"上下文无关"的含义：产生式左部<strong>只有一个非终结符 A</strong>，不依赖A周围的"上下文"就能进行替换。也就是说，无论A出现在哪里，都可以用 A→α 来替换。</p>
+<pre><code>经典表达式文法 G[E]:
+  E → E + T | T       (表达式 = 表达式+项 或 项)
+  T → T * F | F       (项 = 项*因子 或 因子)
+  F → ( E ) | id      (因子 = (表达式) 或 标识符)
+
+V_T = {+, *, (, ), id}
+V_N = {E, T, F}
+S = E
+P = {E→E+T, E→T, T→T*F, T→F, F→(E), F→id}</code></pre>
+<p>用这个文法，<code>id + id * id</code> 可以被推导出来，说明它是合法的表达式。</p>
+<blockquote>CFG 是编译原理中最重要的概念之一。它之所以叫"上下文无关"，是和"上下文有关文法（1型）"对比——1型文法的产生式左部可以包含多个符号（有上下文），2型不行。</blockquote>
+</div></details>
+
+<details><summary>3.3 什么是推导？最左推导和最右推导有什么区别？</summary>
+<div class="qa-body">
+<p><strong>推导（Derivation）</strong>是从文法的开始符号出发，不断用产生式替换非终结符，直到得到全部由终结符组成的串的过程。</p>
+<p>例如，用文法 E → E+T | T, T → T*F | F, F → id | (E)：</p>
+<pre><code>E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ id+F*F ⇒ id+id*F ⇒ id+id*id</code></pre>
+<p>每一步用"⇒"表示一次替换。最终得到 <code>id+id*id</code>，这就是一个推导。</p>
+<p><strong>最左推导（Leftmost Derivation）</strong>：每一步总是替换<strong>最左边的非终结符</strong>。记为 <code>⇒_lm</code></p>
+<p><strong>最右推导（Rightmost Derivation）</strong>：每一步总是替换<strong>最右边的非终结符</strong>。记为 <code>⇒_rm</code></p>
+<table>
+<tr><th></th><th>最左推导</th><th>最右推导</th></tr>
+<tr><td>替换策略</td><td>最左非终结符优先</td><td>最右非终结符优先</td></tr>
+<tr><td>对应分析方向</td><td>自顶向下分析（LL）</td><td>自底向上分析（LR）</td></tr>
+<tr><td>规范推导</td><td>—</td><td>最右推导又称<strong>规范推导</strong></td></tr>
+<tr><td>逆过程</td><td>—</td><td>规范推导的逆过程 = <strong>规范归约</strong></td></tr>
+</table>
+<p>同一个句子可以有多个推导，但最左推导和最右推导各只有一种（如果文法无二义性）。它们生成的语法树相同，只是构造顺序不同。</p>
+<blockquote>面试要点：LL(1)分析用的是最左推导；LR分析用的是最右推导的逆过程（规范归约）。</blockquote>
+</div></details>
+
+<details><summary>3.4 什么是文法的二义性？如何判断和消除？</summary>
+<div class="qa-body">
+<p><strong>二义性（Ambiguity）</strong>：如果一个文法存在某个句子，它可以有两棵不同的语法树（即两种不同的最左推导），则该文法是二义的。</p>
+<p>经典二义文法例子：</p>
+<pre><code>文法: E → E + E | E * E | id | (E)
+
+句子 id + id * id 有两棵语法树:
+
+  树1 (先算 +):          树2 (先算 *):
+      E                      E
+    / | \                  / | \
+   E  +  E                E  *  E
+   |    /|\              /|\   |
+   id  E * E            E + E id
+       |   |            |   |
+       id  id           id  id
+
+树1: id + (id * id) → 加法在外层
+树2: (id + id) * id → 乘法在外层</code></pre>
+<p>二义性的<strong>危害</strong>：编译器不知道该选哪种分析，导致语义不确定（如上例，结果不同）。</p>
+<p><strong>如何消除二义性</strong>：改写文法，引入优先级和结合性的层次结构。</p>
+<pre><code>消除后（用非终结符层级表示优先级）:
+  E → E + T | T       (+ 低优先级，在顶层)
+  T → T * F | F       (* 高优先级，在底层)
+  F → (E) | id        (括号和基本因子，最高优先级)
+
+这样 id+id*id 只有唯一语法树，* 先归约（高优先级）</code></pre>
+<p><strong>判断二义性的难点</strong>：理论上，文法的二义性是不可判定的（不存在通用算法能判断任一文法是否有二义性）。实践中通过经验改写或附加规则（如优先级声明）来解决。</p>
+<div class="warn">二义性不可判定 ≠ 不能消除具体文法的二义性。对于已知的二义文法，通常可以手工改写消除。</div>
+</div></details>
+
+<details><summary>3.5 什么是语法树（分析树）？</summary>
+<div class="qa-body">
+<p><strong>语法树（Parse Tree / 分析树）</strong>是推导过程的树形表示。树的根节点是文法的开始符号，内部节点是非终结符，叶节点是终结符。</p>
+<p>语法树的构造规则：每次推导 A → α，就以 A 为父节点、α的各符号为子节点。</p>
+<pre><code>文法: E → E+T | T, T → T*F | F, F → id | (E)
+推导: E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ id+F*F ⇒ id+id*id
+
+语法树:
+        E
+       /|\
+      E + T
+      |  /|\
+      T T * F
+      | |  |
+      F F  id
+      | |
+     id id</code></pre>
+<p>语法树的性质：</p>
+<ul>
+<li>叶节点从左到右就是被推导的句子</li>
+<li>同一句子的最左推导和最右推导产生<strong>相同的语法树</strong>（如果文法无二义性）</li>
+<li>语法树包含了推导的<strong>所有细节</strong>，包括中间的每一步替换</li>
+</ul>
+</div></details>
+
+<details><summary>3.6 什么是AST（抽象语法树）？它和分析树有什么区别？</summary>
+<div class="qa-body">
+<p><strong>AST（Abstract Syntax Tree，抽象语法树）</strong>是语法树的精简版本，去掉了对语义不必要的中间节点。</p>
+<p>区别：</p>
+<table>
+<tr><th>对比维度</th><th>分析树（Parse Tree）</th><th>抽象语法树（AST）</th></tr>
+<tr><td>中间非终结符</td><td>全部保留（如 E、T、F）</td><td>去掉不必要的中间节点</td></tr>
+<tr><td>单分支链</td><td>保留（如 E→T→F→id 链）</td><td>压缩掉</td></tr>
+<tr><td>运算符位置</td><td>作为叶节点</td><td>提升为内部节点（父节点）</td></tr>
+<tr><td>体积</td><td>较大</td><td>紧凑</td></tr>
+<tr><td>用途</td><td>理论分析</td><td>实际编译器使用</td></tr>
+</table>
+<pre><code>表达式 id + id * id
+
+分析树:                    AST:
+      E                      +
+     /|\                    / \
+    E + T                 id   *
+    |  /|\                     / \
+    T T * F                   id  id
+    | |  |
+    F F  id
+    | |
+   id id</code></pre>
+<p><strong>AST的意义</strong>：</p>
+<ul>
+<li>更紧凑，节省存储和遍历开销</li>
+<li>运算符作为内部节点，直接体现运算结构</li>
+<li>是后续语义分析、中间代码生成的基础数据结构</li>
+<li>实际编译器（GCC、Clang）都使用AST而非完整分析树</li>
+</ul>
+<blockquote>追问：为什么需要AST而不是直接用分析树？因为分析树包含大量冗余信息（中间节点E、T、F只是为了表达优先级层次），去掉后更精简，且运算符位置更直观，便于后续处理。</blockquote>
+</div></details>
+
+<details><summary>3.7 什么是FIRST集？如何求解？</summary>
+<div class="qa-body">
+<p><strong>FIRST集</strong>：对于文法符号串 α，FIRST(α) 是从 α 可以推导出的所有串的<strong>开头终结符</strong>的集合。如果 α 能推导出 ε，则 ε ∈ FIRST(α)。</p>
+<p><strong>直观理解</strong>：FIRST(α) 回答的问题是——"从 α 出发，可能以什么终结符开头？"</p>
+<p><strong>求解规则</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>终结符</strong>的 FIRST 就是它自己：FIRST(a) = {a}</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>ε</strong> 的 FIRST 就是 {ε}：FIRST(ε) = {ε}</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">对于 <strong>A → X₁X₂...Xₖ</strong>：把 FIRST(X₁) 中非ε部分加入 FIRST(A)；如果 ε ∈ FIRST(X₁)，则继续看 FIRST(X₂)……以此类推。如果所有 X₁~Xₖ 的 FIRST 都含 ε，则 ε ∈ FIRST(A)</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">反复迭代直到所有 FIRST 集不再变化</div></div>
+
+<p><strong>示例</strong>：</p>
+<pre><code>文法:
+  E → T E'
+  E'→ + T E' | ε
+  T → F T'
+  T'→ * F T' | ε
+  F → ( E ) | id
+
+求解:
+  FIRST(F) = FIRST(( E )) ∪ FIRST(id) = { ( , id }
+  FIRST(T') = { * } ∪ {ε} = { *, ε }
+  FIRST(T) = FIRST(F T') = FIRST(F) (因为FIRST(F)不含ε)
+           = { ( , id }
+  FIRST(E') = { + } ∪ {ε} = { +, ε }
+  FIRST(E) = FIRST(T E') = FIRST(T) = { ( , id }
+
+最终:
+  FIRST(E)  = { (, id }
+  FIRST(E') = { +, ε }
+  FIRST(T)  = { (, id }
+  FIRST(T') = { *, ε }
+  FIRST(F)  = { (, id }</code></pre>
+<div class="tip">面试技巧：求FIRST集时，如果产生式右部第一个符号是终结符，直接加入即可；如果是非终结符，就递归求它的FIRST。注意ε的传递性。</div>
+</div></details>
+
+<details><summary>3.8 什么是FOLLOW集？如何求解？</summary>
+<div class="qa-body">
+<p><strong>FOLLOW集</strong>：对于非终结符 A，FOLLOW(A) 是在所有文法推导中，<strong>可能紧跟在 A 后面的终结符</strong>的集合。如果 A 是开始符号，则 $（输入结束标记）∈ FOLLOW(A)。</p>
+<p><strong>直观理解</strong>：FOLLOW(A) 回答的问题是——"A 后面可能跟什么终结符？"</p>
+<p><strong>求解规则</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>开始符号</strong>的FOLLOW中加入 $（结束标记）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">对于产生式 <strong>A → αBβ</strong>：把 FIRST(β) 中非ε部分加入 FOLLOW(B)</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">如果 <strong>ε ∈ FIRST(β)</strong>（即 β 可以推导出空），则把 FOLLOW(A) 也加入 FOLLOW(B)。特例：如果 A→αB（B后面没有β），则直接把 FOLLOW(A) 加入 FOLLOW(B)</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">反复迭代直到所有 FOLLOW 集不再变化</div></div>
+
+<p><strong>示例</strong>（接上题）：</p>
+<pre><code>文法同上，已求出FIRST集
+
+求解FOLLOW:
+初始: FOLLOW(E) = { $ }
+
+  产生式 E→T E': α=T, B=E', β=空
+    → FOLLOW(E') += FOLLOW(E) = { $ }
+  
+  产生式 E→T E': α=T, B=T, β=E'
+    FIRST(E') = {+, ε}, 去掉ε后加给FOLLOW(T): FOLLOW(T) += { + }
+    ε∈FIRST(E') → FOLLOW(T) += FOLLOW(E) = { $ }
+    → FOLLOW(T) = { +, $ }
+  
+  产生式 E'→+T E': B=T, β=E'
+    FIRST(E')的非ε部分 {+} 已在FOLLOW(T)中
+    ε∈FIRST(E') → FOLLOW(T) += FOLLOW(E')
+    FOLLOW(E') = { $ }（已含$）
+    → FOLLOW(T) = { +, $ }（不变）
+  
+  产生式 E'→+T E': B=E', β=空
+    FOLLOW(E') += FOLLOW(E')  (自环，无变化)
+  
+  产生式 T→F T': B=F, β=T'
+    FIRST(T') = {*, ε}, 去掉ε: FOLLOW(F) += { * }
+    ε∈FIRST(T') → FOLLOW(F) += FOLLOW(T) = { +, $ }
+    → FOLLOW(F) = { *, +, $ }
+  
+  产生式 T'→*F T': B=F, β=T'
+    FIRST(T')的非ε部分 {*} 已在FOLLOW(F)中
+    ε∈FIRST(T') → FOLLOW(F) += FOLLOW(T') 
+    FOLLOW(T') = FOLLOW(T) = { +, $ } (因为T'→*FT'中T'后无内容)
+    → FOLLOW(F) = { *, +, $ }（不变）
+
+  产生式 F→(E): B=E, β=)
+    FIRST()) = { ) }
+    → FOLLOW(E) += { ) }
+    → FOLLOW(E) = { $, ) }
+
+最终:
+  FOLLOW(E)  = { $, ) }
+  FOLLOW(E') = { $, ) }    (E'与E同FOLLOW)
+  FOLLOW(T)  = { +, $, ) }
+  FOLLOW(T') = { +, $, ) } (T'与T同FOLLOW)
+  FOLLOW(F)  = { *, +, $, ) }</code></pre>
+<div class="warn">FOLLOW集不含ε！FOLLOW集中只能有终结符和$。</div>
+</div></details>
+
+<details><summary>3.9 FIRST和FOLLOW分别解决什么问题？</summary>
+<div class="qa-body">
+<p>这是高频面试题。FIRST和FOLLOW集的核心用途是<strong>指导语法分析器如何选择产生式</strong>。</p>
+<table>
+<tr><th></th><th>FIRST集</th><th>FOLLOW集</th></tr>
+<tr><td>回答的问题</td><td>"从A出发，可能以什么开头？"</td><td>"A后面可能跟什么？"</td></tr>
+<tr><td>用途</td><td>预测该非终结符<strong>能产生什么</strong>开头的串</td><td>当A可以推导出空(ε)时，预测A<strong>后面该出现什么</strong>来"接替"它</td></tr>
+<tr><td>分析器角色</td><td>自顶向下分析选产生式时用</td><td>当某产生式右部可推导出ε时，决定何时用该产生式</td></tr>
+</table>
+<p><strong>具体场景</strong>：</p>
+<p>在 LL(1) 分析中，当分析器遇到非终结符 A 且当前输入符号是 a 时，它需要选择 A 的哪个产生式来展开。规则是：</p>
+<ul>
+<li>如果 A→α 且 a ∈ FIRST(α)，则选这个产生式</li>
+<li>如果 A→α，ε∈FIRST(α)，且 a ∈ FOLLOW(A)，则也选这个产生式（因为A可以"消失"，让后面的符号来匹配a）</li>
+</ul>
+<p>这就需要<strong>同时</strong>使用 FIRST 和 FOLLOW 来构造分析表。</p>
+<blockquote>一句话总结：FIRST决定"能产生什么"，FOLLOW决定"什么时候可以变空"。</blockquote>
+</div></details>
+
+<details><summary>3.10 什么是LL(1)文法？如何判断？如何构造分析表？</summary>
+<div class="qa-body">
+<p><strong>LL(1)</strong>的含义：</p>
+<ul>
+<li>第一个 <strong>L</strong>：从左（Left）到右扫描输入</li>
+<li>第二个 <strong>L</strong>：产生最左（Leftmost）推导</li>
+<li><strong>1</strong>：每次向前看 <strong>1</strong> 个输入符号来决定分析动作</li>
+</ul>
+<p><strong>LL(1)文法的判断条件</strong>（三个条件都满足才是LL(1)文法）：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">文法无二义性</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">无左递归（A→Aα 的形式必须消除）</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">对于每个非终结符A的不同产生式 A→α | β，满足 FIRST(α) ∩ FIRST(β) = ∅（无公共前缀）；若 α 可推导出ε，则 FIRST(β) ∩ FOLLOW(A) = ∅</div></div>
+
+<p><strong>LL(1)分析表构造方法</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">求所有非终结符的 FIRST 集</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">求所有非终结符的 FOLLOW 集</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">对每个产生式 A→α：对于 FIRST(α) 中的每个终结符 a，在 M[A,a] 填入该产生式</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">如果 ε ∈ FIRST(α)，则对 FOLLOW(A) 中的每个终结符 b，在 M[A,b] 填入该产生式</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">所有空白格子表示"错误"</div></div>
+
+<div class="warn">如果分析表中某个格子有多个产生式（多重定义），说明文法不是LL(1)的，存在冲突。</div>
+<blockquote>LL(1)是自顶向下分析中最实用的方法。它的局限是不能处理左递归文法，且表达能力有限（不如LR系列）。</blockquote>
+</div></details>
+
+<details><summary>3.11 什么是递归下降分析法？</summary>
+<div class="qa-body">
+<p><strong>递归下降分析（Recursive Descent Parsing）</strong>是一种自顶向下的语法分析方法，为每个非终结符编写一个递归函数来识别该非终结符能推导出的串。</p>
+<p>基本思想：</p>
+<ul>
+<li>每个非终结符 A 对应一个函数 <code>parse_A()</code></li>
+<li>函数内部根据当前输入的Token选择合适的产生式</li>
+<li>如果产生式右部有非终结符，就调用对应的函数（递归）</li>
+<li>如果右部有终结符，就检查当前输入是否匹配</li>
+</ul>
+<pre><code>文法: E → T E'
+     E'→ + T E' | ε
+     T → F T'
+     T'→ * F T' | ε
+     F → ( E ) | id
+
+递归下降实现（伪代码）:
+
+parse_E()   { parse_T(); parse_E'(); }
+parse_E'()  {
+    if (当前Token == '+') {
+        match('+'); parse_T(); parse_E'();
+    } // 否则 ε，什么也不做
+}
+parse_T()   { parse_F(); parse_T'(); }
+parse_T'()  {
+    if (当前Token == '*') {
+        match('*'); parse_F(); parse_T'();
+    }
+}
+parse_F()   {
+    if (当前Token == '(') {
+        match('('); parse_E(); match(')');
+    } else {
+        match('id');
+    }
+}</code></pre>
+<p><strong>递归下降的优缺点</strong>：</p>
+<ul>
+<li>优点：直观、易理解、容易手工实现</li>
+<li>缺点：需要文法满足LL(1)条件（无左递归、无回溯）；如果文法有左递归（A→Aα），会导致函数无限递归</li>
+</ul>
+<blockquote>许多实际编译器（如 GCC 早期版本）使用手写递归下降分析器。现代编译器如 Clang 也使用手写递归下降。</blockquote>
+</div></details>
+
+<details><summary>3.12 什么是LR分析？LR(k)的含义是什么？</summary>
+<div class="qa-body">
+<p><strong>LR分析</strong>是一种自底向上的语法分析方法，是目前最广泛使用的语法分析技术。</p>
+<p><strong>LR(k) 的含义</strong>：</p>
+<ul>
+<li><strong>L</strong>：从左（Left）到右扫描输入</li>
+<li><strong>R</strong>：构造最右（Right）推导的逆过程（即<strong>规范归约</strong>）</li>
+<li><strong>k</strong>：向前看 k 个符号来决定分析动作（通常 k=1）</li>
+</ul>
+<p><strong>LR分析的核心操作</strong>：维护一个<strong>符号栈</strong>和<strong>状态栈</strong>，在每一步执行以下两种动作之一：</p>
+<ul>
+<li><strong>移进（Shift）</strong>：将当前输入符号压入符号栈，转到对应状态</li>
+<li><strong>归约（Reduce）</strong>：当栈顶符号串匹配某产生式右部时，弹出这些符号，压入产生式左部的非终结符</li>
+</ul>
+<p>目标是不断归约，最终将整个输入归约到开始符号 S。</p>
+<p><strong>LR分析的优点</strong>：</p>
+<ul>
+<li>能识别所有上下文无关文法（表达能力最强）</li>
+<li>无回溯，效率高</li>
+<li>能及时发现语法错误并定位</li>
+<li>能处理左递归（比LL更强）</li>
+</ul>
+<p><strong>LR系列</strong>（能力递增）：</p>
+<table>
+<tr><th>方法</th><th>能力</th><th>状态数</th><th>特点</th></tr>
+<tr><td>LR(0)</td><td>最弱</td><td>最少</td><td>不向前看，只看当前状态</td></tr>
+<tr><td>SLR(1)</td><td>中等</td><td>同LR(0)</td><td>用FOLLOW集解决部分冲突</td></tr>
+<tr><td>LALR(1)</td><td>较强</td><td>同LR(0)</td><td>合并同心状态，实际最常用</td></tr>
+<tr><td>LR(1)</td><td>最强</td><td>最多</td><td>精确的前看集，状态数可能很大</td></tr>
+</table>
+<blockquote>yacc/bison 生成的默认是 LALR(1) 分析器。它是能力与效率的最佳平衡点。</blockquote>
+</div></details>
+
+<details><summary>3.13 SLR、LALR、LR(1)有什么区别？</summary>
+<div class="qa-body">
+<p>这三者都是自底向上分析方法，区别在于<strong>解决冲突的方式</strong>和<strong>前看信息的精确程度</strong>。</p>
+<table>
+<tr><th>方法</th><th>向前看信息</th><th>解决冲突方式</th><th>状态数</th><th>表达能力</th></tr>
+<tr><td>LR(0)</td><td>不看前看符号</td><td>无法解决冲突</td><td>少</td><td>最弱</td></tr>
+<tr><td>SLR(1)</td><td>用FOLLOW集</td><td>归约时检查当前符号是否在FOLLOW中</td><td>同LR(0)</td><td>中等</td></tr>
+<tr><td>LALR(1)</td><td>精确前看集</td><td>合并同心状态（前看集合并）</td><td>同LR(0)</td><td>较强</td></tr>
+<tr><td>LR(1)</td><td>精确前看集</td><td>每个状态有独立前看集</td><td>最多</td><td>最强</td></tr>
+</table>
+<p><strong>详细解释</strong>：</p>
+<ul>
+<li><strong>LR(0)</strong>：项目集中不携带前看符号。当出现"既可移进又可归约"的情况时无法决策。</li>
+<li><strong>SLR(1)</strong>（Simple LR）：在LR(0)项目集基础上，当归约时额外检查"当前输入符号 ∈ FOLLOW(归约的非终结符)"才归约。用 FOLLOW 集解决了一部分冲突。</li>
+<li><strong>LALR(1)</strong>（Look-Ahead LR）：像 LR(1) 一样携带精确前看集，但<strong>合并"同心状态"</strong>（LR(0)项目相同但前看集不同的状态），从而状态数和 SLR(1) 一样少。合并可能导致前看集变大、引入新的归约-归约冲突，但实践表明大多数实用文法不受影响。</li>
+<li><strong>LR(1)</strong>：每个项目携带独立前看集，不合并状态。最精确但状态数可能爆炸式增长。</li>
+</ul>
+<blockquote>面试要点：LALR(1) 是工程上最常用的LR方法（yacc/bison默认使用），它是"状态数少+前看精确"的折中方案。</blockquote>
+</div></details>
+
+<details><summary>3.14 什么是移进-归约？什么意思？</summary>
+<div class="qa-body">
+<p><strong>移进-归约（Shift-Reduce）</strong>是自底向上语法分析的基本操作方式。</p>
+<p>核心思想：维护一个<strong>栈</strong>，不断将输入符号<strong>移进</strong>栈中，当栈顶的符号串匹配某个产生式右部时，就将其<strong>归约</strong>为产生式左部。最终目标是将整个输入归约到开始符号。</p>
+<p><strong>移进（Shift）</strong>：将当前输入符号压入栈顶</p>
+<p><strong>归约（Reduce）</strong>：将栈顶的符号串（匹配某产生式 A→β 的右部 β）弹出，替换为左部非终结符 A</p>
+<p><strong>举例</strong>：文法 S → aABe, A → Aa | a, B → b</p>
+<pre><code>输入: a a a b e
+
+步骤  栈        输入        动作
+1     (空)      aaabe       移进a
+2     a         aabe        归约(A→a), 栈变为A
+3     A         aabe        移进a
+4     Aa        abe         归约(A→Aa), 栈变为A
+5     A         abe         移进a
+6     Aa        be          归约(A→Aa), 栈变为A
+7     A         be          移进b
+8     Ab        e           归约(B→b), 栈变为AB
+9     AB        e           移进e
+10    ABe       (空)        归约(S→aABe), 栈变为S
+11    S         (空)        接受！</code></pre>
+<p><strong>关键概念——句柄</strong>：句柄是栈顶可归约的符号串。LR分析的核心就是<strong>如何准确找到句柄</strong>——在什么时候应该归约、归约为谁。</p>
+</div></details>
+
+<details><summary>3.15 什么是冲突？有哪些类型？</summary>
+<div class="qa-body">
+<p>在LR分析中，当分析表某个格子同时出现两种不同动作时，就产生了<strong>冲突</strong>。</p>
+<p><strong>两类冲突</strong>：</p>
+<table>
+<tr><th>冲突类型</th><th>含义</th><th>含义</th></tr>
+<tr><td>移进-归约冲突</td><td>同一个状态下，既可以移进又可以归约</td><td>"该继续读入还是该归约？"</td></tr>
+<tr><td>归约-归约冲突</td><td>同一个状态下，可以用多个不同产生式归约</td><td>"该归约为哪个非终结符？"</td></tr>
+</table>
+<p><strong>冲突的影响</strong>：</p>
+<ul>
+<li>LR(0)文法：不允许任何冲突</li>
+<li>SLR(1)文法：通过FOLLOW集可以消除部分移进-归约冲突</li>
+<li>LALR(1)/LR(1)文法：通过精确前看集消除更多冲突</li>
+</ul>
+<p><strong>经典移进-归约冲突例子</strong>——悬空else问题：</p>
+<pre><code>S → if E then S
+  | if E then S else S
+  | ...
+
+遇到 "if E then S" 后，下一个是 else：
+  - 移进 else（匹配 if-then-else）
+  - 归约 S（将当前 if-then 当作完整语句）
+这就是移进-归约冲突。
+
+通常解决：默认选择移进（else与最近的if配对）</code></pre>
+<blockquote>面试追问：如何解决冲突？答：①改写文法消除二义性 ②使用更强的分析方法(SLR→LALR→LR(1)) ③设置默认规则（如默认移进）</blockquote>
+</div></details>
+
+<details><summary>3.16 LL(1)和LR分析有什么区别？</summary>
+<div class="qa-body">
+<p>这是高频面试对比题。两者都是语法分析方法，但策略完全不同。</p>
+<table>
+<tr><th>对比维度</th><th>LL(1)（自顶向下）</th><th>LR（自底向上）</th></tr>
+<tr><td>分析方向</td><td>自顶向下（从S推导到输入串）</td><td>自底向上（从输入串归约到S）</td></tr>
+<tr><td>推导方式</td><td>最左推导</td><td>最右推导的逆过程（规范归约）</td></tr>
+<tr><td>操作</td><td>展开（expand）：选产生式替换非终结符</td><td>移进/归约（shift/reduce）</td></tr>
+<tr><td>能否处理左递归</td><td>不能（需先消除左递归）</td><td>能（天然支持）</td></tr>
+<tr><td>前看符号</td><td>向前看1个</td><td>向前看0~1个</td></tr>
+<tr><td>表达能力</td><td>较弱（LL(1)文法 ⊂ LR(1)文法）</td><td>较强（能处理更多文法）</td></tr>
+<tr><td>实现复杂度</td><td>简单（递归下降或预测表）</td><td>复杂（需要构造项目集规范族）</td></tr>
+<tr><td>错误定位</td><td>一般</td><td>精确（能准确定位错误位置）</td></tr>
+<tr><td>适用场景</td><td>手写分析器、简单语言</td><td>自动生成器、复杂语言</td></tr>
+</table>
+<p><strong>核心区别一句话</strong>：LL(1)从开始符号出发"猜"输入是什么（自顶向下），LR从输入出发"拼"回开始符号（自底向上）。LR能处理的文法范围比LL(1)更广。</p>
+<blockquote>追问：为什么LL(1)不能处理左递归？因为 A→Aα 会导致 parse_A() 无限递归调用自己。必须先改写为 A→βA', A'→αA'|ε 消除左递归。</blockquote>
+</div></details>
+
+</div><!-- end Part 3 -->
+
+<!-- ================================================================ -->
+<!-- Part 4: 语义分析 -->
+<!-- ================================================================ -->
+<div class="part" id="part4">
+<div class="part-header">
+  <div class="part-num">4</div>
+  <div class="part-title">语义分析</div>
+  <div class="part-desc">类型检查 · 符号表 · 作用域 · 静态检查</div>
+</div>
+
+<details><summary>4.1 语义分析阶段做什么？输入和输出分别是什么？</summary>
+<div class="qa-body">
+<p><strong>语义分析（Semantic Analysis）</strong>是编译的第三个阶段。</p>
+<ul>
+<li><strong>输入</strong>：语法分析产生的 AST（已通过语法检查）</li>
+<li><strong>处理</strong>：检查语法正确的程序在语义上是否也正确（类型、变量是否声明、作用域是否合法等），构建/更新符号表</li>
+<li><strong>输出</strong>：标注了语义信息的 AST + 完整的符号表</li>
+</ul>
+<p><strong>语法正确 ≠ 语义正确</strong>。例如 <code>int a; a = "hello";</code> 语法上是一个赋值语句（合法），但语义上类型不匹配（int 赋字符串）。</p>
+<p>语义分析的主要任务：</p>
+<ul>
+<li><strong>类型检查</strong>：运算类型是否匹配、赋值两边类型是否兼容、函数参数类型是否正确</li>
+<li><strong>变量声明检查</strong>：使用变量前是否已声明</li>
+<li><strong>作用域检查</strong>：变量是否在可见的作用域内</li>
+<li><strong>函数调用检查</strong>：参数个数和类型是否匹配、返回值是否正确</li>
+<li><strong>其他静态检查</strong>：如数组下标、break是否在循环中等</li>
+</ul>
+<blockquote>语义分析是语法分析和中间代码生成之间的桥梁。它不改变AST的结构，但为AST添加语义标注（类型信息等）。</blockquote>
+</div></details>
+
+<details><summary>4.2 什么是类型检查？有哪些方式？</summary>
+<div class="qa-body">
+<p><strong>类型检查（Type Checking）</strong>是语义分析的核心任务，用于确保程序中每个操作的类型使用是合法的。</p>
+<p>按检查时机分：</p>
+<ul>
+<li><strong>静态类型检查</strong>：在<strong>编译时</strong>进行（如C、Java），能在运行前发现类型错误，运行时更安全高效</li>
+<li><strong>动态类型检查</strong>：在<strong>运行时</strong>进行（如Python、JavaScript），灵活但运行时开销大、错误发现晚</li>
+</ul>
+<p>按类型严格程度分：</p>
+<ul>
+<li><strong>强类型</strong>：不允许隐式类型转换（如Java，int+String要显式转换）</li>
+<li><strong>弱类型</strong>：允许隐式类型转换（如C，int + float自动转float）</li>
+</ul>
+<p>类型检查的基本方法——<strong>类型综合（Syntax-Directed Type Synthesis）</strong>：</p>
+<ul>
+<li>叶子节点（常量、变量）的类型已知</li>
+<li>内部节点（运算符）的类型 = 根据子节点类型<strong>综合</strong>得出</li>
+</ul>
+<pre><code>例如: int x = a + b * c;
+
+  a: int    b: int    c: float
+     \       |       /
+      \    b*c: float      (int * float → float, 隐式提升)
+       \    /
+       a + (b*c): float    (int + float → float)
+       
+  赋值: x(int) = float → 类型不兼容，报错或隐式转换</code></pre>
+</div></details>
+
+<details><summary>4.3 什么是符号表？它的作用是什么？</summary>
+<div class="qa-body">
+<p><strong>符号表（Symbol Table）</strong>是编译器用来记录源程序中所有标识符（变量、函数、类型等）及其属性信息的数据结构。</p>
+<p>符号表记录的信息包括：</p>
+<ul>
+<li><strong>名字</strong>：标识符名称</li>
+<li><strong>类型</strong>：int、float、数组、函数返回类型等</li>
+<li><strong>种类</strong>：变量、函数、参数、类型名等</li>
+<li><strong>作用域/层次</strong>：在哪个作用域中定义</li>
+<li><strong>存储位置/偏移量</strong>：在活动记录中的相对地址</li>
+<li><strong>其他属性</strong>：数组维度、函数参数列表、常量值等</li>
+</ul>
+<p>符号表的特点：</p>
+<ul>
+<li><strong>贯穿编译全过程</strong>：词法分析时创建（登记标识符），语义分析时填充类型信息，代码生成时查地址</li>
+<li>通常用<strong>散列表（Hash Table）</strong>实现，查找效率O(1)</li>
+<li>支持<strong>作用域嵌套</strong>：通常用栈来管理不同层次的符号表</li>
+</ul>
+<blockquote>符号表是编译器各阶段共享的"全局数据库"。没有符号表，编译器就无法知道某个变量名是什么类型、在哪里分配内存。</blockquote>
+</div></details>
+
+<details><summary>4.4 什么是作用域？静态作用域和动态作用域有什么区别？</summary>
+<div class="qa-body">
+<p><strong>作用域（Scope）</strong>是程序中标识符（变量名、函数名等）有效的代码区域。</p>
+<p>作用域的类型：</p>
+<ul>
+<li><strong>全局作用域</strong>：整个程序可见</li>
+<li><strong>局部作用域</strong>：仅在函数/块内可见</li>
+<li><strong>块作用域</strong>：仅在 {} 块内可见（如 C99 的 for 循环变量）</li>
+</ul>
+<p><strong>静态作用域（Static Scoping / 词法作用域）</strong>：</p>
+<ul>
+<li>变量的作用域在<strong>编译时</strong>由程序文本结构决定</li>
+<li>查找变量时，从内层作用域向外层逐层查找</li>
+<li>大多数语言采用这种方式（C、Java、Python、JavaScript）</li>
+</ul>
+<p><strong>动态作用域（Dynamic Scoping）</strong>：</p>
+<ul>
+<li>变量的作用域在<strong>运行时</strong>由函数调用链决定</li>
+<li>查找变量时，沿函数调用栈向上查找</li>
+<li>少数语言采用（如 Lisp 早期版本、Bash、Emacs Lisp）</li>
+</ul>
+<pre><code>// 静态作用域示例
+int x = 1;
+function f() { print(x); }
+function g() { int x = 2; f(); }
+g();
+// 静态作用域: f() 中的 x 绑定到全局 x=1，输出 1
+// 动态作用域: f() 被 g() 调用，g 的 x=2 在调用栈上，输出 2</code></pre>
+<blockquote>面试要点：静态作用域看代码结构（编译时确定），动态作用域看调用链（运行时确定）。现代语言几乎都用静态作用域。</blockquote>
+</div></details>
+
+<details><summary>4.5 什么是静态检查？检查哪些内容？</summary>
+<div class="qa-body">
+<p><strong>静态检查（Static Checking）</strong>是在编译时（不运行程序）对程序进行的正确性检查。</p>
+<p>主要检查内容：</p>
+<table>
+<tr><th>检查类型</th><th>检查内容</th><th>错误示例</th></tr>
+<tr><td>类型检查</td><td>运算、赋值、参数类型是否匹配</td><td>int = "hello"</td></tr>
+<tr><td>声明检查</td><td>变量使用前是否已声明</td><td>使用未定义的变量</td></tr>
+<tr><td>重复定义检查</td><td>同一作用域内是否重复声明</td><td>int x; int x;</td></tr>
+<tr><td>作用域检查</td><td>变量是否在可见范围内</td><td>在函数外使用局部变量</td></tr>
+<tr><td>控制流检查</td><td>break/continue是否在循环内</td><td>函数外写break</td></tr>
+<tr><td>函数返回检查</td><td>函数路径是否有返回值</td><td>非void函数缺return</td></tr>
+<tr><td>唯一性检查</td><td>switch的case是否唯一</td><td>重复case</td></tr>
+</table>
+<p>静态检查的价值：<strong>尽早发现错误</strong>，不用等到运行时才发现问题，节省调试时间和运行成本。</p>
+</div></details>
+
+</div><!-- end Part 4 -->
+
+<!-- ================================================================ -->
+<!-- Part 5: 中间代码生成 -->
+<!-- ================================================================ -->
+<div class="part" id="part5">
+<div class="part-header">
+  <div class="part-num">5</div>
+  <div class="part-title">中间代码生成</div>
+  <div class="part-desc">三地址码 · 四元式 · 基本块 · 控制流图</div>
+</div>
+
+<details><summary>5.1 为什么需要中间代码？</summary>
+<div class="qa-body">
+<p><strong>中间代码（Intermediate Representation, IR）</strong>是介于源语言和目标语言之间的一种独立于具体机器的表示形式。</p>
+<p><strong>为什么需要中间代码</strong>（核心面试题）：</p>
+<ul>
+<li><strong>解耦前后端</strong>：前端（词法/语法/语义分析→IR）与后端（IR→目标代码）分离。同一前端配不同后端 = 一套语言多平台；不同前端配同一后端 = 多语言共享后端</li>
+<li><strong>便于优化</strong>：中间代码与机器无关，可以在统一的层面做优化，不用针对每种机器单独优化</li>
+<li><strong>降低复杂度</strong>：直接从AST生成机器码太复杂，引入IR作为中间层分而治之</li>
+<li><strong>可移植性</strong>：新语言只需写前端→IR，就能复用所有后端和优化（如LLVM生态）</li>
+</ul>
+<pre><code>源语言 → [前端] → IR → [优化器] → IR → [后端] → 目标代码
+                    ↑                ↑
+               与源语言相关     与目标机器相关
+               与机器无关       与源语言无关</code></pre>
+<blockquote>LLVM 的核心就是统一的IR（LLVM IR），让 Clang(C/C++前端)、Swift前端、Rust前端都输出同一种IR，再共享同一套优化和后端。</blockquote>
+</div></details>
+
+<details><summary>5.2 什么是三地址码？</summary>
+<div class="qa-body">
+<p><strong>三地址码（Three-Address Code, TAC）</strong>是一种常见的中间代码形式，每条指令最多包含<strong>三个地址</strong>（两个操作数 + 一个结果）。</p>
+<p>一般形式：<code>result = arg1 op arg2</code> 或 <code>result = op arg1</code></p>
+<pre><code>源代码: a = b * c + b * d
+
+三地址码:
+  t1 = b * c
+  t2 = b * d
+  a  = t1 + t2</code></pre>
+<p>三地址码的特点：</p>
+<ul>
+<li>每条指令的操作数不超过两个（复合表达式被拆解为简单步骤）</li>
+<li>引入<strong>临时变量</strong>（t1, t2...）存放中间结果</li>
+<li>形式统一、结构简单，便于优化和代码生成</li>
+</ul>
+<p>三地址码的常见指令类型：</p>
+<table>
+<tr><th>类型</th><th>形式</th><th>示例</th></tr>
+<tr><td>赋值</td><td>x = y op z</td><td>t1 = b * c</td></tr>
+<tr><td>一元</td><td>x = op y</td><td>t1 = -a</td></tr>
+<tr><td>复制</td><td>x = y</td><td>x = t1</td></tr>
+<tr><td>无条件跳转</td><td>goto L</td><td>goto L1</td></tr>
+<tr><td>条件跳转</td><td>if x relop y goto L</td><td>if t1 < t2 goto L1</td></tr>
+<tr><td>索引赋值</td><td>x[i] = y / x = y[i]</td><td>a[0] = 5</td></tr>
+<tr><td>指针</td><td>x = &y / x = *y / *x = y</td><td>p = &a</td></tr>
+<tr><td>函数调用</td><td>param x / call p, n</td><td>call foo, 2</td></tr>
+</table>
+</div></details>
+
+<details><summary>5.3 什么是四元式？它和三地址码有什么关系？</summary>
+<div class="qa-body">
+<p><strong>四元式（Quadruple）</strong>是三地址码的一种具体存储格式，用四个字段表示一条指令：</p>
+<div class="formula"><code>四元式 = (运算符, 操作数1, 操作数2, 结果)</code></div>
+<p>对应关系：</p>
+<table>
+<tr><th>三地址码</th><th>四元式</th></tr>
+<tr><td>t1 = b * c</td><td>(*, b, c, t1)</td></tr>
+<tr><td>a = t1 + t2</td><td>(+, t1, t2, a)</td></tr>
+<tr><td>t1 = -a</td><td>(uminus, a, -, t1)</td></tr>
+<tr><td>x = y</td><td>(=, y, -, x)</td></tr>
+<tr><td>if a < b goto L1</td><td>(j&lt;, a, b, L1)</td></tr>
+<tr><td>goto L1</td><td>(j, -, -, L1)</td></tr>
+</table>
+<p>类似格式还有<strong>三元式</strong>（Triple，只存(运算符,操作数1,操作数2)，结果用位置引用）和<strong>间接三元式</strong>（Indirect Triple）。</p>
+<blockquote>四元式是最常用的中间代码格式之一。它相比三元式更灵活——因为结果有独立字段，优化时代码移动更方便。</blockquote>
+</div></details>
+
+<details><summary>5.4 什么是基本块？如何划分基本块？</summary>
+<div class="qa-body">
+<p><strong>基本块（Basic Block）</strong>是程序中一段<strong>顺序执行的</strong>、没有内部分支的指令序列。它只有一个入口（第一条指令）和一个出口（最后一条指令），中间不会被跳转打断。</p>
+<p>基本块的特点：</p>
+<ul>
+<li><strong>顺序执行</strong>：块内指令从头到尾依次执行</li>
+<li><strong>单一入口</strong>：只能从第一条指令进入</li>
+<li><strong>单一出口</strong>：只能从最后一条指令离开</li>
+<li>块内没有跳转指令（除了最后一条可能是跳转）</li>
+</ul>
+<p><strong>划分基本块的算法</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">确定每个基本块的<strong>首指令</strong>（leader）：
+  <ul>
+  <li>程序的第一条指令</li>
+  <li>任何跳转指令（条件/无条件）的<strong>目标</strong>指令</li>
+  <li>紧跟在跳转指令<strong>之后</strong>的指令</li>
+  </ul></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">每个首指令开始一个新基本块，直到下一个首指令之前（或程序结束）</div></div>
+
+<pre><code>中间代码:
+  (1) t1 = a + b        ← leader (程序第一条)
+  (2) t2 = t1 * c
+  (3) if t2 > 0 goto (7) ← 跳转，下一条(4)也是leader
+  (4) t3 = a - b        ← leader (跳转后)
+  (5) t4 = t3 / 2
+  (6) goto (8)          ← 跳转
+  (7) t5 = a * b        ← leader (跳转目标)
+  (8) result = t5 + t4  ← leader (跳转目标)
+
+基本块:
+  B1: (1)(2)(3)        入口(1), 出口(3)条件跳转
+  B2: (4)(5)(6)        入口(4), 出口(6)无条件跳转
+  B3: (7)              入口(7)
+  B4: (8)              入口(8)</code></pre>
+</div></details>
+
+<details><summary>5.5 什么是控制流图（CFG）？</summary>
+<div class="qa-body">
+<p><strong>控制流图（Control Flow Graph, CFG）</strong>是以基本块为节点、以基本块之间的跳转关系为边的有向图。</p>
+<p>CFG 的构建方法：</p>
+<ul>
+<li>每个基本块是一个节点</li>
+<li>如果块 B 的最后一条指令可能跳转到块 C 的首指令，则有一条边 B→C</li>
+<li>常见的跳转边：
+  <ul>
+  <li><strong>顺序流</strong>：B的下一条块（如果B不是无条件跳转结尾）</li>
+  <li><strong>条件跳转</strong>：B的条件跳转目标</li>
+  <li><strong>无条件跳转</strong>：B的goto目标</li>
+  </ul>
+</li>
+</ul>
+<pre><code>接上例基本块:
+  B1: (1)(2)(3) if t2>0 goto B3   → B2, B3
+  B2: (4)(5)(6) goto B4            → B4
+  B3: (7)                           → B4 (顺序)
+  B4: (8)
+
+CFG:
+  B1 → B2
+  B1 → B3
+  B2 → B4
+  B3 → B4</code></pre>
+<p>CFG的作用：</p>
+<ul>
+<li>是<strong>数据流分析</strong>的基础（如到达定义、活跃变量分析）</li>
+<li>识别<strong>循环</strong>（强连通子图中的回边）</li>
+<li>指导<strong>全局优化</strong>（如代码移动、循环优化）</li>
+</ul>
+<blockquote>基本块是局部的（块内优化），CFG是全局的（跨基本块优化）。两者配合构成了优化分析的基础。</blockquote>
+</div></details>
+
+</div><!-- end Part 5 -->
+
+<!-- ================================================================ -->
+<!-- Part 6: 代码优化 -->
+<!-- ================================================================ -->
+<div class="part" id="part6">
+<div class="part-header">
+  <div class="part-num">6</div>
+  <div class="part-title">代码优化</div>
+  <div class="part-desc">局部/全局优化 · 常量传播 · 公共子表达式 · 死代码消除 · 循环优化 · 数据流分析</div>
+</div>
+
+<details><summary>6.1 编译器为什么需要优化？</summary>
+<div class="qa-body">
+<p><strong>代码优化（Code Optimization）</strong>是对中间代码进行等价变换，使最终生成的目标代码更高效——运行更快、占用空间更少。</p>
+<p>需要优化的原因：</p>
+<ul>
+<li><strong>中间代码是机械翻译的</strong>：直接从AST生成的IR往往有冗余（重复计算、无用变量等），不经过优化效率很差</li>
+<li><strong>充分利用机器特性</strong>：寄存器分配、指令调度等需要优化阶段处理</li>
+<li><strong>程序员的代码不够最优</strong>：程序员关注可读性和正确性，编译器可以做底层优化</li>
+<li><strong>跨平台一致性</strong>：在IR层面优化，不同平台共享同一套优化逻辑</li>
+</ul>
+<p>优化的<strong>等价性原则</strong>：优化不能改变程序的语义（行为），即优化前后程序对外可观察的结果必须完全一致。</p>
+<blockquote>一个经典数据：GCC -O2 优化后，程序性能通常比 -O0 提升 2-5 倍。</blockquote>
+</div></details>
+
+<details><summary>6.2 什么是局部优化和全局优化？</summary>
+<div class="qa-body">
+<p>按优化范围分：</p>
+<table>
+<tr><th>类型</th><th>范围</th><th>基础</th><th>典型技术</th></tr>
+<tr><td>局部优化</td><td>单个基本块内</td><td>基本块</td><td>常量折叠、公共子表达式消除、死代码消除、代数化简</td></tr>
+<tr><td>全局优化</td><td>跨基本块（整个函数）</td><td>控制流图(CFG) + 数据流分析</td><td>全局常量传播、循环优化、代码移动</td></tr>
+<tr><td>过程间优化</td><td>跨函数</td><td>调用图</td><td>内联展开、过程间常量传播</td></tr>
+</table>
+<p><strong>局部优化</strong>不需要分析控制流，只看单个基本块内部就能做，简单高效。</p>
+<p><strong>全局优化</strong>需要分析整个函数的控制流和数据流，复杂但效果更好。</p>
+</div></details>
+
+<details><summary>6.3 什么是常量传播/常量折叠？</summary>
+<div class="qa-body">
+<p><strong>常量折叠（Constant Folding）</strong>：在编译时直接计算常量表达式的值，不必在运行时计算。</p>
+<pre><code>优化前: x = 3 * 4 + 5;
+优化后: x = 17;     // 编译时算好</code></pre>
+<p><strong>常量传播（Constant Propagation）</strong>：如果一个变量的值在当前点是已知的常量，则用它替换该变量的引用。</p>
+<pre><code>优化前:
+  a = 10;
+  b = a + 5;    // a是常量10
+
+优化后（常量传播）:
+  a = 10;
+  b = 10 + 5;   // a被替换为10
+  // 再常量折叠: b = 15;</code></pre>
+<p>常量传播可以是<strong>局部的</strong>（基本块内）或<strong>全局的</strong>（跨基本块，需要数据流分析）。</p>
+</div></details>
+
+<details><summary>6.4 什么是公共子表达式消除？</summary>
+<div class="qa-body">
+<p><strong>公共子表达式消除（Common Subexpression Elimination, CSE）</strong>：如果同一个表达式被多次计算且操作数未变，则只计算一次，后续用保存的结果替代。</p>
+<pre><code>优化前:
+  t1 = a + b;
+  t2 = a + b;    // a和b没变，重复计算
+  c = t1 * t2;
+
+优化后:
+  t1 = a + b;    // 只算一次
+  t2 = t1;       // 直接复用
+  c = t1 * t2;</code></pre>
+<p>更实际的例子：</p>
+<pre><code>优化前:
+  x = (a+b) * (c+d);
+  y = (a+b) / (c+d);
+
+优化后:
+  t1 = a + b;
+  t2 = c + d;
+  x = t1 * t2;
+  y = t1 / t2;</code></pre>
+</div></details>
+
+<details><summary>6.5 什么是死代码消除？</summary>
+<div class="qa-body">
+<p><strong>死代码消除（Dead Code Elimination, DCE）</strong>：删除对程序结果没有任何影响的代码。</p>
+<p>死代码的类型：</p>
+<ul>
+<li><strong>计算结果未被使用的赋值</strong>：<code>x = a + b;</code> 如果 x 之后再也没被使用，这条赋值就是死代码</li>
+<li><strong>不可达代码</strong>：<code>while(true) {...} x = 1;</code> 中 x=1 永远不会执行</li>
+<li><strong>常量条件分支</strong>：<code>if (false) {...}</code> 中的代码块不会执行</li>
+</ul>
+<pre><code>优化前:
+  x = a + b;        // x从未被使用 → 死代码
+  y = c * d;
+  if (1 > 2) {       // 永假条件
+      z = 100;       // 不可达 → 死代码
+  }
+  return y;
+
+优化后:
+  y = c * d;
+  return y;</code></pre>
+</div></details>
+
+<details><summary>6.6 什么是循环优化？有哪些常见技术？</summary>
+<div class="qa-body">
+<p><strong>循环优化</strong>是针对循环结构的优化，因为循环体执行次数最多，优化收益最大。</p>
+<p>常见循环优化技术：</p>
+<table>
+<tr><th>技术</th><th>含义</th><th>示例</th></tr>
+<tr><td>代码外提（Code Motion / 循环不变量外提）</td><td>将循环中不变的计算提到循环外面</td><td><code>for(i=0;i&lt;n;i++) a[i]=k*2; → t=k*2; for(...)a[i]=t;</code></td></tr>
+<tr><td>归纳变量强度削弱</td><td>用低代价运算替代高代价运算</td><td>乘法→加法（利用循环归纳变量的线性关系）</td></tr>
+<tr><td>循环展开（Loop Unrolling）</td><td>将循环体复制多次，减少循环控制开销</td><td><code>for(i=0;i&lt;4;i++)a[i]=0;</code> → 4条赋值</td></tr>
+<tr><td>循环合并</td><td>将两个相同范围的循环合并为一个</td><td>减少循环开销、利于缓存</td></tr>
+<tr><td>循环分裂</td><td>将一个循环分成多个</td><td>便于其他优化</td></tr>
+</table>
+<pre><code>// 代码外提示例
+优化前:
+  while (i < n) {
+      a[i] = b * c + a[i];   // b*c 不依赖循环变量
+      i++;
+  }
+
+优化后:
+  t = b * c;                 // 外提到循环前
+  while (i < n) {
+      a[i] = t + a[i];
+      i++;
+  }</code></pre>
+</div></details>
+
+<details><summary>6.7 什么是数据流分析？</summary>
+<div class="qa-body">
+<p><strong>数据流分析（Data Flow Analysis）</strong>是通过对程序中数据（变量值、定义、使用）在控制流图上的传播进行分析，为优化提供信息的技术。</p>
+<p>它是<strong>全局优化的基础</strong>——要知道哪些优化可以做，先要知道数据在程序中如何流动。</p>
+<p>常见的数据流分析问题：</p>
+<table>
+<tr><th>分析类型</th><th>分析方向</th><th>回答的问题</th><th>用途</th></tr>
+<tr><td>到达定义分析（Reaching Definitions）</td><td>前向</td><td>每个变量在程序某点的值是从哪条定义"流"过来的？</td><td>常量传播、UD链</td></tr>
+<tr><td>活跃变量分析（Live Variable Analysis）</td><td>反向</td><td>某点之后变量是否还会被使用？</td><td>死代码消除、寄存器分配</td></tr>
+<tr><td>可用表达式分析（Available Expressions）</td><td>前向</td><td>某表达式是否在各条路径上都已计算且操作数未变？</td><td>公共子表达式消除</td></tr>
+<tr><td>非常忙表达式（Very Busy Expressions）</td><td>反向</td><td>某表达式在所有后续路径上都会被计算？</td><td>代码下沉</td></tr>
+</table>
+<p>数据流分析的基本框架：</p>
+<ul>
+<li><strong>前向分析</strong>：信息从入口向出口方向传播（如到达定义）</li>
+<li><strong>反向分析</strong>：信息从出口向入口方向传播（如活跃变量）</li>
+<li>在每个基本块的边界建立方程，迭代求解直到不动点</li>
+</ul>
+<blockquote>数据流分析的本质是：在CFG上对每个节点建立数据流方程，通过迭代求解得到全局信息。这是编译优化的理论基础。</blockquote>
+</div></details>
+
+</div><!-- end Part 6 -->
+
+<!-- ================================================================ -->
+<!-- Part 7: 运行时环境 -->
+<!-- ================================================================ -->
+<div class="part" id="part7">
+<div class="part-header">
+  <div class="part-num">7</div>
+  <div class="part-title">运行时环境</div>
+  <div class="part-desc">栈 · 堆 · 活动记录 · 函数调用 · 参数传递 · 静态/动态作用域</div>
+</div>
+
+<details><summary>7.1 什么是运行时环境？程序运行时的存储空间如何组织？</summary>
+<div class="qa-body">
+<p><strong>运行时环境（Runtime Environment）</strong>是目标代码运行时，编译器为其组织的存储空间布局和管理策略。</p>
+<p>程序运行时的存储空间通常划分为以下区域：</p>
+<pre><code>高地址 ┌─────────────┐
+       │   代码区     │  目标代码（只读，编译时固定）
+       ├─────────────┤
+       │  静态/全局区 │  全局变量、静态变量（编译时确定地址）
+       ├─────────────┤
+       │    堆(Heap)  │  动态分配（malloc/new），向高增长
+       │             │
+       │    ↓ ↓ ↓     │  空闲区
+       │    ↑ ↑ ↑     │
+       │    栈(Stack) │  函数局部变量、活动记录，向低增长
+低地址 └─────────────┘</code></pre>
+<table>
+<tr><th>区域</th><th>存放内容</th><th>管理方式</th><th>生命周期</th></tr>
+<tr><td>代码区</td><td>编译后的机器指令</td><td>系统自动</td><td>程序运行全程</td></tr>
+<tr><td>静态区</td><td>全局变量、静态变量</td><td>编译时确定</td><td>程序运行全程</td></tr>
+<tr><td>栈区</td><td>局部变量、函数参数、返回地址</td><td>自动分配/释放（调用时压栈，返回时弹栈）</td><td>函数调用期间</td></tr>
+<tr><td>堆区</td><td>动态分配的数据</td><td>程序员手动（malloc/free）或GC自动</td><td>由分配到释放</td></tr>
+</table>
+</div></details>
+
+<details><summary>7.2 什么是活动记录（Activation Record）？</summary>
+<div class="qa-body">
+<p><strong>活动记录（Activation Record, AR）</strong>也称<strong>栈帧（Stack Frame）</strong>，是函数一次调用时在栈上分配的一块连续存储区域，用于存放该次执行的全部信息。</p>
+<p>活动记录的典型结构：</p>
+<pre><code>┌───────────────────┐ ← 高地址（栈底方向）
+│  返回值            │
+├───────────────────┤
+│  实在参数         │  调用者压入的参数
+├───────────────────┤
+│  返回地址         │  调用结束后的跳转地址
+├───────────────────┤ ← 帧指针 (FP/BP)
+│  旧的帧指针       │  保存调用者的帧指针
+├───────────────────┤
+│  局部变量         │
+│  临时变量         │
+├───────────────────┤ ← 栈指针 (SP)
+│   (下一帧...)     │ ← 低地址（栈顶方向）
+└───────────────────┘</code></pre>
+<p>活动记录的关键组成：</p>
+<ul>
+<li><strong>参数区</strong>：传递给被调用函数的参数</li>
+<li><strong>返回地址</strong>：函数执行完后跳回调用者的位置</li>
+<li><strong>保存的帧指针</strong>：调用者的帧指针，用于函数返回后恢复</li>
+<li><strong>局部变量区</strong>：函数内定义的局部变量</li>
+<li><strong>临时变量区</strong>：中间计算结果</li>
+</ul>
+<p><strong>活动记录的生命周期</strong>：函数被调用时在栈顶分配（压栈），函数返回时释放（弹栈）。所以局部变量的生命周期与函数调用一致。</p>
+<blockquote>这就是为什么递归调用过深会导致"栈溢出"——每次递归都会在栈上创建一个新的活动记录，栈空间有限，调用太多就会溢出。</blockquote>
+</div></details>
+
+<details><summary>7.3 函数调用的过程是什么？</summary>
+<div class="qa-body">
+<p>函数调用的完整过程可以分为<strong>调用序列</strong>和<strong>返回序列</strong>两部分。</p>
+<p><strong>调用序列（Call Sequence）</strong>——调用者做的事：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">计算参数值，将参数压入栈（或放入寄存器）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">将返回地址（下一条指令地址）压栈</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">跳转到被调用函数的入口</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">被调用函数保存旧帧指针，设置新帧指针</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">为局部变量和临时变量分配空间</div></div>
+
+<p><strong>返回序列（Return Sequence）</strong>——被调用者做的事：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content">将返回值放入约定位置（寄存器或栈）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">恢复旧帧指针和栈指针（释放活动记录）</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">根据返回地址跳回调用者</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">调用者取出返回值，清理参数</div></div>
+
+<pre><code>函数调用栈的变化:
+
+调用 f(a, b) 前:
+  [main的活动记录]
+  SP →
+
+调用 f 时:
+  [main的AR][参数b][参数a][返回地址][旧FP]  ← f的AR
+  SP →
+
+f 执行中:
+  [main的AR]...[参数][返回地址][旧FP][局部变量...]
+  FP →                SP →
+
+f 返回后:
+  [main的活动记录]      ← AR被弹出
+  SP →</code></pre>
+</div></details>
+
+<details><summary>7.4 参数传递有哪些方式？</summary>
+<div class="qa-body">
+<p>常见的参数传递方式：</p>
+<table>
+<tr><th>方式</th><th>含义</th><th>特点</th><th>代表语言</th></tr>
+<tr><td>传值（Call by Value）</td><td>将实参的<strong>值</strong>复制给形参</td><td>形参改变不影响实参</td><td>C（默认）、Java（基本类型）</td></tr>
+<tr><td>传引用（Call by Reference）</td><td>将实参的<strong>地址</strong>传给形参</td><td>形参改变直接影响实参</td><td>C++(&)、C#(ref)</td></tr>
+<tr><td>传名（Call by Name）</td><td>实参表达式在每次使用时才求值</td><td>延迟求值，类似宏展开</td><td>Algol 60</td></tr>
+<tr><td>传结果（Call by Result）</td><td>函数返回时将形参值复制回实参</td><td>函数内不影响实参，返回时才更新</td><td>Ada(out参数)</td></tr>
+<tr><td>传值-结果（Call by Value-Result）</td><td>传入时复制值，返回时复制回去</td><td>结合传值和传结果</td><td>Ada(in out参数)</td></tr>
+</table>
+<pre><code>// 传值示例
+void swap(int x, int y) {  // x, y 是实参的副本
+    int t = x; x = y; y = t;
+}
+int a = 1, b = 2;
+swap(a, b);
+// 传值: a=1, b=2 （不变！因为x,y是副本）
+
+// 传引用示例
+void swap(int &x, int &y) {  // x, y 是 a, b 的别名
+    int t = x; x = y; y = t;
+}
+swap(a, b);
+// 传引用: a=2, b=1 （交换成功！）</code></pre>
+<blockquote>Java 对对象参数传递本质上是"传值"——传的是引用（地址）的值副本，所以函数内可以通过引用修改对象内部，但不能让实参引用指向新对象。</blockquote>
+</div></details>
+
+</div><!-- end Part 7 -->
+
+<!-- ================================================================ -->
+<!-- Part 8: 目标代码生成 -->
+<!-- ================================================================ -->
+<div class="part" id="part8">
+<div class="part-header">
+  <div class="part-num">8</div>
+  <div class="part-title">目标代码生成</div>
+  <div class="part-desc">指令选择 · 寄存器分配 · 代码生成基本思想</div>
+</div>
+
+<details><summary>8.1 目标代码生成阶段做什么？输入和输出分别是什么？</summary>
+<div class="qa-body">
+<p><strong>目标代码生成（Target Code Generation）</strong>是编译的最后一个阶段。</p>
+<ul>
+<li><strong>输入</strong>：优化后的中间代码（如三地址码）</li>
+<li><strong>处理</strong>：将中间代码映射为目标机器的指令（选择指令、分配寄存器、安排指令顺序）</li>
+<li><strong>输出</strong>：目标程序（机器码或汇编代码）</li>
+</ul>
+<p>代码生成的关键问题：</p>
+<ul>
+<li><strong>指令选择</strong>：为每条中间代码选择合适的目标指令</li>
+<li><strong>寄存器分配</strong>：决定哪些值放在寄存器中（寄存器有限而宝贵）</li>
+<li><strong>指令调度</strong>：安排指令顺序，减少流水线停顿</li>
+</ul>
+<p>输出的目标代码可以是三种形式：</p>
+<ul>
+<li><strong>绝对机器码</strong>：可直接加载执行（编译型语言的最终输出）</li>
+<li><strong>可重定位机器码</strong>：需要链接器处理地址重定位（.o文件）</li>
+<li><strong>汇编代码</strong>：需经过汇编器再转为机器码</li>
+</ul>
+</div></details>
+
+<details><summary>8.2 什么是指令选择？</summary>
+<div class="qa-body">
+<p><strong>指令选择（Instruction Selection）</strong>是为中间代码的每条指令选择适当的目标机器指令的过程。</p>
+<p>需要考虑的问题：</p>
+<ul>
+<li>不同机器指令集不同（x86、ARM、RISC-V），同一种操作有不同实现方式</li>
+<li>有些操作可以用单条指令实现，有些需要多条</li>
+<li>需要选择最有效率（最少/最快）的指令序列</li>
+</ul>
+<pre><code>中间代码: t1 = a + b
+
+x86:  MOV EAX, a     ; 将a加载到EAX
+      ADD EAX, b     ; 加上b
+      MOV t1, EAX    ; 结果存入t1
+
+RISC-V: LD t0, a
+        LD t1, b
+        ADD t2, t0, t1
+        SD t2, t1
+
+特殊: x = y * 2
+  普通指令: MUL x, y, 2
+  优化指令: SHL x, y, 1   ; 左移1位=乘2，更快</code></pre>
+<p>指令选择通常用<strong>模式匹配</strong>或<strong>树重写</strong>技术：将中间代码表示为树，每个指令对应一个树模式，用模式匹配覆盖整棵树。</p>
+</div></details>
+
+<details><summary>8.3 寄存器为什么需要分配？如何分配？</summary>
+<div class="qa-body">
+<p><strong>为什么需要寄存器分配</strong>：</p>
+<ul>
+<li>寄存器是CPU中最快的存储，访问寄存器比访问内存快几十倍</li>
+<li>但寄存器数量<strong>有限</strong>（x86通用寄存器约16个，ARM约16-31个）</li>
+<li>程序中同时活跃的变量往往多于寄存器数量，需要决定哪些变量放在寄存器、哪些溢出到内存</li>
+</ul>
+<p><strong>寄存器分配的核心问题</strong>：在有限寄存器中，选择最优的变量到寄存器的映射，最小化内存访问（溢出）次数。</p>
+<p><strong>经典方法——图着色法（Graph Coloring）</strong>：</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>活跃变量分析</strong>：确定每个程序点哪些变量是活跃的（后面还会用）</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>构建干涉图（Interference Graph）</strong>：如果两个变量在同一个程序点同时活跃（不能共享寄存器），则在它们之间连一条边</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>图着色</strong>：用K种颜色（K=寄存器数）给图着色，相邻节点不同色</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">着色成功的变量分配寄存器；着色失败的变量"溢出"到内存（需要时加载/存储）</div></div>
+
+<pre><code>活跃变量: a,b 同时活跃 → 干涉 → 不能共用同一寄存器
+         b,c 同时活跃 → 干涉
+
+干涉图:  a --- b --- c
+        (a,b干涉)(b,c干涉)
+        a,c不干涉 → 可共用
+
+3个寄存器: a=R0, b=R1, c=R0  (a,c共用R0)
+2个寄存器: 可能需要溢出b到内存</code></pre>
+<blockquote>图着色问题是NP完全问题，实际编译器使用启发式方法（如Chaitin算法）近似求解。现代编译器也有使用线性扫描等更快的方法。</blockquote>
+</div></details>
+
+</div><!-- end Part 8 -->
+
+<!-- ================================================================ -->
+<!-- Part 9: 经典分析题 -->
+<!-- ================================================================ -->
+<div class="part" id="part9">
+<div class="part-header">
+  <div class="part-num">9</div>
+  <div class="part-title">经典分析题</div>
+  <div class="part-desc">FIRST/FOLLOW · NFA转DFA · 移进规约 · 三地址码 · 基本块 · LL(1)分析表</div>
+</div>
+
+<details><summary>9.1 【FIRST/FOLLOW集】求下列文法的FIRST和FOLLOW集</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：给定文法 G[E]：</p>
+<pre><code>E → E + T | T
+T → T * F | F
+F → ( E ) | id</code></pre>
+<p>（注意：此文法有左递归，不适合LL(1)，但FIRST/FOLLOW求法相同）</p>
+
+<p><strong>求FIRST集</strong>：</p>
+<pre><code>FIRST(F):
+  F → ( E ):  第一个符号是终结符 ( → FIRST(F) 含 (
+  F → id:     第一个符号是终结符 id → FIRST(F) 含 id
+  → FIRST(F) = { (, id }
+
+FIRST(T):
+  T → T * F:  第一个符号是非终结符T，需要递归
+  T → F:      第一个符号是F → FIRST(F) ⊂ FIRST(T)
+  → FIRST(T) = FIRST(F) = { (, id }
+
+FIRST(E):
+  E → E + T:  第一个符号是E（左递归）
+  E → T:      第一个符号是T → FIRST(T) ⊂ FIRST(E)
+  → FIRST(E) = FIRST(T) = { (, id }
+
+  （注意：此文法没有ε产生式，所以所有FIRST集都不含ε）</code></pre>
+
+<p><strong>求FOLLOW集</strong>：</p>
+<pre><code>FOLLOW(E):
+  初始: FOLLOW(E) = { $ }  (E是开始符号)
+  F → ( E ): E后面跟 ) → FOLLOW(E) += { ) }
+  → FOLLOW(E) = { $, ) }
+
+FOLLOW(T):
+  E → E + T: T后面无符号 → FOLLOW(T) += FOLLOW(E) = { $, ) }
+  E → T:     T后面无符号 → FOLLOW(T) += FOLLOW(E) = { $, ) }
+  T → T * F: F后面无符号(在T*F中) → 以下处理F时用
+  E → E + T: T前面是 +，但在FOLLOW(T)中看T后面
+  实际上 E→E+T 中 T 在最后，所以 FOLLOW(T) += FOLLOW(E)
+  → FOLLOW(T) = { $, ), + }  (+来自E→E+T, T后面可能跟FOLLOW(E)中的符号)
+  
+  更正: E→E+T中T后无符号, FOLLOW(T) += FOLLOW(E) = {$,)}
+        但还要检查其他产生式中T后面有什么
+  
+  重新整理所有产生式中T后面跟什么:
+  E→E+T: T后无 → FOLLOW(T) += FOLLOW(E)
+  E→T:   T后无 → FOLLOW(T) += FOLLOW(E)
+  T→T*F: 这条中T在右部第一个位置,后面跟*
+  
+  所以: E→E+T 和 E→T 中 T在末尾 → FOLLOW(T) += FOLLOW(E) = {$,)}
+  
+  → FOLLOW(T) = { $, ), + }
+
+FOLLOW(F):
+  T → T * F: F后无 → FOLLOW(F) += FOLLOW(T) = { $, ), + }
+  T → F:     F后无 → FOLLOW(F) += FOLLOW(T) = { $, ), + }
+  T → T * F: T后跟* → FIRST(*)={*} 加到FOLLOW(T)... 
+  等等，FOLLOW(F)看F后面跟什么:
+  T→T*F: F在末尾 → FOLLOW(F) += FOLLOW(T)
+  T→F:   F在末尾 → FOLLOW(F) += FOLLOW(T)
+  → FOLLOW(F) = { $, ), + }
+
+  但还需考虑: T→T*F 中 F 后无, 故 FOLLOW(F) += FOLLOW(T)
+  
+  → FOLLOW(F) = { $, ), + }
+
+  另外还有: T→T*F 中 * 前面是T,所以 FOLLOW(T) += FIRST(F)的非ε
+  对，T→T*F: α=T, B=T, β=*F
+  FIRST(*F) 的非ε部分 = { * }
+  → FOLLOW(T) += { * }
+  
+  最终: FOLLOW(T) = { $, ), +, * }
+  同理 FOLLOW(F) = { $, ), +, * }
+
+最终答案:
+  FIRST(E) = FIRST(T) = FIRST(F) = { (, id }
+  FOLLOW(E) = { $, ) }
+  FOLLOW(T) = { $, ), +, * }
+  FOLLOW(F) = { $, ), +, * }</code></pre>
+
+<div class="tip">做题技巧：①先求所有FIRST集（从底层非终结符开始）②再求FOLLOW集（从开始符号开始，迭代到不变）③注意ε的传递 ④FOLLOW集不含ε。</div>
+</div></details>
+
+<details><summary>9.2 【LL(1)分析表】为消除左递归后的文法构造LL(1)分析表</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：将上题文法消除左递归后，构造LL(1)分析表。</p>
+<p><strong>第一步：消除左递归</strong></p>
+<pre><code>原文法:
+  E → E + T | T       (左递归)
+  T → T * F | F       (左递归)
+  F → ( E ) | id
+
+消除左递归后:
+  E  → T E'
+  E' → + T E' | ε
+  T  → F T'
+  T' → * F T' | ε
+  F  → ( E ) | id</code></pre>
+
+<p><strong>第二步：求FIRST集</strong>（已在2.7题中求出）</p>
+<pre><code>FIRST(E)  = { (, id }
+FIRST(E') = { +, ε }
+FIRST(T)  = { (, id }
+FIRST(T') = { *, ε }
+FIRST(F)  = { (, id }</code></pre>
+
+<p><strong>第三步：求FOLLOW集</strong>（已在2.8题中求出）</p>
+<pre><code>FOLLOW(E)  = { $, ) }
+FOLLOW(E') = { $, ) }
+FOLLOW(T)  = { +, $, ) }
+FOLLOW(T') = { +, $, ) }
+FOLLOW(F)  = { *, +, $, ) }</code></pre>
+
+<p><strong>第四步：构造LL(1)分析表</strong></p>
+<p>对每个产生式 A→α：</p>
+<ul>
+<li>对 FIRST(α) 中的每个终结符 a，在 M[A,a] 填该产生式</li>
+<li>若 ε∈FIRST(α)，对 FOLLOW(A) 中每个 b，在 M[A,b] 填该产生式</li>
+</ul>
+<table>
+<tr><th></th><th>id</th><th>+</th><th>*</th><th>(</th><th>)</th><th>$</th></tr>
+<tr><td><strong>E</strong></td><td>E→TE'</td><td></td><td></td><td>E→TE'</td><td></td><td></td></tr>
+<tr><td><strong>E'</strong></td><td></td><td>E'→+TE'</td><td></td><td></td><td>E'→ε</td><td>E'→ε</td></tr>
+<tr><td><strong>T</strong></td><td>T→FT'</td><td></td><td></td><td>T→FT'</td><td></td><td></td></tr>
+<tr><td><strong>T'</strong></td><td></td><td>T'→ε</td><td>T'→*FT'</td><td></td><td>T'→ε</td><td>T'→ε</td></tr>
+<tr><td><strong>F</strong></td><td>F→id</td><td></td><td></td><td>F→(E)</td><td></td><td></td></tr>
+</table>
+<p>每个格子最多一个产生式 → 无冲突 → <strong>是LL(1)文法</strong> ✓</p>
+</div></details>
+
+<details><summary>9.3 【NFA转DFA】用子集构造法将NFA转换为DFA</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：给定以下NFA（状态0为初始，状态3为接受），用子集构造法转换为等价DFA。</p>
+<pre><code>NFA:
+  状态转移:
+  0 -a→ 1
+  0 -a→ 2     (非确定性！同一输入两个转移)
+  1 -b→ 3
+  2 -b→ 3
+  
+  初始状态: 0
+  接受状态: 3</code></pre>
+
+<p><strong>求解过程</strong>（无ε转移，简化处理）：</p>
+
+<p><strong>初始状态</strong>：DFA初始状态 = {0}</p>
+
+<p><strong>从 {0} 出发</strong>：</p>
+<pre><code>{0} --a→  求 move({0}, a) = {1, 2}   (0经a可到1和2)
+  ε闭包({1,2}) = {1, 2}  (无ε转移)
+  新状态: {1,2}
+
+{0} --b→  move({0}, b) = {}  (0经b无转移)
+  不产生新状态 (空集通常忽略)</pre></pre>
+
+<p><strong>从 {1,2} 出发</strong>：</p>
+<pre><code>{1,2} --a→  move({1,2}, a) = {} (1和2经a无转移)
+  无新状态
+
+{1,2} --b→  move({1,2}, b) = {3} (1经b→3, 2经b→3)
+  ε闭包({3}) = {3}
+  新状态: {3}</pre></pre>
+
+<p><strong>从 {3} 出发</strong>：</p>
+<pre><code>{3} --a→ {} (无转移)
+{3} --b→ {} (无转移)
+  无新状态</pre></pre>
+
+<p><strong>确定接受状态</strong>：包含NFA接受状态3的DFA状态 = {3}，为DFA接受状态。</p>
+
+<p><strong>最终DFA</strong>：</p>
+<pre><code>DFA状态:
+  A = {0}      (初始)
+  B = {1,2}
+  C = {3}      (接受)
+
+转移:
+  A -a→ B
+  B -b→ C
+
+图示:
+  →({0}) --a→ ({1,2}) --b→ (({3}))
+   A           B            C(接受)
+
+接受语言: ab (即 "ab" 被接受)</pre></pre>
+
+<div class="tip">做题要点：①初始状态是NFA初始状态的ε闭包 ②对每个DFA状态的每个输入符号求move+ε闭包 ③新产生的子集就是新DFA状态 ④含NFA接受状态的子集是DFA接受态 ⑤直到不再产生新状态为止</div>
+</div></details>
+
+<details><summary>9.4 【移进-归约分析】对给定输入执行移进归约过程</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：给定文法和输入串，执行移进-归约分析过程。</p>
+<pre><code>文法:
+  (1) S → a A B e
+  (2) A → A a
+  (3) A → a
+  (4) B → B b
+  (5) B → b
+
+输入串: a a a b b e $</code></pre>
+
+<p><strong>移进-归约分析过程</strong>：</p>
+<table>
+<tr><th>步骤</th><th>栈</th><th>输入</th><th>动作</th><th>使用产生式</th></tr>
+<tr><td>1</td><td>$</td><td>a a a b b e $</td><td>移进</td><td>—</td></tr>
+<tr><td>2</td><td>$ a</td><td>a a b b e $</td><td>归约</td><td>A→a (3)</td></tr>
+<tr><td>3</td><td>$ A</td><td>a a b b e $</td><td>移进</td><td>—</td></tr>
+<tr><td>4</td><td>$ A a</td><td>a b b e $</td><td>归约</td><td>A→Aa (2)</td></tr>
+<tr><td>5</td><td>$ A</td><td>a b b e $</td><td>移进</td><td>—</td></tr>
+<tr><td>6</td><td>$ A a</td><td>b b e $</td><td>归约</td><td>A→Aa (2)</td></tr>
+<tr><td>7</td><td>$ A</td><td>b b e $</td><td>移进</td><td>—</td></tr>
+<tr><td>8</td><td>$ A b</td><td>b e $</td><td>归约</td><td>B→b (5)</td></tr>
+<tr><td>9</td><td>$ A B</td><td>b e $</td><td>移进</td><td>—</td></tr>
+<tr><td>10</td><td>$ A B b</td><td>e $</td><td>归约</td><td>B→Bb (4)</td></tr>
+<tr><td>11</td><td>$ A B</td><td>e $</td><td>移进</td><td>—</td></tr>
+<tr><td>12</td><td>$ A B e</td><td>$</td><td>归约</td><td>S→aABe (1)</td></tr>
+<tr><td>13</td><td>$ S</td><td>$</td><td>接受</td><td>—</td></tr>
+</table>
+<p>分析过程的关键：每当栈顶形成某个产生式右部时进行归约。最终栈中只剩开始符号 S 且输入读完，分析成功。</p>
+<div class="tip">做题要点：①从左到右扫描输入 ②能归约就归约，不能就移进 ③归约时用最长匹配（找句柄） ④最终归约到开始符号则接受</div>
+</div></details>
+
+<details><summary>9.5 【三地址码】将表达式翻译为三地址码</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：将以下表达式翻译为三地址码（四元式）。</p>
+<pre><code>表达式: a = b * c + d * e - f
+
+if (a < b) x = 1; else x = 2;</code></pre>
+
+<p><strong>三地址码翻译</strong>：</p>
+<pre><code>// 赋值表达式 a = b*c + d*e - f
+  t1 = b * c
+  t2 = d * e
+  t3 = t1 + t2
+  t4 = t3 - f
+  a  = t4
+
+// 四元式形式:
+  (*, b, c, t1)
+  (*, d, e, t2)
+  (+, t1, t2, t3)
+  (-, t3, f, t4)
+  (=, t4, -, a)
+
+// if-else 语句
+  t5 = a - b       // 计算 a < b (用减法比较)
+  if t5 &lt; 0 goto L1  // a &lt; b 则跳到 L1
+  t6 = 2           // else 分支
+  x = t6
+  goto L2          // 跳过 if 分支
+L1:
+  t7 = 1           // if 分支
+  x = t7
+L2:</code></pre>
+<p><strong>翻译要点</strong>：</p>
+<ul>
+<li>每个运算符生成一个临时变量存放结果</li>
+<li>控制流用条件跳转和无条件跳转实现</li>
+<li>布尔表达式 <code>a &lt; b</code> 翻译为比较+条件跳转</li>
+<li>if-else 的两个分支后需要 goto 跳过另一个分支</li>
+</ul>
+</div></details>
+
+<details><summary>9.6 【基本块划分】对三地址码划分基本块并构建CFG</summary>
+<div class="qa-body">
+<p><strong>题目</strong>：给定以下三地址码，划分基本块并画出控制流图。</p>
+<pre><code>(1)  i = 1
+(2)  j = 1
+(3)  t1 = 10 * i
+(4)  t2 = t1 + j
+(5)  t3 = 8 * t2
+(6)  a[t3] = 0
+(7)  j = j + 1
+(8)  if j &lt;= 10 goto (3)
+(9)  i = i + 1
+(10) if i &lt;= 10 goto (3)
+(11) i = 1
+(12) t4 = 10 * i
+(13) t5 = t4 + i
+(14) fact[t5] = 1.0
+(15) i = i + 1
+(16) if i &lt;= 10 goto (13)
+(17) return</code></pre>
+
+<p><strong>第一步：确定首指令（leader）</strong></p>
+<ul>
+<li>(1) 是第一条指令 → leader</li>
+<li>(3) 是 goto 的目标 → leader</li>
+<li>(9) 是 (8) 条件跳转后的下一条 → leader</li>
+<li>(11) 是 (10) 条件跳转后的下一条 → leader</li>
+<li>(13) 是 goto 的目标 → leader</li>
+<li>(17) 是 (16) 条件跳转后的下一条 → leader</li>
+</ul>
+
+<p><strong>第二步：划分基本块</strong></p>
+<table>
+<tr><th>基本块</th><th>包含指令</th><th>描述</th></tr>
+<tr><td>B1</td><td>(1)-(2)</td><td>初始化 i, j</td></tr>
+<tr><td>B2</td><td>(3)-(8)</td><td>内层循环：j 循环</td></tr>
+<tr><td>B3</td><td>(9)-(10)</td><td>外层循环：i 递增</td></tr>
+<tr><td>B4</td><td>(11)-(12)</td><td>重置 i，准备第三个循环</td></tr>
+<tr><td>B5</td><td>(13)-(16)</td><td>第三个循环：初始化 fact 数组</td></tr>
+<tr><td>B6</td><td>(17)</td><td>返回</td></tr>
+</table>
+
+<p><strong>第三步：构建控制流图（CFG）</strong></p>
+<pre><code>CFG 边:
+  B1 → B2  (顺序流)
+  B2 → B2  (内层循环回边, j&lt;=10时跳回(3))
+  B2 → B3  (j&gt;10时顺序执行到(9))
+  B3 → B2  (外层循环回边, i&lt;=10时跳回(3))
+  B3 → B4  (i&gt;10时顺序执行到(11))
+  B4 → B5  (顺序流)
+  B5 → B5  (第三个循环回边, i&lt;=10时跳回(13))
+  B5 → B6  (i&gt;10时顺序执行到(17))
+
+图示:
+  B1 → B2 ⇄ B2     (B2自循环)
+       ↓
+  B2 → B3 ⇄ B2     (B3回到B2)
+       ↓
+  B3 → B4 → B5 ⇄ B5  (B5自循环)
+                ↓
+               B6</code></pre>
+<p><strong>识别循环</strong>：回边 B2→B2（自环）和 B3→B2 构成嵌套循环。循环优化（如代码外提）可以基于此分析。</p>
+</div></details>
+
+</div><!-- end Part 9 -->
+
+<!-- ================================================================ -->
+<!-- Part 10: 深度追问链 -->
+<!-- ================================================================ -->
+<div class="part" id="part10">
+<div class="part-header">
+  <div class="part-num">10</div>
+  <div class="part-title">深度追问链</div>
+  <div class="part-desc">模拟面试官连续追问 · 从基础概念到深层理解</div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链一：编译器与编译流程</div>
+<div class="chain-item">
+<div class="chain-q">Q1：什么是编译器？</div>
+<div class="chain-a">将高级语言源程序翻译为目标程序的系统程序。先完整翻译再执行。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q2：编译器和解释器有什么区别？</div>
+<div class="chain-a">编译器先翻译后执行，产生目标程序；解释器边解释边执行，不产生目标程序。编译器执行快但启动慢，解释器反之。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q3：那 Java 是编译型还是解释型？</div>
+<div class="chain-a">两者结合。javac 将 .java 编译为 .class 字节码，JVM 解释执行字节码，热点代码由 JIT 即时编译为机器码。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q4：JIT 编译和 AOT 编译有什么区别？</div>
+<div class="chain-a">JIT 在运行时编译热点代码，利用运行时信息优化；AOT 在程序运行前编译，启动快但无法利用运行时信息。现代 JVM 两者都用。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q5：编译过程分几个阶段？每个阶段输出什么？</div>
+<div class="chain-a">六阶段：词法分析→Token序列；语法分析→语法树/AST；语义分析→标注的AST+符号表；中间代码生成→IR；代码优化→优化IR；目标代码生成→目标程序。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q6：为什么要分这么多阶段？直接从源代码生成目标代码不行吗？</div>
+<div class="chain-a">分阶段降低复杂度、便于模块化、利于优化和移植。直接生成会过于复杂且无法复用中间结果。前端后端分离还能支持多语言多平台。</div>
+</div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链二：词法分析与自动机</div>
+<div class="chain-item">
+<div class="chain-q">Q1：词法分析做什么？</div>
+<div class="chain-a">将字符流转换为 Token 序列，识别单词并检查词法错误。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q2：用什么描述词法规则？</div>
+<div class="chain-a">正则表达式。它用有限表达式描述无限字符串集合，是描述词法的形式化工具。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q3：正则表达式怎么变成词法分析器？</div>
+<div class="chain-a">正则→NFA（Thompson构造法）→DFA（子集构造法）→DFA最小化→状态转移表驱动代码。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q4：NFA 和 DFA 有什么区别？</div>
+<div class="chain-a">NFA 允许多个转移和 ε 转移（非确定），DFA 每个状态对每个输入只有唯一转移。两者表达能力等价。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q5：为什么 NFA 可以转换为 DFA？</div>
+<div class="chain-a">因为它们识别的语言类相同（正则语言）。核心思想是用"状态集合"模拟 NFA 的不确定性：DFA 的一个状态对应 NFA 的一组状态子集。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q6：子集构造法最坏情况状态数会怎样？</div>
+<div class="chain-a">最坏情况指数膨胀，NFA 有 n 个状态，DFA 可能有 2^n 个。但实际大多数情况远没那么糟。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q7：为什么词法分析用正则（3型文法）而不用上下文无关文法（2型）？</div>
+<div class="chain-a">词法规则简单（标识符、数字等），正则足够描述且效率高（FA 实现）。正则无法描述嵌套结构，但词法不需要嵌套。语法才需要更强的 CFG。</div>
+</div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链三：语法分析</div>
+<div class="chain-item">
+<div class="chain-q">Q1：什么是上下文无关文法？</div>
+<div class="chain-a">产生式左部是单个非终结符的文法（A→α），替换不依赖上下文。是描述程序语法的形式化工具。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q2：什么叫二义性？</div>
+<div class="chain-a">一个句子有两棵不同的语法树（两种最左推导）。二义文法会导致语义不确定。可通过改写文法消除（引入优先级层次）。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q3：什么是 AST？它和分析树有什么区别？</div>
+<div class="chain-a">AST 是分析树的精简版，去掉中间非终结符节点，运算符提升为内部节点。更紧凑，是后续阶段的基础数据结构。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q4：FIRST 和 FOLLOW 分别解决什么问题？</div>
+<div class="chain-a">FIRST 解决"从A出发能以什么开头"；FOLLOW 解决"A 可以为空时后面该出现什么"。两者共同指导 LL(1) 分析表构造。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q5：LL(1) 和 LR 有什么区别？</div>
+<div class="chain-a">LL(1) 自顶向下（最左推导），不能处理左递归，能力弱；LR 自底向上（规范归约），能处理左递归，能力强。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q6：什么是移进-归约？</div>
+<div class="chain-a">自底向上分析的基本操作。移进=把输入符号压栈；归约=栈顶匹配产生式右部时替换为左部。目标是归约到开始符号。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q7：SLR、LALR、LR(1) 有什么区别？</div>
+<div class="chain-a">SLR 用 FOLLOW 集解决冲突；LALR 合并同心状态保留精确前看集，状态数少；LR(1) 不合并状态，最精确但状态数多。LALR 是工程最常用的。</div>
+</div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链四：中间代码到优化</div>
+<div class="chain-item">
+<div class="chain-q">Q1：为什么需要中间代码？</div>
+<div class="chain-a">解耦前后端、便于优化、降低复杂度、提高可移植性。IR 与机器无关，可以在统一层面优化。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q2：什么是三地址码？</div>
+<div class="chain-a">每条指令最多三个地址（两个操作数+一个结果）的中间代码形式。如 t1 = b * c。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q3：什么是基本块？</div>
+<div class="chain-a">顺序执行的、无内部分支的指令序列。只有一个入口和一个出口。是局部优化的基本单位。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q4：什么是控制流图？</div>
+<div class="chain-a">以基本块为节点、跳转关系为边的有向图。是数据流分析和全局优化的基础。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q5：编译器为什么需要优化？</div>
+<div class="chain-a">直接翻译的 IR 有冗余，优化使代码运行更快、占用更少。等价变换不改变语义。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q6：举几个优化技术的例子？</div>
+<div class="chain-a">常量传播、公共子表达式消除、死代码消除、循环代码外提、循环展开等。</div>
+</div>
+</div>
+
+<div class="follow-chain">
+<div class="chain-title">追问链五：运行时与代码生成</div>
+<div class="chain-item">
+<div class="chain-q">Q1：什么是活动记录？</div>
+<div class="chain-a">函数调用时在栈上分配的存储区域，存放参数、返回地址、局部变量等。函数返回时释放。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q2：函数调用时栈上发生了什么？</div>
+<div class="chain-a">调用者压入参数和返回地址，被调用者保存旧帧指针、设置新帧指针、分配局部变量空间。返回时逆序释放。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q3：静态作用域和动态作用域有什么区别？</div>
+<div class="chain-a">静态作用域由代码结构决定（编译时确定），动态作用域由调用链决定（运行时确定）。现代语言几乎都用静态作用域。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q4：寄存器为什么需要分配？</div>
+<div class="chain-a">寄存器有限且珍贵（比内存快几十倍），程序中同时活跃的变量可能超过寄存器数。需决定哪些变量放寄存器、哪些溢出到内存。</div>
+</div>
+<div class="chain-item">
+<div class="chain-q">Q5：寄存器分配用什么方法？</div>
+<div class="chain-a">经典方法是图着色法：构建干涉图（同时活跃的变量连边），用K种颜色着色（K=寄存器数），着色失败则溢出。</div>
+</div>
+</div>
+
+</div><!-- end Part 10 -->
+
+<!-- ================================================================ -->
+<!-- Part 11: 高频必背清单 -->
+<!-- ================================================================ -->
+<div class="part" id="part11">
+<div class="part-header">
+  <div class="part-num">11</div>
+  <div class="part-title">编译原理高频必背</div>
+  <div class="part-desc">面试中出现频率最高的知识点 · 必须倒背如流</div>
+</div>
+
+<div class="cheat-box">
+<h3>编译流程六阶段（必背）</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>① 词法分析</strong><div class="desc">字符流→Token序列。正则+FA</div></div>
+<div class="cheat-item"><strong>② 语法分析</strong><div class="desc">Token→语法树/AST。CFG+LL/LR</div></div>
+<div class="cheat-item"><strong>③ 语义分析</strong><div class="desc">类型检查+符号表。标注AST</div></div>
+<div class="cheat-item"><strong>④ 中间代码生成</strong><div class="desc">AST→三地址码/四元式</div></div>
+<div class="cheat-item"><strong>⑤ 代码优化</strong><div class="desc">等价变换，提升效率</div></div>
+<div class="cheat-item"><strong>⑥ 目标代码生成</strong><div class="desc">IR→机器码。寄存器分配</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>Chomsky 文法分类（必背）</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>0型：无限制文法</strong><div class="desc">图灵机识别</div></div>
+<div class="cheat-item"><strong>1型：上下文有关</strong><div class="desc">线性界限自动机</div></div>
+<div class="cheat-item"><strong>2型：上下文无关(CFG)</strong><div class="desc">下推自动机 → 描述语法</div></div>
+<div class="cheat-item"><strong>3型：正则文法(RG)</strong><div class="desc">有限自动机 → 描述词法</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>十大高频概念（必背）</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>Token</strong><div class="desc">词法分析输出。=类型+属性值</div></div>
+<div class="cheat-item"><strong>正则表达式</strong><div class="desc">描述词法规则。与FA等价</div></div>
+<div class="cheat-item"><strong>NFA→DFA</strong><div class="desc">子集构造法。状态集合模拟</div></div>
+<div class="cheat-item"><strong>上下文无关文法</strong><div class="desc">A→α。描述程序语法</div></div>
+<div class="cheat-item"><strong>二义性</strong><div class="desc">一个句子两棵语法树</div></div>
+<div class="cheat-item"><strong>AST</strong><div class="desc">分析树精简版。运算符为内部节点</div></div>
+<div class="cheat-item"><strong>FIRST集</strong><div class="desc">从A能推导出什么开头</div></div>
+<div class="cheat-item"><strong>FOLLOW集</strong><div class="desc">A后面可能跟什么</div></div>
+<div class="cheat-item"><strong>移进-归约</strong><div class="desc">LR分析基本操作。压栈+归约</div></div>
+<div class="cheat-item"><strong>基本块</strong><div class="desc">无内部分支的指令序列</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>LL(1) vs LR 对比（必背）</h3>
+<table>
+<tr><th></th><th>LL(1)</th><th>LR</th></tr>
+<tr><td>方向</td><td>自顶向下</td><td>自底向上</td></tr>
+<tr><td>推导</td><td>最左推导</td><td>最右推导的逆(规范归约)</td></tr>
+<tr><td>左递归</td><td>不能处理</td><td>能处理</td></tr>
+<tr><td>能力</td><td>较弱</td><td>较强(包含LL(1))</td></tr>
+<tr><td>前看</td><td>1个符号</td><td>0~1个符号</td></tr>
+<tr><td>代表</td><td>递归下降</td><td>LALR(1), yacc/bison</td></tr>
+</table>
+</div>
+
+</div><!-- end Part 11 -->
+
+<!-- ================================================================ -->
+<!-- Part 12: 编译流程速查 -->
+<!-- ================================================================ -->
+<div class="part" id="part12">
+<div class="part-header">
+  <div class="part-num">12</div>
+  <div class="part-title">编译流程速查</div>
+  <div class="part-desc">每个阶段的输入、输出、核心问题一览</div>
+</div>
+
+<table>
+<tr><th>阶段</th><th>输入</th><th>输出</th><th>核心问题</th><th>理论基础</th><th>常用工具/算法</th></tr>
+<tr><td><strong>词法分析</strong></td><td>字符流</td><td>Token序列</td><td>字符组成什么单词？</td><td>正则文法(3型)</td><td>有限自动机, lex/flex</td></tr>
+<tr><td><strong>语法分析</strong></td><td>Token序列</td><td>语法树/AST</td><td>单词构成什么结构？</td><td>上下文无关文法(2型)</td><td>LL(1), LR, yacc/bison</td></tr>
+<tr><td><strong>语义分析</strong></td><td>AST</td><td>标注AST+符号表</td><td>结构含义是否正确？</td><td>属性文法</td><td>类型检查, 语法制导翻译</td></tr>
+<tr><td><strong>中间代码生成</strong></td><td>标注AST</td><td>中间代码(IR)</td><td>如何用中间形式表示？</td><td>—</td><td>三地址码, 四元式</td></tr>
+<tr><td><strong>代码优化</strong></td><td>IR</td><td>优化后IR</td><td>如何更高效？</td><td>数据流分析</td><td>常量传播, CSE, DCE, 循环优化</td></tr>
+<tr><td><strong>目标代码生成</strong></td><td>优化IR</td><td>目标程序</td><td>如何映射到机器？</td><td>—</td><td>指令选择, 寄存器分配(图着色)</td></tr>
+</table>
+
+<p>贯穿全程的辅助模块：</p>
+<table>
+<tr><th>模块</th><th>作用</th></tr>
+<tr><td>符号表管理</td><td>记录所有标识符的属性，供各阶段查询</td></tr>
+<tr><td>出错处理</td><td>发现错误、报告位置、错误恢复（尽量继续编译）</td></tr>
+</table>
+
+<p>前端与后端划分：</p>
+<table>
+<tr><th></th><th>包含阶段</th><th>与源语言相关</th><th>与目标机器相关</th></tr>
+<tr><td>前端</td><td>词法→语法→语义→中间代码生成</td><td>是</td><td>否</td></tr>
+<tr><td>后端</td><td>目标代码生成+机器相关优化</td><td>否</td><td>是</td></tr>
+</table>
+</div><!-- end Part 12 -->
+
+<!-- ================================================================ -->
+<!-- Part 13: 核心概念对比 -->
+<!-- ================================================================ -->
+<div class="part" id="part13">
+<div class="part-header">
+  <div class="part-num">13</div>
+  <div class="part-title">核心概念对比</div>
+  <div class="part-desc">易混淆概念的横向对比</div>
+</div>
+
+<details><summary>编译器 vs 解释器</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>编译器</th><th>解释器</th></tr>
+<tr><td>翻译方式</td><td>先翻译后执行</td><td>边翻译边执行</td></tr>
+<tr><td>目标程序</td><td>产生独立目标程序</td><td>不产生目标程序</td></tr>
+<tr><td>执行速度</td><td>快</td><td>慢</td></tr>
+<tr><td>启动速度</td><td>慢(需编译)</td><td>快</td></tr>
+<tr><td>错误发现</td><td>编译时(静态)</td><td>运行时(动态)</td></tr>
+<tr><td>代表语言</td><td>C, C++, Go</td><td>Python, JavaScript</td></tr>
+</table>
+</div></details>
+
+<details><summary>词法分析 vs 语法分析</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>词法分析</th><th>语法分析</th></tr>
+<tr><td>输入</td><td>字符流</td><td>Token序列</td></tr>
+<tr><td>输出</td><td>Token序列</td><td>语法树/AST</td></tr>
+<tr><td>理论基础</td><td>正则文法(3型)</td><td>上下文无关文法(2型)</td></tr>
+<tr><td>识别装置</td><td>有限自动机(FA)</td><td>下推自动机(PDA)</td></tr>
+<tr><td>能否嵌套</td><td>不能</td><td>能</td></tr>
+</table>
+</div></details>
+
+<details><summary>NFA vs DFA</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>NFA</th><th>DFA</th></tr>
+<tr><td>确定性</td><td>非确定(多转移/ε转移)</td><td>确定(唯一转移)</td></tr>
+<tr><td>ε转移</td><td>允许</td><td>不允许</td></tr>
+<tr><td>实现效率</td><td>低(需回溯/跟踪多状态)</td><td>高(O(1)每步)</td></tr>
+<tr><td>状态数</td><td>少</td><td>可能多(指数膨胀)</td></tr>
+<tr><td>表达能力</td><td>等价</td><td>等价</td></tr>
+</table>
+</div></details>
+
+<details><summary>分析树 vs AST</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>分析树(Parse Tree)</th><th>抽象语法树(AST)</th></tr>
+<tr><td>中间节点</td><td>全部非终结符保留</td><td>去掉冗余中间节点</td></tr>
+<tr><td>单分支链</td><td>保留</td><td>压缩</td></tr>
+<tr><td>运算符位置</td><td>叶节点</td><td>内部节点(父节点)</td></tr>
+<tr><td>体积</td><td>大</td><td>紧凑</td></tr>
+<tr><td>用途</td><td>理论分析</td><td>实际编译器使用</td></tr>
+</table>
+</div></details>
+
+<details><summary>LL(1) vs LR</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>LL(1)</th><th>LR(LALR等)</th></tr>
+<tr><td>分析方向</td><td>自顶向下</td><td>自底向上</td></tr>
+<tr><td>推导</td><td>最左推导</td><td>最右推导逆过程</td></tr>
+<tr><td>操作</td><td>展开(选产生式)</td><td>移进/归约</td></tr>
+<tr><td>左递归</td><td>不能(需消除)</td><td>能</td></tr>
+<tr><td>表达能力</td><td>弱</td><td>强(LL(1)⊂LR)</td></tr>
+<tr><td>错误定位</td><td>一般</td><td>精确</td></tr>
+<tr><td>实现</td><td>递归下降/预测表</td><td>项目集规范族</td></tr>
+</table>
+</div></details>
+
+<details><summary>SLR vs LALR vs LR(1)</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>SLR(1)</th><th>LALR(1)</th><th>LR(1)</th></tr>
+<tr><td>前看信息</td><td>FOLLOW集(粗略)</td><td>精确前看(合并后)</td><td>精确前看(独立)</td></tr>
+<tr><td>状态数</td><td>少(=LR(0))</td><td>少(=LR(0),合并同心)</td><td>多(可能爆炸)</td></tr>
+<tr><td>解决冲突</td><td>部分</td><td>大部分</td><td>最多</td></tr>
+<tr><td>表达能力</td><td>中等</td><td>较强</td><td>最强</td></tr>
+<tr><td>工程使用</td><td>少</td><td>最多(yacc/bison默认)</td><td>少(状态太多)</td></tr>
+</table>
+</div></details>
+
+<details><summary>局部优化 vs 全局优化</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>局部优化</th><th>全局优化</th></tr>
+<tr><td>范围</td><td>单个基本块内</td><td>跨基本块(整个函数)</td></tr>
+<tr><td>基础</td><td>基本块</td><td>控制流图+数据流分析</td></tr>
+<tr><td>复杂度</td><td>简单</td><td>复杂</td></tr>
+<tr><td>典型技术</td><td>常量折叠、CSE、DCE</td><td>全局常量传播、循环优化</td></tr>
+</table>
+</div></details>
+
+<details><summary>栈 vs 堆</summary>
+<div class="qa-body">
+<table class="compare-table">
+<tr><th>维度</th><th>栈(Stack)</th><th>堆(Heap)</th></tr>
+<tr><td>管理</td><td>自动(编译器/系统)</td><td>手动(malloc/free)或GC</td></tr>
+<tr><td>存储内容</td><td>局部变量、参数、返回地址</td><td>动态分配的数据</td></tr>
+<tr><td>增长方向</td><td>向低地址增长</td><td>向高地址增长</td></tr>
+<tr><td>生命周期</td><td>函数调用期间</td><td>从分配到释放</td></tr>
+<tr><td>速度</td><td>快(指针移动即可)</td><td>慢(需要查找空闲块)</td></tr>
+<tr><td>大小</td><td>有限(通常几MB)</td><td>较大</td></tr>
+</table>
+</div></details>
+
+</div><!-- end Part 13 -->
+
+<!-- ================================================================ -->
+<!-- Part 14: 面试前速刷清单 -->
+<!-- ================================================================ -->
+<div class="part" id="part14">
+<div class="part-header">
+  <div class="part-num">14</div>
+  <div class="part-title">面试前速刷清单</div>
+  <div class="part-desc">面试前 30 分钟快速过一遍 · 确保每个点都能说清楚</div>
+</div>
+
+<div class="cheat-box">
+<h3>30秒速答</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>编译器是什么</strong><div class="desc">源程序→目标程序的翻译程序</div></div>
+<div class="cheat-item"><strong>编译vs解释</strong><div class="desc">编译先翻译后执行；解释边翻译边执行</div></div>
+<div class="cheat-item"><strong>六阶段</strong><div class="desc">词法→语法→语义→中间代码→优化→目标代码</div></div>
+<div class="cheat-item"><strong>前端后端</strong><div class="desc">前端=分析+IR生成；后端=代码生成+机器优化</div></div>
+<div class="cheat-item"><strong>2型描述语法</strong><div class="desc">3型描述词法。CFG=语法，正则=词法</div></div>
+<div class="cheat-item"><strong>Token结构</strong><div class="desc">类型+属性值</div></div>
+<div class="cheat-item"><strong>正则↔FA等价</strong><div class="desc">正则→NFA→DFA→词法分析器</div></div>
+<div class="cheat-item"><strong>NFA转DFA</strong><div class="desc">子集构造法，用状态集合模拟</div></div>
+<div class="cheat-item"><strong>CFG定义</strong><div class="desc">A→α，左部单非终结符</div></div>
+<div class="cheat-item"><strong>二义性</strong><div class="desc">一个句子两棵语法树</div></div>
+<div class="cheat-item"><strong>AST</strong><div class="desc">分析树精简版，运算符为内部节点</div></div>
+<div class="cheat-item"><strong>FIRST</strong><div class="desc">从A能以什么开头</div></div>
+<div class="cheat-item"><strong>FOLLOW</strong><div class="desc">A后面可能跟什么</div></div>
+<div class="cheat-item"><strong>LL(1)</strong><div class="desc">自顶向下，最左推导，1个前看</div></div>
+<div class="cheat-item"><strong>LR</strong><div class="desc">自底向上，规范归约</div></div>
+<div class="cheat-item"><strong>移进-归约</strong><div class="desc">压栈+栈顶匹配产生式归约</div></div>
+<div class="cheat-item"><strong>三地址码</strong><div class="desc">每条最多3个地址(2操作数+1结果)</div></div>
+<div class="cheat-item"><strong>基本块</strong><div class="desc">单入口单出口的无分支指令序列</div></div>
+<div class="cheat-item"><strong>控制流图</strong><div class="desc">基本块为节点的有向图</div></div>
+<div class="cheat-item"><strong>寄存器分配</strong><div class="desc">图着色法，干涉图+K色着色</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>必做计算题类型</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>FIRST/FOLLOW集</strong><div class="desc">给文法求FIRST和FOLLOW</div></div>
+<div class="cheat-item"><strong>LL(1)分析表</strong><div class="desc">构造分析表，检查冲突</div></div>
+<div class="cheat-item"><strong>NFA转DFA</strong><div class="desc">子集构造法，画DFA</div></div>
+<div class="cheat-item"><strong>移进-归约</strong><div class="desc">给文法+输入串，列表分析</div></div>
+<div class="cheat-item"><strong>三地址码</strong><div class="desc">表达式→TAC/四元式</div></div>
+<div class="cheat-item"><strong>基本块划分</strong><div class="desc">找leader，划分块，画CFG</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>追问链关键词</h3>
+<div class="cheat-grid">
+<div class="cheat-item"><strong>编译器→解释器→Java→JIT</strong><div class="desc">混合编译解释</div></div>
+<div class="cheat-item"><strong>正则→NFA→DFA→词法分析器</strong><div class="desc">工具链流程</div></div>
+<div class="cheat-item"><strong>CFG→二义性→AST→语义分析</strong><div class="desc">语法到语义</div></div>
+<div class="cheat-item"><strong>FIRST→FOLLOW→LL(1)表→递归下降</strong><div class="desc">自顶向下</div></div>
+<div class="cheat-item"><strong>移进归约→LR→SLR→LALR</strong><div class="desc">自底向上</div></div>
+<div class="cheat-item"><strong>三地址码→基本块→CFG→数据流→优化</strong><div class="desc">中间代码到优化</div></div>
+<div class="cheat-item"><strong>活动记录→函数调用→参数传递→作用域</strong><div class="desc">运行时</div></div>
+<div class="cheat-item"><strong>寄存器→图着色→溢出→指令选择</strong><div class="desc">代码生成</div></div>
+</div>
+</div>
+
+<div class="cheat-box">
+<h3>面试答题策略</h3>
+<ul>
+<li><strong>先定义后展开</strong>：先一句话定义概念，再展开细节</li>
+<li><strong>举例说明</strong>：抽象概念配具体例子（如二义性用 id+id*id）</li>
+<li><strong>对比回答</strong>：被问到A时，主动对比B（如编译vs解释）</li>
+<li><strong>说清输入输出</strong>：每个阶段说清"输入什么→做什么→输出什么"</li>
+<li><strong>主动延伸</strong>：回答后主动提关联知识，展示知识体系</li>
+<li><strong>承认不会</strong>：不确定就说"我不太确定，但我的理解是..."，不要硬编</li>
+</ul>
+</div>
+
+</div><!-- end Part 14 -->
+
+</div><!-- end #main -->
+
+<!-- 返回顶部按钮 -->
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+
+<script>
+// 导航高亮（滚动时自动更新当前section）
+var navItems = document.querySelectorAll('.nav-item[href^="#part"]');
+var parts = document.querySelectorAll('.part');
+var backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', function(){
+  // 返回顶部按钮显示
+  if (window.scrollY > 300) {
+    backTop.classList.add('show');
+  } else {
+    backTop.classList.remove('show');
+  }
+
+  // 导航高亮
+  var scrollPos = window.scrollY + 100;
+  var current = '';
+  parts.forEach(function(part){
+    if (part.offsetTop <= scrollPos) {
+      current = part.id;
+    }
+  });
+  navItems.forEach(function(item){
+    if (item.getAttribute('href') === '#' + current) {
+      item.classList.add('active');
+    } else {
+      item.classList.remove('active');
+    }
+  });
+});
+
+// 返回顶部
+backTop.addEventListener('click', function(){
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+// 导航点击平滑滚动
+navItems.forEach(function(item){
+  item.addEventListener('click', function(e){
+    var targetId = this.getAttribute('href').substring(1);
+    var target = document.getElementById(targetId);
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({top: target.offsetTop - 20, behavior: 'smooth'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>

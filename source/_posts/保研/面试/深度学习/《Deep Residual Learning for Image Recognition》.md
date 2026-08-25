@@ -1,5 +1,5 @@
 ---
-title:《Deep Residual Learning for Image Recognition》
+title: 《Deep Residual Learning for Image Recognition》
 date: 2026-07-27 8:25:00
 categories: [保研]
 tags: [保研, 面试, 深度学习, 论文, ResNet]

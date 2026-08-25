@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机器学习预推免面试复习问答</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1a2b3c; --muted:#5a6b7d;
+    --blue:#1565c0; --blue-light:#e3f0fd; --green:#2e7d32; --green-light:#e7f4e8;
+    --border:#d6e0ea; --accent:#0d47a1; --warn-bg:#fff8e1; --warn-border:#ffd54f;
+    --code-bg:#f6f8fa; --tag:#e8eef5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+  /* layout */
+  .layout{display:flex;min-height:100vh}
+  nav.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:linear-gradient(180deg,#0d2b4e 0%,#103a5e 100%);color:#cfe0f0;overflow-y:auto;padding:18px 0;z-index:100;flex-shrink:0}
+  nav.sidebar .brand{padding:6px 22px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+  nav.sidebar .brand h2{font-size:16px;color:#fff;font-weight:700}
+  nav.sidebar .brand p{font-size:11px;color:#8faecb;margin-top:2px}
+  nav.sidebar a{display:block;padding:7px 22px;color:#bcd2e8;text-decoration:none;font-size:13.5px;border-left:3px solid transparent;transition:all .15s}
+  nav.sidebar a:hover{background:rgba(255,255,255,.07);color:#fff}
+  nav.sidebar a.active{background:rgba(33,150,243,.18);border-left-color:#42a5f5;color:#fff}
+  nav.sidebar .nav-group{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#5f80a3;padding:14px 22px 4px;font-weight:600}
+  .content{margin-left:260px;padding:30px 40px 60px;max-width:1000px;width:100%}
+  /* sections */
+  section{margin-bottom:48px;scroll-margin-top:20px}
+  section > h2{font-size:23px;color:var(--accent);border-bottom:3px solid var(--blue);padding-bottom:8px;margin-bottom:18px;font-weight:700}
+  section > h2 .num{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;font-size:14px;padding:1px 9px;margin-right:8px;vertical-align:middle}
+  h3.sub{font-size:18px;color:var(--green);margin:20px 0 10px;font-weight:600}
+  /* Q&A */
+  details{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden}
+  details>summary{cursor:pointer;padding:13px 18px;font-weight:600;font-size:15px;color:var(--ink);list-style:none;position:relative;padding-left:42px;transition:background .12s}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:'▸';position:absolute;left:16px;top:12px;color:var(--blue);font-size:14px;transition:transform .2s}
+  details[open]>summary::before{transform:rotate(90deg)}
+  details[open]>summary{background:var(--blue-light);border-bottom:1px solid var(--border)}
+  details[open]>summary .tag{float:right;font-weight:400;font-size:11px;background:var(--tag);color:var(--muted);padding:1px 8px;border-radius:10px;margin-left:8px}
+  .ans{padding:14px 22px 18px}
+  .ans p{margin-bottom:8px}
+  .ans ul,.ans ol{margin:6px 0 10px 22px}
+  .ans li{margin-bottom:4px}
+  .ans strong{color:var(--accent)}
+  .formula{background:var(--code-bg);border-radius:6px;padding:10px 16px;margin:8px 0;overflow-x:auto;text-align:center}
+  .keypoint{background:var(--green-light);border-left:4px solid var(--green);border-radius:0 6px 6px 0;padding:8px 14px;margin:10px 0}
+  .keypoint strong{color:var(--green)}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn-border);border-radius:0 6px 6px 0;padding:8px 14px;margin:10px 0}
+  code{background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:13.5px;font-family:"Consolas","SF Mono",monospace}
+  pre{background:var(--code-bg);border-radius:6px;padding:12px 16px;overflow-x:auto;margin:8px 0}
+  pre code{background:none;padding:0;font-size:13px}
+  table.cmp{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;background:var(--card)}
+  table.cmp th{background:var(--blue);color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+  table.cmp td{border:1px solid var(--border);padding:7px 10px;vertical-align:top}
+  table.cmp tr:nth-child(even) td{background:#f9fbfd}
+  .pros{color:var(--green)} .cons{color:#c62828}
+  .chain{background:#f0f4ff;border:1px solid #c5d9f0;border-radius:8px;padding:14px 18px;margin:10px 0}
+  .chain .step{display:flex;align-items:flex-start;margin-bottom:8px}
+  .chain .step:last-child{margin-bottom:0}
+  .chain .arrow{color:var(--blue);font-weight:700;margin:0 6px;white-space:nowrap;padding-top:1px}
+  .chain .q{background:#fff;border:1px solid var(--border);border-radius:5px;padding:5px 10px;font-size:13.5px;flex:1}
+  .checklist{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 22px}
+  .checklist label{display:block;padding:4px 0;cursor:pointer;font-size:14px}
+  .checklist input{margin-right:8px;transform:scale(1.1);accent-color:var(--blue)}
+  .pill{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:11.5px;padding:1px 8px;border-radius:10px;margin:0 2px}
+  .toc-link{color:var(--blue);text-decoration:none}
+  .toc-link:hover{text-decoration:underline}
+  .topbar{background:linear-gradient(135deg,#0d2b4e,#1565c0);color:#fff;padding:28px 40px;border-radius:0 0 16px 16px;margin-bottom:30px}
+  .topbar h1{font-size:26px;margin-bottom:6px}
+  .topbar p{font-size:13.5px;color:#bcd2e8;max-width:700px}
+  .topbar .meta{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .topbar .meta span{background:rgba(255,255,255,.12);padding:3px 12px;border-radius:12px;font-size:12px}
+  /* scrollbar */
+  nav.sidebar::-webkit-scrollbar{width:6px}
+  nav.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px}
+  @media(max-width:900px){
+    nav.sidebar{transform:translateX(-100%)}
+    .content{margin-left:0;padding:20px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="sidebar" id="nav">
+  <div class="brand"><h2>ML 面试复习</h2><p>预推免 · 夏令营</p></div>
+  <div class="nav-group">基础</div>
+  <a href="#ml-basics">机器学习基础</a>
+  <a href="#data-prep">数据与预处理</a>
+  <div class="nav-group">监督学习</div>
+  <a href="#linear-reg">线性回归</a>
+  <a href="#logistic-reg">逻辑回归</a>
+  <a href="#decision-tree">决策树</a>
+  <a href="#random-forest">随机森林</a>
+  <a href="#boosting">Boosting</a>
+  <a href="#gbdt-xgb">GBDT/XGBoost</a>
+  <a href="#svm">SVM</a>
+  <a href="#knn">KNN</a>
+  <a href="#naive-bayes">朴素贝叶斯</a>
+  <div class="nav-group">无监督</div>
+  <a href="#clustering">聚类</a>
+  <a href="#kmeans">K-means</a>
+  <a href="#em">EM 算法</a>
+  <a href="#pca">PCA</a>
+  <div class="nav-group">评价与优化</div>
+  <a href="#eval">模型评价</a>
+  <a href="#regularization">正则化</a>
+  <a href="#optimization">优化方法</a>
+  <div class="nav-group">冲刺</div>
+  <a href="#high-freq">高频必背</a>
+  <a href="#formula">核心公式速查</a>
+  <a href="#comparison">算法对比表</a>
+  <a href="#chains">经典追问链</a>
+  <a href="#checklist">面试前速刷清单</a>
+</nav>
+
+<div class="content">
+
+<div class="topbar">
+  <h1>机器学习预推免面试复习问答</h1>
+  <p>从零基础到深度追问的完整知识体系，覆盖基本概念、经典算法、数学原理、优化、模型对比与高频追问链。基于近年计算机 / 人工智能 / 数据科学专业预推免与夏令营真实面经整理。</p>
+  <div class="meta">
+    <span>覆盖 22 个知识模块</span>
+    <span>含数学推导</span>
+    <span>真实面经驱动</span>
+    <span>点击题目展开答案</span>
+  </div>
+</div>
+
+<!-- ==================== 机器学习基础 ==================== -->
+<section id="ml-basics">
+<h2><span class="num">01</span>机器学习基础</h2>
+<p>本节从最基本的概念出发，不假设你已掌握任何先验知识。面试中常以「请解释 XX 概念」开场，必须能用自己的话准确描述。</p>
+
+<details>
+<summary>什么是机器学习？它和传统编程有什么区别？<span class="tag">概念</span></summary>
+<div class="ans">
+<p><strong>机器学习（Machine Learning）</strong>是让计算机从数据中自动学习规律（模型），并用学到的模型对新数据做出预测或决策的方法，而不需要人为编写显式规则。</p>
+<p><strong>与传统编程的区别：</strong></p>
+<ul>
+<li>传统编程：输入 <strong>数据 + 规则（代码）</strong> → 输出 <strong>答案</strong>。人需要明确写出每一步逻辑。</li>
+<li>机器学习：输入 <strong>数据 + 答案（标签）</strong> → 输出 <strong>规则（模型）</strong>。算法自动从数据中归纳规律。</li>
+</ul>
+<p>例如判断邮件是否为垃圾邮件：传统方式需手写关键词匹配规则；机器学习则用大量已标注的邮件训练模型，模型自动学会区分。</p>
+</div>
+</details>
+
+<details>
+<summary>监督学习、无监督学习、半监督学习的区别是什么？<span class="tag">核心分类</span></summary>
+<div class="ans">
+<p>这是按<strong>训练数据是否有标签</strong>来划分的三大学习范式。</p>
+<table class="cmp">
+<tr><th>类型</th><th>数据</th><th>目标</th><th>典型算法</th></tr>
+<tr><td><strong>监督学习</strong></td><td>有标签（X, y）</td><td>学习输入到输出的映射</td><td>线性回归、逻辑回归、SVM、决策树、随机森林</td></tr>
+<tr><td><strong>无监督学习</strong></td><td>无标签（只有 X）</td><td>发现数据内在结构</td><td>K-means、层次聚类、PCA、GMM</td></tr>
+<tr><td><strong>半监督学习</strong></td><td>少量有标签 + 大量无标签</td><td>利用无标签数据提升模型</td><td>标签传播、自训练、协同训练</td></tr>
+</table>
+<div class="keypoint"><strong>面试关键：</strong>监督学习分两类任务——<strong>分类</strong>（离散标签，如猫狗识别）和<strong>回归</strong>（连续值，如房价预测）。无监督学习主要分<strong>聚类</strong>（分组）和<strong>降维</strong>（压缩特征）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是训练集、验证集、测试集？三者有什么区别？<span class="tag">数据划分</span></summary>
+<div class="ans">
+<ul>
+<li><strong>训练集（Training Set）</strong>：用来训练模型、学习参数的数据。模型直接从中学习。</li>
+<li><strong>验证集（Validation Set）</strong>：用来调整超参数（如学习率、树的深度）、选择模型。模型不直接从验证集学习参数，但通过验证集表现来指导调参。</li>
+<li><strong>测试集（Test Set）</strong>：模型从未见过的数据，仅在最终评估时使用一次，用于估计模型的<strong>泛化能力</strong>。</li>
+</ul>
+<div class="keypoint"><strong>为什么要分三个？</strong>如果只有训练集和测试集，用测试集调超参数，就会间接「偷看」测试集信息，导致测试集评估过于乐观。验证集充当调参的「缓冲区」，保证测试集的客观性。</div>
+<p><strong>常见划分比例：</strong>60/20/20 或 70/15/15，数据量大时可用 98/1/1。</p>
+</div>
+</details>
+
+<details>
+<summary>什么是特征、标签、参数、超参数？<span class="tag">基本术语</span></summary>
+<div class="ans">
+<ul>
+<li><strong>特征（Feature）</strong>：数据的输入属性。如预测房价，特征包括面积、地段、楼层等。记为 $X$。</li>
+<li><strong>标签（Label）</strong>：要预测的目标值。如房价本身。记为 $y$。无监督学习没有标签。</li>
+<li><strong>参数（Parameter）</strong>：模型通过训练数据<strong>自动学习</strong>的内部变量。如线性回归的权重 $w$ 和偏置 $b$、神经网络的权重。</li>
+<li><strong>超参数（Hyperparameter）</strong>：训练前<strong>人为设定</strong>、不通过训练学习的配置。如学习率、正则化系数 $\lambda$、决策树最大深度、KNN 的 K 值。</li>
+</ul>
+<div class="keypoint"><strong>区分关键：</strong>参数是模型学出来的（梯度下降更新），超参数是人调出来的（网格搜索/验证集选择）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是损失函数、经验风险、结构风险？<span class="tag">核心概念</span></summary>
+<div class="ans">
+<p><strong>损失函数（Loss Function）</strong> $L(y, \hat{y})$：衡量单个样本的预测值 $\hat{y}$ 与真实值 $y$ 之间的误差。如平方损失 $L=(y-\hat{y})^2$。</p>
+<p><strong>经验风险（Empirical Risk）</strong>：训练集上所有样本损失的平均值，即模型在训练数据上的平均误差：</p>
+<div class="formula">$$R_{emp}(f) = \frac{1}{N}\sum_{i=1}^{N} L(y_i, f(x_i))$$</div>
+<p><strong>结构风险（Structural Risk）</strong> = 经验风险 + 正则化项：</p>
+<div class="formula">$$R_{srm}(f) = \frac{1}{N}\sum_{i=1}^{N} L(y_i, f(x_i)) + \lambda \Omega(f)$$</div>
+<p>其中 $\lambda \Omega(f)$ 是正则化项，用来惩罚模型复杂度，防止过拟合。这就是<strong>结构风险最小化（SRM）</strong>策略，是正则化的理论根源。</p>
+</div>
+</details>
+
+<details>
+<summary>什么是泛化能力？什么是过拟合和欠拟合？<span class="tag">高频核心</span></summary>
+<div class="ans">
+<p><strong>泛化能力（Generalization）</strong>：模型对<strong>未见过的数据</strong>的预测能力，是机器学习的最终目标。泛化误差 = 训练误差 + 模型复杂度带来的偏差。</p>
+<p><strong>过拟合（Overfitting）</strong>：模型在训练集上表现很好，但在测试集上表现差。模型把训练数据中的噪声和细节也学进去了，过于复杂。</p>
+<ul>
+<li>表现：训练误差低，测试误差高</li>
+<li>原因：模型太复杂、数据太少、训练轮数过多、特征过多</li>
+<li>解决：正则化、增加数据、Dropout、早停、降低模型复杂度、交叉验证</li>
+</ul>
+<p><strong>欠拟合（Underfitting）</strong>：模型在训练集和测试集上都表现差。模型太简单，无法学习数据中的规律。</p>
+<ul>
+<li>表现：训练误差高，测试误差也高</li>
+<li>原因：模型太简单、特征太少、训练不充分</li>
+<li>解决：增加模型复杂度、增加特征、减少正则化</li>
+</ul>
+<div class="keypoint"><strong>面试口诀：</strong>过拟合 = 学太多（背了噪声）；欠拟合 = 学太少（没学到位）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是偏差-方差分解（Bias-Variance Tradeoff）？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p>模型的<strong>期望泛化误差</strong>可以分解为三部分：</p>
+<div class="formula">$$\text{Error} = \text{Bias}^2 + \text{Variance} + \text{噪声}$$</div>
+<ul>
+<li><strong>偏差（Bias）</strong>：模型预测值的期望与真实值之间的差异。反映模型的<strong>拟合能力</strong>。偏差高 → 欠拟合。</li>
+<li><strong>方差（Variance）</strong>：不同训练集训练出的模型预测值的变化程度。反映模型对训练数据波动的<strong>敏感性</strong>。方差高 → 过拟合。</li>
+<li><strong>噪声（Noise）</strong>：数据本身的随机误差，不可约减。</li>
+</ul>
+<p><strong>权衡关系：</strong></p>
+<ul>
+<li>模型简单（如线性回归）→ 偏差高、方差低 → 欠拟合</li>
+<li>模型复杂（如深度神经网络、深决策树）→ 偏差低、方差高 → 过拟合</li>
+<li>目标：找到偏差和方差都较低的平衡点</li>
+</ul>
+<div class="keypoint"><strong>与集成学习的联系：</strong>Bagging（随机森林）主要降低<strong>方差</strong>；Boosting（GBDT）主要降低<strong>偏差</strong>。这是面试必考的关联点。</div>
+<table class="cmp">
+<tr><th></th><th>偏差</th><th>方差</th><th>对应问题</th></tr>
+<tr><td>模型太简单</td><td>高</td><td>低</td><td>欠拟合</td></tr>
+<tr><td>模型太复杂</td><td>低</td><td>高</td><td>过拟合</td></tr>
+<tr><td>Bagging</td><td>几乎不变</td><td>降低</td><td>降低过拟合</td></tr>
+<tr><td>Boosting</td><td>降低</td><td>可能增加</td><td>降低欠拟合</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是生成模型和判别模型？有什么区别？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<p><strong>判别模型</strong>：直接学习条件概率 $P(y|X)$，即给定输入直接预测输出。关心的是决策边界。</p>
+<p><strong>生成模型</strong>：学习联合概率 $P(X, y)$（或 $P(X|y)$ 和 $P(y)$），然后通过贝叶斯公式推导 $P(y|X)$。关心的是数据分布。</p>
+<table class="cmp">
+<tr><th></th><th>判别模型</th><th>生成模型</th></tr>
+<tr><td>学习目标</td><td>$P(y|X)$</td><td>$P(X,y) = P(X|y)P(y)$</td></tr>
+<tr><td>代表算法</td><td>逻辑回归、SVM、决策树、随机森林、CRF</td><td>朴素贝叶斯、GMM、HMM、贝叶斯网络</td></tr>
+<tr><td>优点</td><td>准确率通常更高，直接优化目标</td><td>可还原数据分布，可生成新数据</td></tr>
+<tr><td>缺点</td><td>不能生成数据</td><td>需要更多数据估计分布，计算复杂</td></tr>
+</table>
+</div>
+</details>
+</section>
+
+<!-- ==================== 数据与预处理 ==================== -->
+<section id="data-prep">
+<h2><span class="num">02</span>数据与预处理</h2>
+<p>面试中数据预处理是高频考察点，尤其是标准化与归一化的区别、为什么 KNN/SVM 需要归一化。</p>
+
+<details>
+<summary>数据预处理一般包括哪些步骤？<span class="tag">流程</span></summary>
+<div class="ans">
+<ol>
+<li><strong>数据清洗</strong>：处理缺失值（填充/删除）、去除重复值、处理异常值</li>
+<li><strong>特征编码</strong>：类别变量转为数值（独热编码 One-Hot、标签编码 Label Encoding）</li>
+<li><strong>特征缩放</strong>：标准化或归一化，使不同特征在同一量纲</li>
+<li><strong>特征工程</strong>：特征选择、特征构造、特征降维</li>
+<li><strong>数据划分</strong>：划分训练集、验证集、测试集</li>
+<li><strong>处理不平衡</strong>：过采样、欠采样、调整类别权重</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>标准化和归一化有什么区别？分别适用于什么场景？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>标准化（Standardization / Z-score）</strong>：将数据转换为均值为 0、标准差为 1 的分布。</p>
+<div class="formula">$$x' = \frac{x - \mu}{\sigma}$$</div>
+<p>其中 $\mu$ 是均值，$\sigma$ 是标准差。标准化后数据不限定在 [0,1] 范围，保留 outliers 的相对关系。</p>
+<p><strong>归一化（Normalization / Min-Max）</strong>：将数据缩放到 [0, 1] 区间。</p>
+<div class="formula">$$x' = \frac{x - x_{min}}{x_{max} - x_{min}}$$</div>
+<table class="cmp">
+<tr><th></th><th>标准化</th><th>归一化</th></tr>
+<tr><td>结果范围</td><td>不固定（以0为中心）</td><td>[0, 1]</td></tr>
+<tr><td>对异常值</td><td>较鲁棒</td><td>敏感（异常值会压缩其他值）</td></tr>
+<tr><td>适用场景</td><td>数据近似高斯分布；SVM、逻辑回归、PCA、神经网络</td><td>数据有明确边界；图像像素处理、不涉及距离计算</td></tr>
+<tr><td>算法偏好</td><td>多数机器学习默认选择</td><td>需要固定范围的场景</td></tr>
+</table>
+<div class="keypoint"><strong>为什么需要特征缩放？</strong>不同特征的量纲不同（如年龄 0-100 vs 收入 0-1000000），不缩放会让大量纲特征在距离计算或梯度下降中主导结果。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是特征工程？包括哪些内容？<span class="tag">实践</span></summary>
+<div class="ans">
+<p><strong>特征工程</strong>是利用领域知识和数据变换技术，从原始数据中构造对模型更有用的特征的过程。常被说「数据决定了上限，模型只是逼近上限」。</p>
+<ul>
+<li><strong>特征选择</strong>：过滤法（方差阈值、相关系数）、包装法（递归特征消除 RFE）、嵌入法（L1 正则化、树模型特征重要性）</li>
+<li><strong>特征构造</strong>：组合特征（如面积×单价）、多项式特征、时间特征（提取年月日小时）</li>
+<li><strong>特征编码</strong>：独热编码、目标编码、频数编码</li>
+<li><strong>特征降维</strong>：PCA、LDA、t-SNE</li>
+<li><strong>分箱（Binning）</strong>：连续值离散化</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>什么是交叉验证？为什么有效？K折交叉验证怎么做？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>交叉验证（Cross-Validation）</strong>是一种评估模型泛化能力的方法，通过多次划分数据来减少评估的随机性。</p>
+<p><strong>K折交叉验证（K-Fold CV）流程：</strong></p>
+<ol>
+<li>将训练数据等分为 K 份</li>
+<li>每次用其中 K-1 份训练，剩余 1 份验证</li>
+<li>重复 K 次，每份都做过一次验证集</li>
+<li>取 K 次验证结果的平均值作为模型评估指标</li>
+</ol>
+<div class="keypoint"><strong>为什么有效？</strong>① 充分利用所有数据，每条样本都参与过验证，评估更稳定；② 减少因单次划分偶然性带来的评估偏差；③ 能检测模型是否对特定数据划分过拟合。常用 K=5 或 K=10。</div>
+<p><strong>分层 K 折（Stratified K-Fold）</strong>：在分类问题中，保证每折中类别比例与原始数据一致，适用于类别不平衡数据。</p>
+<p><strong>留一法（LOO）</strong>：K = 样本数，每次只留 1 个样本验证。计算量大但评估无偏，适合小数据集。</p>
+</div>
+</details>
+
+<details>
+<summary>如何处理类别不平衡问题？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<p>当正负样本比例严重失衡时（如 1:100），模型倾向于预测多数类。</p>
+<table class="cmp">
+<tr><th>方法</th><th>说明</th></tr>
+<tr><td><strong>过采样</strong></td><td>复制少数类样本（如 SMOTE：在少数类样本间插值生成新样本）</td></tr>
+<tr><td><strong>欠采样</strong></td><td>随机删除多数类样本，使两类平衡</td></tr>
+<tr><td><strong>调整类别权重</strong></td><td>给少数类更大权重，如 class_weight='balanced'</td></tr>
+<tr><td><strong>更换评价指标</strong></td><td>不用 Accuracy，改用 F1、AUC、Precision-Recall 曲线</td></tr>
+<tr><td><strong>集成方法</strong></td><td>如 EasyEnsemble，将多数类分成多个子集分别与少数类训练</td></tr>
+<tr><td><strong>阈值调整</strong></td><td>降低分类阈值，提高少数类召回率</td></tr>
+</table>
+</div>
+</details>
+</section>
+
+<!-- ==================== 线性回归 ==================== -->
+<section id="linear-reg">
+<h2><span class="num">03</span>线性回归</h2>
+
+<details>
+<summary>线性回归的模型表达式和损失函数是什么？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>模型：</strong>给定特征 $x = (x_1, x_2, ..., x_d)$，预测值：</p>
+<div class="formula">$$\hat{y} = w^T x + b = w_1 x_1 + w_2 x_2 + \cdots + w_d x_d + b$$</div>
+<p><strong>损失函数：均方误差（MSE）</strong>，即最小二乘法：</p>
+<div class="formula">$$J(w, b) = \frac{1}{2n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2 = \frac{1}{2n}\sum_{i=1}^{n}(y_i - w^T x_i - b)^2$$</div>
+<p>目标是最小化 $J(w,b)$，即让预测值与真实值的平方误差之和最小。</p>
+</div>
+</details>
+
+<details>
+<summary>最小二乘法的解析解怎么推导？<span class="tag">数学推导</span></summary>
+<div class="ans">
+<p>用矩阵形式表示，令 $X \in \mathbb{R}^{n \times d}$ 为设计矩阵（每行一个样本），$y$ 为标签向量，$w$ 为参数。预测值 $\hat{y} = Xw$。</p>
+<p>损失函数：</p>
+<div class="formula">$$J(w) = \frac{1}{2n}\|y - Xw\|^2 = \frac{1}{2n}(y - Xw)^T(y - Xw)$$</div>
+<p>对 $w$ 求导并令其为 0：</p>
+<div class="formula">$$\frac{\partial J}{\partial w} = -\frac{1}{n}X^T(y - Xw) = 0$$</div>
+<p>解得（$X^T X$ 可逆时）：</p>
+<div class="formula">$$w^* = (X^T X)^{-1} X^T y$$</div>
+<div class="warn"><strong>注意：</strong>当特征数 > 样本数，或特征间高度共线性时，$X^T X$ 不可逆，需要加 L2 正则化（岭回归）：$w = (X^T X + \lambda I)^{-1} X^T y$。</div>
+</div>
+</details>
+
+<details>
+<summary>线性回归为什么用最小二乘？概率解释是什么？<span class="tag">深度追问</span></summary>
+<div class="ans">
+<p><strong>概率解释（最大似然角度）：</strong>假设真实值 $y_i = w^T x_i + \epsilon_i$，其中误差 $\epsilon_i \sim \mathcal{N}(0, \sigma^2)$ 独立同分布。则：</p>
+<div class="formula">$$y_i | x_i \sim \mathcal{N}(w^T x_i, \sigma^2)$$</div>
+<p>似然函数：</p>
+<div class="formula">$$L(w) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_i - w^T x_i)^2}{2\sigma^2}\right)$$</div>
+<p>取对数似然并最大化，等价于最小化 $\sum (y_i - w^T x_i)^2$，即<strong>最小二乘等价于误差为高斯分布时的最大似然估计</strong>。</p>
+<div class="keypoint"><strong>结论：</strong>最小二乘不是随意选的，而是「误差服从高斯分布」这一假设下的最优解。这是面试高频的数学追问。</div>
+</div>
+</details>
+
+<details>
+<summary>线性回归的优缺点和适用场景？<span class="tag">总结</span></summary>
+<div class="ans">
+<p class="pros"><strong>优点：</strong></p>
+<ul>
+<li>模型简单，可解释性强（权重直接反映特征重要性）</li>
+<li>训练速度快，有解析解</li>
+<li>是很多复杂模型的基础（逻辑回归、神经网络本质上是线性回归+变换）</li>
+</ul>
+<p class="cons"><strong>缺点：</strong></p>
+<ul>
+<li>只能拟合线性关系，无法处理非线性（需要手工构造多项式特征）</li>
+<li>对异常值敏感（平方损失放大异常值影响）</li>
+<li>特征共线性会导致参数不稳定</li>
+</ul>
+<p><strong>适用场景：</strong>特征与目标近似线性关系、需要可解释性、作为基线模型（baseline）。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== 逻辑回归 ==================== -->
+<section id="logistic-reg">
+<h2><span class="num">04</span>逻辑回归</h2>
+<p>逻辑回归是面试<strong>最高频</strong>的算法之一，几乎每场面试都会涉及。必须掌握推导、Sigmoid 原理、损失函数、与线性回归/SVM 的关系。</p>
+
+<details>
+<summary>逻辑回归的模型和损失函数是什么？完整推导一遍。<span class="tag">必考推导</span></summary>
+<div class="ans">
+<p><strong>模型：</strong>逻辑回归用 Sigmoid 函数将线性回归的输出映射到 (0,1) 概率：</p>
+<div class="formula">$$p(y=1|x) = \sigma(w^T x) = \frac{1}{1 + e^{-w^T x}}$$</div>
+<p><strong>损失函数：交叉熵损失（对数损失）</strong>，由最大似然估计推导。</p>
+<p>单个样本的似然（二分类 $y \in \{0, 1\}$）：</p>
+<div class="formula">$$P(y|x) = p^y (1-p)^{1-y}, \quad p = \sigma(w^T x)$$</div>
+<p>全体样本对数似然：</p>
+<div class="formula">$$\ell(w) = \sum_{i=1}^{n} \left[ y_i \log p_i + (1-y_i)\log(1-p_i) \right]$$</div>
+<p>最大化对数似然 = 最小化负对数似然（即交叉熵损失）：</p>
+<div class="formula">$$J(w) = -\frac{1}{n}\sum_{i=1}^{n} \left[ y_i \log p_i + (1-y_i)\log(1-p_i) \right]$$</div>
+<p><strong>梯度：</strong>对 $w$ 求导，利用 $\sigma'(z) = \sigma(z)(1-\sigma(z))$：</p>
+<div class="formula">$$\frac{\partial J}{\partial w} = \frac{1}{n}\sum_{i=1}^{n}(p_i - y_i) x_i$$</div>
+<p>梯度更新：$w \leftarrow w - \eta \cdot \frac{1}{n}\sum(p_i - y_i)x_i$。梯度形式与线性回归<strong>完全一样</strong>，只是预测值 $p_i$ 经过 Sigmoid。</p>
+</div>
+</details>
+
+<details>
+<summary>为什么逻辑回归用 Sigmoid 函数？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p>有多个角度解释，面试时能说出 2-3 个即为优秀回答：</p>
+<p><strong>① 最大熵角度（最本质）：</strong>在「特征期望 = 经验期望」的约束下，最大化熵得到的分布就是 Sigmoid 形式。即 Sigmoid 是在已知信息约束下最不偏不倚（最大熵）的选择。</p>
+<p><strong>② 概率解释角度：</strong>假设对数几率（log-odds）是特征的线性函数：</p>
+<div class="formula">$$\log\frac{p}{1-p} = w^T x \implies p = \frac{1}{1+e^{-w^T x}} = \sigma(w^T x)$$</div>
+<p>即如果假设特征对结果的影响是线性叠加的，那么概率自然就是 Sigmoid。</p>
+<p><strong>③ 广义线性模型（GLM）角度：</strong>逻辑回归是 Bernoulli 分布下的 GLM，其链接函数（logit link）自然导出 Sigmoid。</p>
+<p><strong>④ 数学性质角度：</strong>Sigmoid 处处可导，导数 $\sigma'(z) = \sigma(z)(1-\sigma(z))$ 计算简单，且输出在 (0,1) 天然适合表示概率。</p>
+<div class="keypoint"><strong>面试回答策略：</strong>先说「Sigmoid 是最大熵模型在线性约束下的自然结果」，再补充概率解释和数学便利性。</div>
+</div>
+</details>
+
+<details>
+<summary>逻辑回归为什么叫「回归」？它明明是分类算法。<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>本质原因：</strong>逻辑回归是对<strong>对数几率（log-odds）</strong>做线性回归。</p>
+<p>对数几率 $\log\frac{p}{1-p}$ 是一个连续值，逻辑回归对这个连续值建立线性回归模型：</p>
+<div class="formula">$$\log\frac{p}{1-p} = w^T x \quad \text{(这是回归)}$$</div>
+<p>然后通过 Sigmoid 反变换得到概率 $p$，再设阈值（如 0.5）做分类决策。所以<strong>内部是回归，外部加了一层分类决策</strong>。</p>
+<p>另一个角度：逻辑回归的损失函数（交叉熵）是从最大似然推导的连续函数，用梯度下降优化连续参数，本质是回归优化过程。只是最终用于分类任务。</p>
+</div>
+</details>
+
+<details>
+<summary>逻辑回归怎么实现多分类？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<p>主要有两种方法：</p>
+<p><strong>① One-vs-Rest (OvR)：</strong>对 K 个类别训练 K 个二分类器，每个分类器区分「该类 vs 其他所有类」。预测时取置信度最高的类别。</p>
+<ul>
+<li>优点：只需训练 K 个模型，简单高效</li>
+<li>缺点：类别不平衡会加剧；分类器间独立，概率不一定归一</li>
+</ul>
+<p><strong>② Softmax 回归（多项逻辑回归）：</strong>直接将 Sigmoid 推广为 Softmax：</p>
+<div class="formula">$$P(y=k|x) = \frac{e^{w_k^T x}}{\sum_{j=1}^{K} e^{w_j^T x}}$$</div>
+<p>所有类别联合优化，输出天然是概率分布（和为1）。是真正的多分类方法。</p>
+</div>
+</details>
+
+<details>
+<summary>逻辑回归和线性回归有什么区别和联系？<span class="tag">对比</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th></th><th>线性回归</th><th>逻辑回归</th></tr>
+<tr><td>任务</td><td>回归（连续值）</td><td>分类（离散值）</td></tr>
+<tr><td>输出</td><td>$w^T x + b$（任意值）</td><td>$\sigma(w^T x)$（0到1概率）</td></tr>
+<tr><td>激活函数</td><td>无（恒等函数）</td><td>Sigmoid</td></tr>
+<tr><td>损失函数</td><td>均方误差 MSE</td><td>交叉熵（对数损失）</td></tr>
+<tr><td>概率假设</td><td>误差服从高斯分布</td><td>$y$ 服从伯努利分布</td></tr>
+<tr><td>梯度形式</td><td>$\frac{1}{n}\sum(\hat{y}_i - y_i)x_i$</td><td>$\frac{1}{n}\sum(p_i - y_i)x_i$</td></tr>
+</table>
+<div class="keypoint"><strong>联系：</strong>梯度形式几乎一致（只是预测值经过 Sigmoid），都是线性模型的广义形式，都可以看作单层神经网络。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== 决策树 ==================== -->
+<section id="decision-tree">
+<h2><span class="num">05</span>决策树</h2>
+
+<details>
+<summary>决策树的基本原理是什么？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>决策树</strong>是一种树形结构的模型，通过一系列规则（if-else）对数据进行递归划分。每个内部节点是一个特征判断，每个分支是判断结果，每个叶子节点是预测值（类别或回归值）。</p>
+<p><strong>核心问题：如何选择最优划分特征？</strong>每次分裂时选择能让数据「最纯」的特征。不同纯度度量方法对应不同决策树算法：</p>
+<ul>
+<li><strong>ID3</strong>：信息增益</li>
+<li><strong>C4.5</strong>：信息增益率</li>
+<li><strong>CART</strong>：基尼指数（分类） / 平方误差（回归）</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>信息增益是什么？ID3 怎么用它选特征？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>信息熵</strong>衡量数据的不确定性（混乱程度）：</p>
+<div class="formula">$$H(D) = -\sum_{k=1}^{K} p_k \log_2 p_k$$</div>
+<p>其中 $p_k$ 是第 $k$ 类样本的比例。熵越大，数据越混乱。</p>
+<p><strong>条件熵</strong>：在特征 A 划分后的不确定性：</p>
+<div class="formula">$$H(D|A) = \sum_{v=1}^{V} \frac{|D_v|}{|D|} H(D_v)$$</div>
+<p><strong>信息增益</strong> = 划分前的熵 - 划分后的条件熵：</p>
+<div class="formula">$$g(D, A) = H(D) - H(D|A)$$</div>
+<p>信息增益越大，说明用特征 A 划分后数据「纯度提升」越多。ID3 选择信息增益最大的特征进行分裂。</p>
+<div class="warn"><strong>ID3 缺点：</strong>信息增益偏向取值数目多的特征（如「ID」特征，每个值只分到一个样本，增益最大但无意义）。</div>
+</div>
+</details>
+
+<details>
+<summary>信息增益率和基尼指数是什么？C4.5 和 CART 怎么选特征？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>信息增益率（C4.5）</strong>：在信息增益基础上除以特征自身的熵（固有值），惩罚取值多的特征：</p>
+<div class="formula">$$g_R(D, A) = \frac{g(D, A)}{H_A(D)} = \frac{g(D,A)}{-\sum_{v}\frac{|D_v|}{|D|}\log_2\frac{|D_v|}{|D|}}$$</div>
+<p>C4.5 用信息增益率选择特征，修正了 ID3 偏向多值特征的问题。</p>
+<p><strong>基尼指数（CART 分类树）</strong>：衡量数据不纯度的另一种度量：</p>
+<div class="formula">$$Gini(D) = 1 - \sum_{k=1}^{K} p_k^2$$</div>
+<p>基尼指数越小，数据越纯。CART 选择使划分后基尼指数最小的特征。基尼指数与信息熵趋势一致但计算更快（不需要 log）。</p>
+<table class="cmp">
+<tr><th>算法</th><th>分裂准则</th><th>树结构</th><th>支持任务</th><th>特征类型</th></tr>
+<tr><td>ID3</td><td>信息增益</td><td>多叉树</td><td>分类</td><td>离散</td></tr>
+<tr><td>C4.5</td><td>信息增益率</td><td>多叉树</td><td>分类</td><td>离散+连续</td></tr>
+<tr><td>CART</td><td>基尼指数/平方误差</td><td>二叉树</td><td>分类+回归</td><td>离散+连续</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>决策树为什么容易过拟合？怎么解决？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>过拟合原因：</strong>决策树如果不限制生长，会不断分裂直到每个叶子节点只有一个样本（或纯度 100%）。这样树太深，把训练数据中的噪声也完全拟合了，泛化能力差。</p>
+<p><strong>解决方法——剪枝（Pruning）：</strong></p>
+<ul>
+<li><strong>预剪枝（Pre-pruning）</strong>：在树生长过程中提前停止。限制最大深度 max_depth、限制叶子节点最小样本数 min_samples_leaf、限制信息增益阈值。</li>
+<li><strong>后剪枝（Post-pruning）</strong>：先完整生长树，再自底向上剪掉对验证集没有提升的子树。C4.5 用悲观剪枝，CART 用代价复杂度剪枝（CCP）。</li>
+</ul>
+<p><strong>其他方法：</strong>集成学习（随机森林、GBDT）通过多棵树组合降低单棵树的过拟合。</p>
+<div class="keypoint"><strong>预剪枝 vs 后剪枝：</strong>预剪枝快但可能过早停止（欠拟合风险）；后剪枝更准确但计算开销大。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== 随机森林 ==================== -->
+<section id="random-forest">
+<h2><span class="num">06</span>随机森林</h2>
+
+<details>
+<summary>随机森林的原理是什么？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>随机森林 = Bagging + 决策树</strong>。通过构建多棵决策树并集成（投票/平均）来提升性能。</p>
+<p><strong>训练过程：</strong></p>
+<ol>
+<li>从训练集中<strong>有放回采样</strong>（Bootstrap）抽取出 $N$ 个子数据集</li>
+<li>对每个子数据集训练一棵决策树</li>
+<li>每棵树在分裂时，<strong>随机选择一部分特征</strong>（通常 $\sqrt{d}$ 个）作为候选</li>
+<li>每棵树完全生长（不剪枝）</li>
+</ol>
+<p><strong>预测过程：</strong>分类用多数投票，回归用平均值。</p>
+<p><strong>两个随机性：</strong>① 数据随机（Bootstrap 采样）② 特征随机（每次分裂只考虑部分特征）。</p>
+</div>
+</details>
+
+<details>
+<summary>随机森林为什么有效？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p>核心在于<strong>降低方差</strong>而不显著增加偏差。</p>
+<p><strong>数学解释（方差降低）：</strong>假设有 $B$ 棵独立的树，每棵树方差为 $\sigma^2$，则平均后方差为 $\sigma^2 / B$（完全独立时方差降为 1/B）。</p>
+<p>实际中树之间有相关性（因为训练数据有重叠），相关系数为 $\rho$，则：</p>
+<div class="formula">$$\text{Var}_{avg} = \rho \sigma^2 + \frac{1-\rho}{B}\sigma^2$$</div>
+<p>当 $B \to \infty$，第二项趋于 0，方差趋于 $\rho\sigma^2$。<strong>特征随机性降低了树之间的相关性 $\rho$</strong>，从而进一步降低方差。</p>
+<div class="keypoint"><strong>两个随机性的作用：</strong>Bootstrap 采样使每棵树看到不同数据（降低方差）；特征随机使树之间不高度相关（进一步降低相关性 $\rho$，让方差降低更明显）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是 Bagging？它和 Boosting 有什么区别？<span class="tag">高频对比</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th></th><th>Bagging</th><th>Boosting</th></tr>
+<tr><td>训练方式</td><td>并行训练（各模型独立）</td><td>串行训练（后一个修正前一个的错误）</td></tr>
+<tr><td>数据采样</td><td>Bootstrap 有放回采样</td><td>全量数据，调整样本权重</td></tr>
+<tr><td>主要作用</td><td>降低方差</td><td>降低偏差</td></tr>
+<tr><td>基学习器</td><td>通常强模型（深树）</td><td>通常弱模型（浅树）</td></tr>
+<tr><td>代表算法</td><td>随机森林</td><td>AdaBoost、GBDT、XGBoost</td></tr>
+<tr><td>过拟合风险</td><td>不易过拟合</td><td>更易过拟合（需早停/正则）</td></tr>
+<tr><td>结果合并</td><td>平均/投票（等权）</td><td>加权组合</td></tr>
+</table>
+<div class="keypoint"><strong>一句话总结：</strong>Bagging 是「大家一起独立投票」（降方差）；Boosting 是「后面的人纠正前面人的错误」（降偏差）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是 OOB（袋外数据）误差？<span class="tag">进阶</span></summary>
+<div class="ans">
+<p>Bootstrap 采样中，约有 $1/e \approx 36.8\%$ 的样本不会被采到，称为<strong>袋外数据（Out-of-Bag, OOB）</strong>。</p>
+<p>每棵树训练时没用到自己的 OOB 数据，因此可以用 OOB 数据来验证该树。对所有树的 OOB 预测取平均，得到<strong>OOB 误差</strong>，作为泛化误差的无偏估计。</p>
+<div class="keypoint"><strong>优势：</strong>不需要单独划分验证集就能评估模型，是随机森林自带的自评估机制。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== Boosting ==================== -->
+<section id="boosting">
+<h2><span class="num">07</span>Boosting</h2>
+
+<details>
+<summary>Boosting 的基本思想是什么？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>Boosting</strong>的核心思想：将多个弱学习器串行组合成强学习器。每一轮训练新的模型来修正之前模型的错误（残差或错误样本）。</p>
+<p><strong>通用流程：</strong></p>
+<ol>
+<li>初始化一个弱学习器 $f_0(x)$</li>
+<li>对 $m = 1, 2, ..., M$：根据前一轮的模型 $f_{m-1}$ 的错误，训练新的弱学习器 $h_m$</li>
+<li>组合：$F_M(x) = f_0(x) + \sum_{m=1}^{M} \alpha_m h_m(x)$</li>
+</ol>
+<p>不同 Boosting 算法的区别在于「如何定义和修正错误」：</p>
+<ul>
+<li><strong>AdaBoost</strong>：提高被错误分类样本的权重，新模型关注难分样本</li>
+<li><strong>GBDT</strong>：拟合前一轮模型的残差（负梯度）</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>AdaBoost 的原理是什么？<span class="tag">经典算法</span></summary>
+<div class="ans">
+<p><strong>AdaBoost（Adaptive Boosting）流程：</strong></p>
+<ol>
+<li>初始化样本权重 $w_i = 1/n$</li>
+<li>对每轮 $m = 1, ..., M$：
+  <ul>
+  <li>用当前权重训练弱分类器 $h_m(x)$</li>
+  <li>计算加权错误率 $\epsilon_m = \sum w_i \cdot I(h_m(x_i) \neq y_i)$</li>
+  <li>计算分类器权重 $\alpha_m = \frac{1}{2}\ln\frac{1-\epsilon_m}{\epsilon_m}$</li>
+  <li>更新样本权重：分错的样本权重增大，分对的减小</li>
+  </ul>
+</li>
+<li>最终模型：$F(x) = \text{sign}\left(\sum_{m=1}^{M} \alpha_m h_m(x)\right)$</li>
+</ol>
+<div class="keypoint"><strong>核心思想：</strong>错误率低的分类器获得更大权重 $\alpha$；被错分的样本在下一轮获得更大权重，迫使新模型关注它们。</div>
+</div>
+</details>
+
+<details>
+<summary>AdaBoost 和 GBDT 有什么区别？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th></th><th>AdaBoost</th><th>GBDT</th></tr>
+<tr><td>如何修正错误</td><td>调整样本权重</td><td>拟合残差（负梯度）</td></tr>
+<tr><td>损失函数</td><td>指数损失</td><td>可自定义（平方、对数等）</td></tr>
+<tr><td>基学习器</td><td>分类树（决策桩）</td><td>回归树</td></tr>
+<tr><td>对异常值</td><td>敏感（指数损失放大异常值）</td><td>较鲁棒（可用 Huber 等损失）</td></tr>
+<tr><td>组合方式</td><td>加权投票</td><td>累加</td></tr>
+</table>
+</div>
+</details>
+</section>
+
+<!-- ==================== GBDT / XGBoost ==================== -->
+<section id="gbdt-xgb">
+<h2><span class="num">08</span>GBDT 与 XGBoost</h2>
+<p>GBDT 与 XGBoost 的对比是面试<strong>极高频</strong>考点，必须能从多个维度比较。</p>
+
+<details>
+<summary>GBDT 的原理是什么？为什么用回归树拟合残差？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>GBDT（Gradient Boosting Decision Tree）</strong>：每一轮训练一棵回归树去拟合前一轮模型的<strong>负梯度（残差）</strong>。</p>
+<p><strong>核心思想：</strong>将 boosting 看作函数空间的梯度下降。损失函数 $L(y, F(x))$ 对当前模型 $F_{m-1}(x)$ 的负梯度为：</p>
+<div class="formula">$$r_i = -\left[\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}$$</div>
+<p>当损失为平方损失时，负梯度恰好就是残差 $r_i = y_i - F_{m-1}(x_i)$。GBDT 训练新树去拟合这个负梯度。</p>
+<p><strong>为什么用回归树？</strong>即使做分类任务，GBDT 的每棵树也是回归树，因为要拟合连续的梯度/残差值，而非离散类别。分类时用对数损失，梯度是连续值。</p>
+<p><strong>训练过程：</strong></p>
+<ol>
+<li>初始化 $f_0(x) = \arg\min_c \sum L(y_i, c)$（常数）</li>
+<li>对 $m = 1, ..., M$：
+  <ul>
+  <li>计算负梯度（伪残差）$r_{im} = -\frac{\partial L}{\partial F(x_i)}$</li>
+  <li>训练回归树拟合 $\{(x_i, r_{im})\}$，得到叶节点区域</li>
+  <li>对每个叶节点求最优输出值（线搜索）</li>
+  <li>更新 $F_m(x) = F_{m-1}(x) + \nu \cdot h_m(x)$（$\nu$ 为学习率）</li>
+  </ul>
+</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>GBDT 和 XGBoost 有什么区别？<span class="tag">极高频</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>维度</th><th>GBDT</th><th>XGBoost</th></tr>
+<tr><td>目标函数</td><td>只用一阶导数（梯度）</td><td>用二阶泰勒展开（一阶+二阶导数），收敛更快更准</td></tr>
+<tr><td>正则化</td><td>无显式正则化</td><td>目标函数加入正则项（叶节点数 + 叶子权重 L2），显式控制复杂度</td></tr>
+<tr><td>缺失值处理</td><td>需预处理</td><td>自动学习缺失值的分裂方向</td></tr>
+<tr><td>特征采样</td><td>无（用全部特征）</td><td>支持列采样（类似随机森林），降低方差</td></tr>
+<tr><td>并行化</td><td>串行，无法并行</td><td>特征粒度并行（预排序块并行）</td></tr>
+<tr><td>剪枝策略</td><td>后剪枝</td><td>预剪枝 + 后剪枝（max_depth + 正则项）</td></tr>
+<tr><td>基学习器</td><td>回归树（CART）</td><td>回归树 + 线性模型（可选）</td></tr>
+<tr><td>防过拟合</td><td>学习率、子采样</td><td>正则项 + 列采样 + 学习率 + shrinkage</td></tr>
+</table>
+<div class="keypoint"><strong>XGBoost 目标函数（二阶展开）：</strong></p>
+<div class="formula">$$\mathcal{L}^{(t)} = \sum_{i=1}^{n} \left[ g_i f_t(x_i) + \frac{1}{2} h_i f_t^2(x_i) \right] + \Omega(f_t)$$</div>
+<p>其中 $g_i$ 和 $h_i$ 是损失函数的一阶和二阶导数，$\Omega(f_t) = \gamma T + \frac{1}{2}\lambda\|w\|^2$ 是正则项（$T$ 为叶节点数，$w$ 为叶节点权重）。</div>
+</div>
+</details>
+
+<details>
+<summary>XGBoost 为什么用二阶导数？有什么好处？<span class="tag">深度追问</span></summary>
+<div class="ans">
+<p><strong>二阶泰勒展开的好处：</strong></p>
+<ol>
+<li><strong>收敛更快：</strong>二阶信息相当于牛顿法（用 Hessian 矩阵），比只用一阶梯度（普通梯度下降）收敛更快、更准。</li>
+<li><strong>支持任意可导损失函数：</strong>只需提供一阶和二阶导数，就能统一框架处理不同损失（平方损失、对数损失等），不用为每种损失单独推导。</li>
+<li><strong>更精确的分裂准则：</strong>叶节点的最优权重和目标函数下降量可以直接用二阶导数解析求解，分裂更准确。</li>
+</ol>
+<p><strong>叶节点最优权重：</strong></p>
+<div class="formula">$$w_j^* = -\frac{\sum_{i \in j} g_i}{\sum_{i \in j} h_i + \lambda}$$</div>
+</div>
+</details>
+
+<details>
+<summary>XGBoost 如何防止过拟合？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<ol>
+<li><strong>正则化项：</strong>目标函数中 $\gamma T + \frac{1}{2}\lambda\|w\|^2$，惩罚叶节点数和叶子权重大小</li>
+<li><strong>学习率（shrinkage）：</strong>每棵树乘以 $\eta < 1$，减缓学习速度，需要更多树但泛化更好</li>
+<li><strong>列采样：</strong>每棵树/每次分裂随机采样部分特征，类似随机森林，降低方差</li>
+<li><strong>子采样：</strong>每棵树随机采样部分样本</li>
+<li><strong>控制树深度：</strong>max_depth 限制树的最大深度</li>
+<li><strong>min_child_weight：</strong>叶节点最小权重和（二阶导数和），防止过细分裂</li>
+<li><strong>gamma：</strong>节点分裂需满足的最小增益，不达标则不分裂</li>
+<li><strong>早停（early stopping）：</strong>验证集指标不再提升时停止训练</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>随机森林和 GBDT 有什么区别？<span class="tag">高频对比</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>维度</th><th>随机森林</th><th>GBDT</th></tr>
+<tr><td>集成方式</td><td>Bagging（并行）</td><td>Boosting（串行）</td></tr>
+<tr><td>主要作用</td><td>降低方差</td><td>降低偏差</td></tr>
+<tr><td>基学习器</td><td>决策树（分类/回归树，深树不剪枝）</td><td>回归树（浅树）</td></tr>
+<tr><td>训练数据</td><td>Bootstrap 采样</td><td>全量数据拟合残差</td></tr>
+<tr><td>特征采样</td><td>每次分裂随机选特征</td><td>传统 GBDT 用全部特征</td></tr>
+<tr><td>过拟合</td><td>不易过拟合</td><td>较易过拟合</td></tr>
+<tr><td>调参难度</td><td>简单（主要调树数量、深度）</td><td>较难（学习率、树数量、深度等多参数）</td></tr>
+<tr><td>异常值</td><td>较鲁棒</td><td>敏感（残差被异常值拉偏）</td></tr>
+</table>
+<div class="keypoint"><strong>选择策略：</strong>数据噪声大、担心过拟合 → 随机森林；需要高精度、愿意调参 → GBDT/XGBoost。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== SVM ==================== -->
+<section id="svm">
+<h2><span class="num">09</span>支持向量机（SVM）</h2>
+<p>SVM 是面试中数学要求最高的算法，必须掌握间隔最大化推导、对偶问题、核函数、软间隔。</p>
+
+<details>
+<summary>SVM 的基本原理是什么？为什么最大化间隔？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>SVM（支持向量机）</strong>寻找一个超平面 $w^T x + b = 0$ 将不同类别分开，且使离超平面最近的样本点（支持向量）到超平面的<strong>间隔（margin）最大化</strong>。</p>
+<p><strong>间隔定义：</strong>样本点到超平面的函数间隔为 $|w^T x + b|$，几何间隔为 $\frac{|w^T x + b|}{\|w\|}$。</p>
+<p><strong>为什么最大化间隔？</strong></p>
+<ul>
+<li>间隔越大，分类的「安全裕度」越大，泛化能力越强</li>
+<li>由统计学习理论，最大化间隔等价于最小化 VC 维的结构风险，有理论保证泛化误差上界更小</li>
+<li>决策边界只由少数支持向量决定，鲁棒性强</li>
+</ul>
+<p><strong>优化问题（硬间隔）：</strong>最大化 $\frac{2}{\|w\|}$ 等价于：</p>
+<div class="formula">$$\min_{w,b} \frac{1}{2}\|w\|^2 \quad \text{s.t.} \quad y_i(w^T x_i + b) \geq 1, \forall i$$</div>
+</div>
+</details>
+
+<details>
+<summary>什么是软间隔 SVM？为什么要引入？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>硬间隔 SVM</strong>要求所有样本严格正确分类且在间隔外，当数据线性不可分（有噪声或异常点）时无解。</p>
+<p><strong>软间隔</strong>引入松弛变量 $\xi_i \geq 0$，允许部分样本违反间隔约束（被错分或在间隔内），但对此进行惩罚：</p>
+<div class="formula">$$\min_{w,b,\xi} \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n}\xi_i \quad \text{s.t.} \quad y_i(w^T x_i + b) \geq 1 - \xi_i, \quad \xi_i \geq 0$$</div>
+<p>其中 $C$ 是惩罚系数：</p>
+<ul>
+<li>$C$ 大 → 对错分惩罚大 → 间隔小，偏向不过拟合（但可能过拟合训练数据）</li>
+<li>$C$ 小 → 容忍错分 → 间隔大，泛化更好（但可能欠拟合）</li>
+</ul>
+<div class="keypoint"><strong>C 的作用：</strong>权衡「间隔最大化」与「分类错误最小化」。C 是 SVM 最重要的超参数。</div>
+</div>
+</details>
+
+<details>
+<summary>SVM 为什么要用对偶问题求解？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<ol>
+<li><strong>引入核函数更自然：</strong>对偶问题中，优化和解预测都只涉及内积 $\langle x_i, x_j \rangle$，可以直接替换为核函数 $K(x_i, x_j)$，无需显式计算高维映射 $\phi(x)$。</li>
+<li><strong>计算效率：</strong>原问题的变量维度等于特征维度 $d$，对偶问题的变量等于样本数 $n$。当 $d \gg n$（高维特征，如文本分类）时，对偶问题更高效。</li>
+<li><strong>支持向量自然出现：</strong>对偶解中大部分 $\alpha_i = 0$，只有少数 $\alpha_i > 0$ 对应的样本是支持向量，模型只依赖这些点。</li>
+<li><strong>更容易求解约束优化：</strong>拉格朗日对偶将不等式约束转化为对 $\alpha$ 的箱约束（$0 \leq \alpha_i \leq C$），可用 SMO 等算法高效求解。</li>
+</ol>
+<p><strong>对偶问题：</strong></p>
+<div class="formula">$$\max_{\alpha} \sum_{i=1}^{n}\alpha_i - \frac{1}{2}\sum_{i,j}\alpha_i \alpha_j y_i y_j K(x_i, x_j) \quad \text{s.t.} \quad 0 \leq \alpha_i \leq C, \sum \alpha_i y_i = 0$$</div>
+</div>
+</details>
+
+<details>
+<summary>什么是核函数？它解决什么问题？常见核函数有哪些？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>核函数</strong> $K(x_i, x_j) = \langle \phi(x_i), \phi(x_j) \rangle$ 直接计算两个样本在<strong>高维特征空间</strong>中的内积，而不需要显式计算映射 $\phi(x)$。</p>
+<p><strong>解决什么问题：</strong>当数据线性不可分时，通过映射 $\phi$ 将数据投影到更高维空间，在高维空间中可能线性可分。但显式计算 $\phi(x)$ 维度爆炸（甚至无穷维），核函数<strong>绕过显式映射，直接计算内积</strong>（核技巧 Kernel Trick）。</p>
+<table class="cmp">
+<tr><th>核函数</th><th>公式</th><th>特点</th></tr>
+<tr><td>线性核</td><td>$K(x,z) = x^T z$</td><td>无异映射，线性可分数据</td></tr>
+<tr><td>多项式核</td><td>$K(x,z) = (x^T z + c)^d$</td><td>映射到多项式特征空间</td></tr>
+<tr><td>高斯核（RBF）</td><td>$K(x,z) = \exp(-\gamma\|x-z\|^2)$</td><td>映射到无穷维，最常用，能处理任意非线性</td></tr>
+<tr><td>Sigmoid 核</td><td>$K(x,z) = \tanh(\alpha x^T z + c)$</td><td>类似神经网络</td></tr>
+</table>
+<div class="keypoint"><strong>高斯核为什么映射到无穷维？</strong>将 RBF 核展开为泰勒级数：$e^{-\gamma\|x-z\|^2} = e^{-\gamma\|x\|^2}e^{-\gamma\|z\|^2}\sum_{n=0}^{\infty}\frac{(2\gamma x^T z)^n}{n!}$，含无穷多项，对应无穷维特征空间。</div>
+</div>
+</details>
+
+<details>
+<summary>SVM 和逻辑回归有什么区别？<span class="tag">高频对比</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>维度</th><th>SVM</th><th>逻辑回归</th></tr>
+<tr><td>损失函数</td><td>Hinge 损失 $\max(0, 1-yf(x))$</td><td>交叉熵（对数损失）</td></tr>
+<tr><td>决策边界依赖</td><td>只由支持向量决定（少数点）</td><td>由所有样本决定</td></tr>
+<tr><td>概率输出</td><td>不直接输出概率（需 Platt 缩放）</td><td>天然输出概率</td></tr>
+<tr><td>核技巧</td><td>天然支持核函数</td><td>需手动构造核特征</td></tr>
+<tr><td>非线性</td><td>通过核函数处理</td><td>需手工构造非线性特征</td></tr>
+<tr><td>对异常值</td><td>Hinge 损失对远离边界的点不敏感（间隔外 loss=0）</td><td>对数损失对所有点都计算（更敏感）</td></tr>
+<tr><td>适用场景</td><td>中小样本、高维、非线性</td><td>大样本、需要概率、可解释性</td></tr>
+</table>
+<div class="keypoint"><strong>本质联系：</strong>SVM 的 Hinge 损失和逻辑回归的对数损失在形状上非常相似，都是凸的上凸损失。区别在于 Hinge 损失在分类正确且间隔足够大时 loss=0（不再影响模型），而对数损失永远 > 0（所有样本都持续影响模型）。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== KNN ==================== -->
+<section id="knn">
+<h2><span class="num">10</span>KNN（K近邻）</h2>
+
+<details>
+<summary>KNN 的原理是什么？K 怎么选？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>KNN（K-Nearest Neighbors）</strong>：给定新样本，在训练集中找到距离最近的 K 个邻居，通过投票（分类）或平均（回归）来预测。</p>
+<p><strong>K 值选择：</strong></p>
+<ul>
+<li>K 太小 → 容易受噪声影响，模型复杂，过拟合</li>
+<li>K 太大 → 邻域过大，分类边界模糊，欠拟合</li>
+<li>通常通过交叉验证选择最优 K，一般取奇数（避免二分类平票）</li>
+<li>经验值：$K = \sqrt{n}$ 作为初始参考</li>
+</ul>
+<p><strong>KNN 是「惰性学习」</strong>：训练阶段不学习模型（只是存储数据），预测时才计算距离。也称为基于实例的学习。</p>
+</div>
+</details>
+
+<details>
+<summary>KNN 为什么需要特征归一化？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p>KNN 基于距离（如欧氏距离）判断相似性。如果不同特征量纲不同，大量纲特征会主导距离计算。</p>
+<p><strong>举例：</strong>特征1=年龄（0~100），特征2=收入（0~1000000）。两个样本的年龄差 10，收入差 1000，欧氏距离中收入项 $\sqrt{1000^2} = 1000$ 完全淹没了年龄差异。</p>
+<p>归一化后所有特征在同一尺度（如 [0,1]），距离计算才能公平反映各特征的贡献。</p>
+<div class="keypoint"><strong>不仅 KNN，所有基于距离的算法（K-means、SVM with RBF kernel）都需要特征缩放。</strong>而决策树等基于特征分裂的算法不需要（分裂只看阈值，与量纲无关）。</div>
+</div>
+</details>
+
+<details>
+<summary>常见的距离度量有哪些？<span class="tag">补充</span></summary>
+<div class="ans">
+<ul>
+<li><strong>欧氏距离</strong>：$d = \sqrt{\sum(x_i - y_i)^2}$，最常用</li>
+<li><strong>曼哈顿距离</strong>：$d = \sum|x_i - y_i|$，适用于网格状空间</li>
+<li><strong>闵可夫斯基距离</strong>：$d = (\sum|x_i - y_i|^p)^{1/p}$，$p=2$ 即欧氏，$p=1$ 即曼哈顿</li>
+<li><strong>余弦相似度</strong>：$\cos\theta = \frac{x \cdot y}{\|x\|\|y\|}$，关注方向而非大小，适用于文本</li>
+<li><strong>汉明距离</strong>：不同值的维度数，适用于类别特征</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>KNN 的优缺点是什么？<span class="tag">总结</span></summary>
+<div class="ans">
+<p class="pros"><strong>优点：</strong></p>
+<ul>
+<li>简单直观，无需训练</li>
+<li>对数据分布无假设（非参数方法）</li>
+<li>天然支持多分类</li>
+</ul>
+<p class="cons"><strong>缺点：</strong></p>
+<ul>
+<li>预测慢：每次预测需计算与所有训练样本的距离，$O(nd)$</li>
+<li>需要大量存储空间存储所有训练数据</li>
+<li>对无关特征敏感（高维诅咒），需要特征选择</li>
+<li>需要特征归一化</li>
+<li>类别不平衡时多数类主导</li>
+</ul>
+<p><strong>优化：</strong>KD树（KD-Tree）和球树（Ball Tree）加速近邻搜索，将查询复杂度从 $O(n)$ 降到 $O(\log n)$（低维有效）。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== 朴素贝叶斯 ==================== -->
+<section id="naive-bayes">
+<h2><span class="num">11</span>朴素贝叶斯</h2>
+
+<details>
+<summary>朴素贝叶斯的原理是什么？为什么叫「朴素」？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>朴素贝叶斯</strong>基于贝叶斯定理，对给定输入 $x$ 计算后验概率 $P(y|x)$，选择概率最大的类别：</p>
+<div class="formula">$$P(y|x) = \frac{P(x|y)P(y)}{P(x)} \propto P(x|y)P(y)$$</div>
+<p><strong>「朴素」假设：</strong>假设特征之间在给定类别下<strong>条件独立</strong>：</p>
+<div class="formula">$$P(x|y) = P(x_1, x_2, ..., x_d | y) = \prod_{j=1}^{d} P(x_j | y)$$</div>
+<p>这个假设在现实中几乎不成立（特征间通常有相关性），但大大简化了计算，且在很多任务中效果出奇地好。</p>
+<p><strong>预测：</strong>$\hat{y} = \arg\max_y P(y)\prod_j P(x_j|y)$</p>
+</div>
+</details>
+
+<details>
+<summary>朴素贝叶斯的三种常见模型是什么？<span class="tag">进阶</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>模型</th><th>假设 $P(x_j|y)$ 的分布</th><th>适用场景</th></tr>
+<tr><td>高斯朴素贝叶斯</td><td>连续特征服从高斯分布</td><td>连续特征</td></tr>
+<tr><td>多项式朴素贝叶斯</td><td>特征为多项式分布（词频）</td><td>文本分类</td></tr>
+<tr><td>伯努利朴素贝叶斯</td><td>特征为 0/1 二值</td><td>二值特征文本</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是拉普拉斯平滑？为什么需要？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p>如果某个特征值在某类别下从未出现过，$P(x_j|y) = 0$，导致整个乘积为 0，概率被「抹杀」。</p>
+<p><strong>拉普拉斯平滑（加一平滑）：</strong></p>
+<div class="formula">$$P(x_j = a | y) = \frac{\text{count}(x_j=a, y) + 1}{\text{count}(y) + |V|}$$</div>
+<p>其中 $|V|$ 是该特征的取值数。分子分母各加一个常数，避免零概率。</p>
+<div class="keypoint"><strong>面试关键：</strong>朴素贝叶斯的两个核心问题就是「条件独立假设」和「拉普拉斯平滑」。</div>
+</div>
+</details>
+
+<details>
+<summary>朴素贝叶斯是生成模型还是判别模型？<span class="tag">概念</span></summary>
+<div class="ans">
+<p><strong>生成模型</strong>。朴素贝叶斯学习的是联合概率 $P(x, y) = P(x|y)P(y)$，通过先验 $P(y)$ 和条件概率 $P(x|y)$ 来生成数据分布，再由贝叶斯公式推导后验。</p>
+<p>而逻辑回归、SVM 等直接学习 $P(y|x)$，是判别模型。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== 聚类 ==================== -->
+<section id="clustering">
+<h2><span class="num">12</span>聚类（无监督学习）</h2>
+
+<details>
+<summary>聚类和分类有什么区别？常见聚类算法有哪些？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>聚类</strong>是无监督学习，数据没有标签，算法自动按相似性将样本分组，使得组内相似度高、组间相似度低。<strong>分类</strong>是有监督学习，有预定义的标签。</p>
+<p>常见聚类算法：</p>
+<ul>
+<li><strong>划分法</strong>：K-means、K-medoids</li>
+<li><strong>层次法</strong>：自底向上（AGNES）、自顶向下（DIANA）</li>
+<li><strong>密度法</strong>：DBSCAN（基于密度，可发现任意形状簇）</li>
+<li><strong>模型法</strong>：GMM（高斯混合模型，用 EM 求解）</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>层次聚类的原理是什么？<span class="tag">经典算法</span></summary>
+<div class="ans">
+<p><strong>层次聚类</strong>不预先指定簇数，构建一棵聚类树（ dendrogram）。</p>
+<p><strong>自底向上（AGNES，凝聚法）：</strong></p>
+<ol>
+<li>每个样本初始为一个簇</li>
+<li>计算所有簇间距离，合并最近的两个簇</li>
+<li>重复直到所有样本合并为一个簇</li>
+</ol>
+<p><strong>簇间距离度量：</strong>单连接（最近点）、全连接（最远点）、平均连接（平均距离）、Ward 法（最小化簇内方差增量）。</p>
+<p><strong>优点：</strong>不需指定 K；可输出层次结构。<strong>缺点：</strong>计算复杂度 $O(n^2 \log n)$，不适合大数据；一旦合并不可撤销。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== K-means ==================== -->
+<section id="kmeans">
+<h2><span class="num">13</span>K-means</h2>
+
+<details>
+<summary>K-means 的算法流程是什么？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>K-means 流程：</strong></p>
+<ol>
+<li>随机选择 K 个点作为初始聚类中心 $\mu_1, ..., \mu_K$</li>
+<li><strong>分配</strong>：将每个样本分配到最近的聚类中心所在的簇</li>
+<li><strong>更新</strong>：重新计算每个簇的中心（所有样本的均值）</li>
+<li>重复步骤 2-3，直到聚类中心不再变化（收敛）或达到最大迭代次数</li>
+</ol>
+<p><strong>目标函数（最小化簇内平方误差和 WCSS）：</strong></p>
+<div class="formula">$$J = \sum_{k=1}^{K}\sum_{x_i \in C_k} \|x_i - \mu_k\|^2$$</div>
+</div>
+</details>
+
+<details>
+<summary>K-means 为什么需要指定 K？K 怎么确定？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>为什么需要指定 K：</strong>K-means 是划分式聚类，K 是先验假设——你需要预先知道数据应该分成几组。算法本身无法从数据中自动确定簇数。</p>
+<p><strong>K 的确定方法：</strong></p>
+<ul>
+<li><strong>肘部法则（Elbow Method）</strong>：画出不同 K 值对应的 WCSS，选拐点（肘部）处的 K</li>
+<li><strong>轮廓系数（Silhouette Score）</strong>：衡量簇内紧密度和簇间分离度，取值 [-1,1]，越大越好。选使轮廓系数最大的 K</li>
+<li><strong>Gap Statistic</strong>：与随机数据对比，找差距最大的 K</li>
+<li><strong>领域知识</strong>：根据业务需求确定</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>K-means 有什么局限性？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<ul>
+<li><strong>需指定 K</strong>：无法自动确定簇数</li>
+<li><strong>对初始中心敏感</strong>：不同初始化可能导致不同结果（K-means++ 改进初始化）</li>
+<li><strong>对异常值敏感</strong>：均值计算被异常值拉偏（K-medoids 用中位数替代）</li>
+<li><strong>只能发现球形（凸）簇</strong>：无法发现非凸形状的簇（如环形），DBSCAN 可解决</li>
+<li><strong>需特征归一化</strong>：基于距离，量纲影响结果</li>
+<li><strong>可能陷入局部最优</strong>：EM 算法保证收敛但不保证全局最优，需多次运行</li>
+<li><strong>只适用于数值型数据</strong>：距离计算需要数值特征</li>
+</ul>
+<div class="keypoint"><strong>K-means++ 改进：</strong>智能选择初始中心——第一个随机选，后续选择离已选中心越远的点概率越大，使初始中心分散，收敛更快更稳定。</div>
+</div>
+</details>
+
+<details>
+<summary>K-means 和 EM 算法、GMM 有什么关系？<span class="tag">深度追问</span></summary>
+<div class="ans">
+<p><strong>K-means 是 GMM 的特例。</strong>当 GMM 满足以下条件时退化为 K-means：</p>
+<ul>
+<li>各簇协方差矩阵相同且为 $\sigma^2 I$（各向同性球形）</li>
+<li>$\sigma \to 0$（簇非常紧凑）</li>
+</ul>
+<p>K-means 的「分配-更新」过程本质就是 EM 算法：</p>
+<ul>
+<li><strong>E 步</strong>（分配样本到最近中心）= 计算隐变量（簇归属）的期望</li>
+<li><strong>M 步</strong>（更新中心为均值）= 最大化似然，更新参数</li>
+</ul>
+<p>GMM 是软分配（每个样本属于每个簇有概率），K-means 是硬分配（属于距离最近的簇，概率为 0 或 1）。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== EM 算法 ==================== -->
+<section id="em">
+<h2><span class="num">14</span>EM 算法与 GMM</h2>
+
+<details>
+<summary>EM 算法解决什么问题？基本流程是什么？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>EM（Expectation-Maximization）</strong>用于含有<strong>隐变量</strong>的概率模型参数估计（最大似然）。</p>
+<p><strong>问题场景：</strong>当数据有隐变量 $Z$（不可观测），无法直接最大化对数似然 $\log P(X|\theta) = \log\sum_Z P(X,Z|\theta)$（对 $Z$ 求和后取 log 无法分解）。</p>
+<p><strong>EM 迭代：</strong></p>
+<ol>
+<li><strong>E 步（期望）</strong>：用当前参数 $\theta^{old}$ 计算隐变量的后验概率 $P(Z|X,\theta^{old})$，进而计算完整数据对数似然的期望 $Q(\theta|\theta^{old})$</li>
+<li><strong>M 步（最大化）</strong>：最大化 $Q$ 得到新参数 $\theta^{new}$</li>
+<li>重复 E、M 步直到收敛</li>
+</ol>
+<p><strong>核心思想：</strong>既然无法直接优化含有隐变量的似然，就反复「猜测隐变量（E步）→ 用猜测的隐变量优化参数（M步）」，逐步逼近最优。</p>
+</div>
+</details>
+
+<details>
+<summary>EM 算法的数学推导？Jensen 不等式的作用？<span class="tag">深度推导</span></summary>
+<div class="ans">
+<p>对数似然：$\ell(\theta) = \log P(X|\theta) = \log\sum_Z P(X,Z|\theta)$</p>
+<p>引入隐变量分布 $q(Z)$，利用 Jensen 不等式构造下界：</p>
+<div class="formula">$$\ell(\theta) = \log\sum_Z q(Z)\frac{P(X,Z|\theta)}{q(Z)} \geq \sum_Z q(Z)\log\frac{P(X,Z|\theta)}{q(Z)} = \mathcal{L}(q,\theta)$$</div>
+<p><strong>Jensen 不等式</strong>：对于凹函数 $\log$，$\log\mathbb{E}[f] \geq \mathbb{E}[\log f]$，等号成立当且仅当 $f$ 为常数。</p>
+<p><strong>E 步</strong>：令等号成立，即 $q(Z) = P(Z|X,\theta^{old})$，此时下界 $\mathcal{L}$ 紧贴 $\ell$。</p>
+<p><strong>M 步</strong>：固定 $q$，最大化 $\mathcal{L}$ 更新 $\theta$，使下界上升，从而 $\ell$ 也上升（或不变）。</p>
+<div class="keypoint"><strong>EM 保证单调性：</strong>每次迭代后对数似然不下降，但只保证收敛到局部最优，不保证全局最优。</div>
+</div>
+</details>
+
+<details>
+<summary>GMM（高斯混合模型）是什么？怎么用 EM 求解？<span class="tag">经典算法</span></summary>
+<div class="ans">
+<p><strong>GMM</strong>假设数据由 K 个高斯分布混合生成：</p>
+<div class="formula">$$P(x) = \sum_{k=1}^{K} \pi_k \mathcal{N}(x|\mu_k, \Sigma_k)$$</div>
+<p>参数：混合系数 $\pi_k$、均值 $\mu_k$、协方差 $\Sigma_k$。隐变量 $z_i$ 表示样本 $x_i$ 属于哪个高斯分量。</p>
+<p><strong>EM 求解 GMM：</strong></p>
+<ul>
+<li><strong>E 步</strong>：计算样本属于各分量的后验（响应度）：
+<div class="formula">$$\gamma_{ik} = \frac{\pi_k \mathcal{N}(x_i|\mu_k,\Sigma_k)}{\sum_j \pi_j\mathcal{N}(x_i|\mu_j,\Sigma_j)}$$</div></li>
+<li><strong>M 步</strong>：用响应度加权更新参数：
+<div class="formula">$$\mu_k = \frac{\sum_i \gamma_{ik} x_i}{\sum_i \gamma_{ik}}, \quad \pi_k = \frac{\sum_i \gamma_{ik}}{n}$$</div></li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- ==================== PCA ==================== -->
+<section id="pca">
+<h2><span class="num">15</span>PCA（主成分分析）</h2>
+
+<details>
+<summary>PCA 的原理是什么？为什么能降维？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>PCA（Principal Component Analysis）</strong>通过<strong>线性变换</strong>将高维数据投影到低维空间，保留数据中方差最大的方向（主成分），实现降维。</p>
+<p><strong>步骤：</strong></p>
+<ol>
+<li><strong>中心化</strong>：减去均值，使数据以原点为中心</li>
+<li><strong>计算协方差矩阵</strong>：$C = \frac{1}{n}X^T X$（中心化后）</li>
+<li><strong>特征值分解</strong>：求 $C$ 的特征值和特征向量</li>
+<li><strong>选取前 k 个最大特征值对应的特征向量</strong>，组成投影矩阵 $W$</li>
+<li><strong>降维</strong>：$Z = XW$（$Z$ 为降维后数据）</li>
+</ol>
+<p><strong>为什么能降维：</strong>前几个主成分（最大特征值方向）捕获了数据中绝大部分方差（信息），丢弃小特征值方向只损失少量信息。</p>
+</div>
+</details>
+
+<details>
+<summary>PCA 为什么最大化方差？方差大就是信息多吗？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>两个等价视角：</strong></p>
+<p><strong>① 最大方差视角：</strong>方差大的方向上数据变化大、信息量大。投影到方差最大的方向能保留最多信息。方差小的方向数据几乎不变（如常数特征），可以丢弃。</p>
+<p><strong>② 最小重构误差视角：</strong>PCA 也等价于找到一个低维子空间，使得数据投影到该子空间后的<strong>重构误差最小</strong>。这两个目标是等价的（最大化投影方差 = 最小化重构误差）。</p>
+<p><strong>数学推导（最大化方差）：</strong>设投影方向为 $w$（单位向量），投影后方差为：</p>
+<div class="formula">$$\text{Var} = w^T C w$$</div>
+<p>在约束 $w^T w = 1$ 下最大化 $w^T C w$，由拉格朗日乘数法得 $Cw = \lambda w$，即 $w$ 是协方差矩阵的特征向量，$\lambda$ 是特征值。方差 = $\lambda$，所以选最大特征值方向。</p>
+<div class="keypoint"><strong>面试关键：</strong>PCA 的核心是「协方差矩阵特征值分解」，最大特征值方向 = 最大方差方向 = 最重要主成分。这是面试必答的数学原理。</div>
+</div>
+</details>
+
+<details>
+<summary>PCA 的优缺点和适用场景？<span class="tag">总结</span></summary>
+<div class="ans">
+<p class="pros"><strong>优点：</strong></p>
+<ul>
+<li>无参数方法，不需调参</li>
+<li>降维后各主成分线性无关（正交）</li>
+<li>计算高效（特征值分解）</li>
+<li>可降噪（丢弃小方差方向可能去掉噪声）</li>
+</ul>
+<p class="cons"><strong>缺点：</strong></p>
+<ul>
+<li>只捕获线性关系，非线性结构需 Kernel PCA 或 t-SNE</li>
+<li>主成分缺乏可解释性（是原始特征的线性组合）</li>
+<li>对特征缩放敏感（需先标准化）</li>
+<li>假设数据方差大 = 信息多，但低方差方向可能也含重要信息</li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- ==================== 模型评价 ==================== -->
+<section id="eval">
+<h2><span class="num">16</span>模型评价</h2>
+
+<details>
+<summary>混淆矩阵、Precision、Recall、F1 是什么？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>混淆矩阵</strong>（二分类）：</p>
+<table class="cmp">
+<tr><th>实际\预测</th><th>正类(预测)</th><th>负类(预测)</th></tr>
+<tr><td>正类(实际)</td><td>TP（真正例）</td><td>FN（假负例）</td></tr>
+<tr><td>负类(实际)</td><td>FP（假正例）</td><td>TN（真负例）</td></tr>
+</table>
+<ul>
+<li><strong>Accuracy（准确率）</strong> $= \frac{TP+TN}{TP+TN+FP+FN}$：整体预测正确比例</li>
+<li><strong>Precision（精确率/查准率）</strong> $= \frac{TP}{TP+FP}$：预测为正类的样本中实际为正的比例</li>
+<li><strong>Recall（召回率/查全率）</strong> $= \frac{TP}{TP+FN}$：实际为正的样本中被预测为正的比例</li>
+<li><strong>F1</strong> $= \frac{2 \times P \times R}{P + R}$：精确率和召回率的调和平均</li>
+</ul>
+<div class="keypoint"><strong>Precision vs Recall 的权衡：</strong>Precision 高 → 少误报（宁可漏掉也不误报）；Recall 高 → 少漏报（宁可误报也不漏掉）。医疗诊断重 Recall（不漏诊），垃圾邮件重 Precision（不误删）。</div>
+</div>
+</details>
+
+<details>
+<summary>ROC 曲线和 AUC 是什么？怎么计算？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>ROC 曲线</strong>：横轴 FPR（假正例率）= $\frac{FP}{FP+TN}$，纵轴 TPR（真正例率）= $\frac{TP}{TP+FN}$（即 Recall）。通过调整分类阈值，画出不同阈值下的 (FPR, TPR) 点连成曲线。</p>
+<p><strong>AUC（Area Under Curve）</strong>：ROC 曲线下面积，取值 [0,1]。</p>
+<ul>
+<li>AUC = 0.5 → 随机分类（无区分能力）</li>
+<li>AUC = 1.0 → 完美分类</li>
+<li>AUC > 0.9 → 优秀</li>
+</ul>
+<p><strong>AUC 的概率解释：</strong>AUC = 随机取一个正样本和一个负样本，模型给正样本打分高于负样本的概率。</p>
+<div class="keypoint"><strong>为什么 AUC 对类别不平衡更鲁棒？</strong>AUC 只看正负样本排序的相对关系，不受类别比例影响。而 Accuracy 受多数类主导（99% 负样本时全预测负类 Accuracy=99% 但毫无意义）。</div>
+</div>
+</details>
+
+<details>
+<summary>MSE、MAE、RMSE 有什么区别？<span class="tag">回归评价</span></summary>
+<div class="ans">
+<ul>
+<li><strong>MAE（平均绝对误差）</strong> $= \frac{1}{n}\sum|y_i - \hat{y}_i|$：对异常值鲁棒，但不可导</li>
+<li><strong>MSE（均方误差）</strong> $= \frac{1}{n}\sum(y_i - \hat{y}_i)^2$：放大异常值影响，可导，适合梯度优化</li>
+<li><strong>RMSE（均方根误差）</strong> $= \sqrt{MSE}$：与目标值同量纲，更直观</li>
+</ul>
+<p>MSE 对大误差惩罚更重（平方放大），对异常值敏感；MAE 对所有误差线性惩罚，更鲁棒。</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== 正则化 ==================== -->
+<section id="regularization">
+<h2><span class="num">17</span>正则化</h2>
+<p>正则化是面试<strong>极高频</strong>考点，尤其是 L1 与 L2 的区别、L1 为什么稀疏、正则化的概率解释。</p>
+
+<details>
+<summary>为什么要正则化？正则化的作用是什么？<span class="tag">高频追问</span></summary>
+<div class="ans">
+<p><strong>正则化</strong>在损失函数中加入惩罚项，限制模型参数的大小，防止过拟合：</p>
+<div class="formula">$$J_{reg}(w) = \underbrace{L(w)}_{\text{经验风险}} + \lambda\underbrace{\Omega(w)}_{\text{正则化项}}$$</div>
+<p><strong>作用：</strong></p>
+<ol>
+<li>限制参数大小，防止模型过于复杂</li>
+<li>降低模型对训练数据的过拟合</li>
+<li>相当于在贝叶斯框架下引入参数的先验分布（L2 → 高斯先验，L1 → 拉普拉斯先验）</li>
+</ol>
+<p><strong>为什么限制参数大小能防止过拟合？</strong>参数越大，模型对输入变化越敏感（波动越大），容易拟合噪声。小参数使模型更平滑、更稳定。</p>
+</div>
+</details>
+
+<details>
+<summary>L1 和 L2 正则化有什么区别？<span class="tag">极高频</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>维度</th><th>L1 正则化（Lasso）</th><th>L2 正则化（Ridge）</th></tr>
+<tr><td>惩罚项</td><td>$\lambda\sum|w_j|$</td><td>$\lambda\sum w_j^2$</td></tr>
+<tr><td>约束形状</td><td>菱形（钻石形）</td><td>圆形</td></tr>
+<tr><td>稀疏性</td><td><strong>产生稀疏解</strong>（部分权重为0）</td><td>不产生稀疏（权重趋近0但不为0）</td></tr>
+<tr><td>特征选择</td><td>自带特征选择</td><td>无</td></tr>
+<tr><td>解析解</td><td>无（需迭代优化）</td><td>有（岭回归 $w=(X^TX+\lambda I)^{-1}X^Ty$）</td></tr>
+<tr><td>先验分布</td><td>拉普拉斯分布（Laplace）</td><td>高斯分布（Gaussian）</td></tr>
+<tr><td>梯度</td><td>$\lambda\cdot\text{sign}(w)$（常数大小）</td><td>$2\lambda w$（与 $w$ 成正比，$w$ 小时梯度也小）</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>为什么 L1 能产生稀疏性？L2 不能？<span class="tag">极高频追问</span></summary>
+<div class="ans">
+<p>有多个角度解释，面试时能说出 2-3 个为优秀：</p>
+<p><strong>① 几何角度（最直观）</strong>：L1 约束区域是菱形（有尖角），L2 是圆形。等高线（损失函数）与约束区域的交点更容易落在 L1 的尖角上（坐标轴上），此时其他维度权重为 0 → 稀疏。L2 是光滑的圆，交点不太可能恰好落在坐标轴上。</p>
+<p><strong>② 梯度角度</strong>：L1 的梯度是 $\lambda \cdot \text{sign}(w)$，无论 $w$ 多小，梯度大小始终为 $\lambda$（常数），会持续将 $w$ 推向 0。L2 的梯度是 $2\lambda w$，$w$ 越小梯度越小，接近 0 时几乎不再更新，所以 $w$ 趋近 0 但很难精确为 0。</p>
+<p><strong>③ 贝叶斯角度</strong>：L1 对应拉普拉斯先验，在 0 处有尖峰（不可导），先验强烈倾向 $w=0$；L2 对应高斯先验，在 0 处光滑，倾向小但不一定为 0。</p>
+<p><strong>④ 近端梯度角度</strong>：L1 的近端算子是软阈值函数 $\text{sign}(w)\max(|w|-\lambda, 0)$，直接将小权重截断为 0；L2 的近端算子是 $w/(1+\lambda)$，只缩小不截断。</p>
+<div class="keypoint"><strong>面试策略：</strong>先说几何角度（菱形尖角 vs 圆形），再补充梯度角度（常数梯度持续推向0），必要时提贝叶斯先验。</div>
+</div>
+</details>
+
+<details>
+<summary>L1 正则化不可导怎么处理？<span class="tag">面经原题</span></summary>
+<div class="ans">
+<p>L1 在 $w=0$ 处不可导（$|w|$ 的导数在 0 处不唯一）。处理方法：</p>
+<ul>
+<li><strong>次梯度法（Subgradient）</strong>：在 0 处用次梯度 $[-1, 1]$ 中的任意值</li>
+<li><strong>近端梯度下降（Proximal Gradient Descent）</strong>：先用梯度下降更新，再用软阈值函数收缩（截断小值为0）</li>
+<li><strong>坐标下降法</strong>：每次只优化一个参数，可解析处理 L1</li>
+<li><strong>平滑近似</strong>：用 $|w| \approx \sqrt{w^2+\epsilon}$ 近似</li>
+<li><strong>LARS（最小角回归）</strong>：专门为 L1 设计的求解算法</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>正则化的贝叶斯解释是什么？<span class="tag">深度追问</span></summary>
+<div class="ans">
+<p>正则化等价于最大后验估计（MAP）中的<strong>先验分布</strong>。</p>
+<p>MAP：$\hat{w}_{MAP} = \arg\max_w P(w|X,y) = \arg\max_w [\log P(y|X,w) + \log P(w)]$</p>
+<ul>
+<li>$\log P(y|X,w)$ 是对数似然（对应经验风险）</li>
+<li>$\log P(w)$ 是参数先验（对应正则化项）</li>
+</ul>
+<p><strong>L2 正则化 = 高斯先验</strong>：$P(w) \propto \exp(-\frac{\|w\|^2}{2\sigma^2})$，取 log 得 $-\frac{1}{2\sigma^2}\|w\|^2$，即 L2 形式。</p>
+<p><strong>L1 正则化 = 拉普拉斯先验</strong>：$P(w) \propto \exp(-\frac{\|w\|_1}{b})$，取 log 得 $-\frac{1}{b}\|w\|_1$，即 L1 形式。</p>
+<div class="keypoint"><strong>结论：</strong>正则化系数 $\lambda$ 控制先验的强度。$\lambda$ 大 → 先验强 → 参数受约束大 → 更简单模型。$\lambda \to 0$ → 退化为最大似然（无正则化）。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== 优化方法 ==================== -->
+<section id="optimization">
+<h2><span class="num">18</span>优化方法</h2>
+
+<details>
+<summary>梯度下降的原理是什么？有哪些变体？<span class="tag">必考</span></summary>
+<div class="ans">
+<p><strong>梯度下降</strong>：沿损失函数的负梯度方向更新参数，逐步逼近最小值：</p>
+<div class="formula">$$w \leftarrow w - \eta \frac{\partial J}{\partial w}$$</div>
+<p>三种变体：</p>
+<table class="cmp">
+<tr><th>变体</th><th>每次用的数据</th><th>特点</th></tr>
+<tr><td>批量梯度下降 BGD</td><td>全部训练集</td><td>稳定但慢，每次遍历全数据</td></tr>
+<tr><td>随机梯度下降 SGD</td><td>单个样本</td><td>快但有噪声，不收敛到精确最小值</td></tr>
+<tr><td>小批量梯度下降</td><td>一小批样本</td><td>兼顾速度和稳定性，最常用</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>什么是学习率？学习率太大或太小有什么问题？<span class="tag">基础</span></summary>
+<div class="ans">
+<p><strong>学习率 $\eta$</strong>是梯度下降的步长，控制每次更新的幅度。</p>
+<ul>
+<li>学习率<strong>太大</strong> → 步长过大，可能跳过最小值，甚至发散（损失震荡或上升）</li>
+<li>学习率<strong>太小</strong> → 收敛太慢，可能陷入局部最优</li>
+<li><strong>策略</strong>：学习率衰减（先大后小）、动量、自适应学习率（Adam）</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>SGD、Momentum、AdaGrad、Adam 的原理和区别？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>优化器</th><th>原理</th><th>特点</th></tr>
+<tr><td><strong>SGD</strong></td><td>$w \leftarrow w - \eta \nabla J$</td><td>基础，可能有震荡</td></tr>
+<tr><td><strong>Momentum</strong></td><td>累积历史梯度方向：$v \leftarrow \beta v + \nabla J$，$w \leftarrow w - \eta v$</td><td>加速收敛，减少震荡</td></tr>
+<tr><td><strong>AdaGrad</strong></td><td>每个参数自适应学习率：$\eta_j = \eta / \sqrt{\sum g_j^2}$</td><td>频繁更新参数学习率衰减</td></tr>
+<tr><td><strong>RMSProp</strong></td><td>AdaGrad + 指数衰减平均（只看近期梯度）</td><td>解决 AdaGrad 学习率过早衰减</td></tr>
+<tr><td><strong>Adam</strong></td><td>Momentum（一阶矩）+ RMSProp（二阶矩）+ 偏差校正</td><td>自适应 + 动量，最常用</td></tr>
+</table>
+<div class="keypoint"><strong>Adam 为什么常用？</strong>结合了动量（加速）和自适应学习率（每个参数不同步长），对大多数任务效果稳定，几乎不需调学习率（默认 0.001）。</div>
+</div>
+</details>
+
+<details>
+<summary>什么是凸优化？为什么机器学习关心凸函数？<span class="tag">数学基础</span></summary>
+<div class="ans">
+<p><strong>凸函数</strong>：任意两点连线上的函数值不低于函数本身。即 $f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$。</p>
+<p><strong>凸优化的优势：</strong></p>
+<ul>
+<li>局部最优 = 全局最优，不会陷入差的局部最优</li>
+<li>有成熟的高效求解算法</li>
+<li>有理论保证解的质量</li>
+</ul>
+<p><strong>哪些是凸的：</strong>线性回归（MSE）✓、逻辑回归（交叉熵）✓、SVM（Hinge 损失）✓、L2 正则化 ✓</p>
+<p><strong>哪些是非凸的：</strong>神经网络（多局部最优）✗、K-means ✗、EM ✗</p>
+</div>
+</details>
+
+<details>
+<summary>最大似然估计和最大后验估计的区别？<span class="tag">面经高频</span></summary>
+<div class="ans">
+<p><strong>最大似然估计（MLE）</strong>：找到使数据出现概率最大的参数：</p>
+<div class="formula">$$\hat\theta_{MLE} = \arg\max_\theta P(X|\theta) = \arg\max_\theta \prod_i P(x_i|\theta)$$</div>
+<p>不带先验假设，纯数据驱动。</p>
+<p><strong>最大后验估计（MAP）</strong>：在 MLE 基础上加入参数的先验分布：</p>
+<div class="formula">$$\hat\theta_{MAP} = \arg\max_\theta P(\theta|X) = \arg\max_\theta [P(X|\theta)P(\theta)]$$</div>
+<p><strong>关系：</strong>MAP = MLE + 先验。当先验为均匀分布（无信息先验）时，MAP 退化为 MLE。</p>
+<div class="keypoint"><strong>与正则化的联系：</strong>MLE 无正则化，MAP 有正则化。L2 正则化 = 高斯先验的 MAP，L1 正则化 = 拉普拉斯先验的 MAP。</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== 高频必背 ==================== -->
+<section id="high-freq">
+<h2><span class="num">19</span>机器学习高频必背</h2>
+<p>以下是根据近年面经整理的<strong>最高频题目</strong>，几乎每场面试都会涉及，必须能流畅回答。</p>
+
+<details>
+<summary>过拟合如何判断和解决？（几乎必问）<span class="tag">必背</span></summary>
+<div class="ans">
+<p><strong>判断：</strong>训练误差低但验证/测试误差高，两者差距大。</p>
+<p><strong>解决方法（分类记忆）：</strong></p>
+<ul>
+<li><strong>数据层面</strong>：增加训练数据、数据增强</li>
+<li><strong>模型层面</strong>：降低模型复杂度（减少层数/深度）、正则化（L1/L2）</li>
+<li><strong>训练层面</strong>：早停（Early Stopping）、Dropout（神经网络）、Batch Normalization</li>
+<li><strong>集成层面</strong>：Bagging（随机森林）降低方差</li>
+<li><strong>评估层面</strong>：交叉验证选择模型</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>特征选择有哪些方法？<span class="tag">高频</span></summary>
+<div class="ans">
+<ul>
+<li><strong>过滤法（Filter）</strong>：方差阈值、相关系数、卡方检验、互信息。与模型无关，速度快。</li>
+<li><strong>包装法（Wrapper）</strong>：递归特征消除（RFE）、前向/后向选择。用模型性能评估，准确但慢。</li>
+<li><strong>嵌入法（Embedded）</strong>：L1 正则化（Lasso 自动选特征）、树模型特征重要性。训练过程中自动选择。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>什么是交叉熵？为什么分类用交叉熵而不用 MSE？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>交叉熵</strong>衡量两个概率分布的差异：$H(p,q) = -\sum p(x)\log q(x)$</p>
+<p>分类任务中真实分布 $p$ 是 one-hot，预测分布 $q$ 是 Softmax/Sigmoid 输出。</p>
+<p><strong>为什么不用 MSE？</strong></p>
+<ol>
+<li><strong>梯度问题</strong>：MSE + Sigmoid 会导致梯度在预测接近 0 或 1 时趋于 0（梯度消失），学习极慢。交叉熵损失 + Sigmoid 的梯度是 $(p - y)$，不存在梯度消失。</li>
+<li><strong>概率假设</strong>：交叉熵对应伯努利分布的最大似然，MSE 对应高斯分布的最大似然。分类标签是离散的，伯努利假设更合理。</li>
+<li><strong>凸性</strong>：交叉熵 + Sigmoid 的损失函数是凸的，MSE + Sigmoid 是非凸的。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>Bagging 为什么能降低方差？Boosting 为什么能降低偏差？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>Bagging 降低方差：</strong>多个独立模型平均，方差降为 $1/n$（完全独立时）。即使模型间有相关性 $\rho$，平均后方差也从 $\sigma^2$ 降到 $\rho\sigma^2 + \frac{(1-\rho)\sigma^2}{n}$，仍小于单模型。随机森林通过特征随机进一步降低 $\rho$。</p>
+<p><strong>Boosting 降低偏差：</strong>每轮新模型专注修正前一轮的错误（残差），逐步降低训练误差（偏差）。串行修正让集成模型越来越强，偏差越来越小。但可能增加方差，所以用浅树、学习率、正则化控制。</p>
+</div>
+</details>
+
+<details>
+<summary>SVM 的支持向量是什么？为什么叫支持向量机？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>支持向量</strong>是离决策边界最近的样本点，它们满足 $y_i(w^Tx_i+b)=1$（恰好在间隔边界上）。这些点<strong>决定了</strong>决策边界的位置。</p>
+<p>其他样本（间隔外）对决策边界<strong>无影响</strong>——即使去掉它们，模型也不变。决策边界完全由这些「支持」它的向量决定，故名「支持向量机」。</p>
+<p>这也是 SVM 鲁棒的原因：只依赖少数关键点，不受远离边界的样本影响。</p>
+</div>
+</details>
+
+<details>
+<summary>梯度下降法为什么能找到最小值？什么情况下会出问题？<span class="tag">高频</span></summary>
+<div class="ans">
+<p><strong>原理：</strong>梯度的负方向是函数值下降最快的方向（方向导数最小），沿负梯度走能使损失减小。对凸函数，任意起点都能收敛到全局最优。</p>
+<p><strong>出问题的情况：</strong></p>
+<ul>
+<li><strong>非凸函数</strong>：可能陷入局部最优或鞍点（神经网络中鞍点更常见）</li>
+<li><strong>学习率不当</strong>：太大发散，太小停滞</li>
+<li><strong>病态条件（Hessian 矩阵条件数大）</strong>：不同方向梯度差异大，收敛缓慢（之字形震荡）</li>
+<li><strong>梯度消失/爆炸</strong>：深层网络中梯度逐层缩小或放大</li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- ==================== 核心公式速查 ==================== -->
+<section id="formula">
+<h2><span class="num">20</span>核心公式速查</h2>
+<p>面试前快速过一遍，确保能默写关键公式。</p>
+
+<details>
+<summary>线性模型与损失函数公式</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>线性回归</td><td>$\hat{y} = w^Tx + b$</td></tr>
+<tr><td>线性回归损失 (MSE)</td><td>$J = \frac{1}{2n}\sum(y_i - \hat{y}_i)^2$</td></tr>
+<tr><td>最小二乘解析解</td><td>$w = (X^TX)^{-1}X^Ty$</td></tr>
+<tr><td>Sigmoid</td><td>$\sigma(z) = \frac{1}{1+e^{-z}}$</td></tr>
+<tr><td>逻辑回归</td><td>$p = \sigma(w^Tx)$</td></tr>
+<tr><td>交叉熵损失</td><td>$J = -\sum[y\log p + (1-y)\log(1-p)]$</td></tr>
+<tr><td>Softmax</td><td>$P(y=k) = \frac{e^{w_k^Tx}}{\sum_j e^{w_j^Tx}}$</td></tr>
+<tr><td>L1 正则化</td><td>$\Omega = \lambda\sum|w_j|$</td></tr>
+<tr><td>L2 正则化</td><td>$\Omega = \lambda\sum w_j^2$</td></tr>
+<tr><td>岭回归解析解</td><td>$w = (X^TX+\lambda I)^{-1}X^Ty$</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>树模型公式</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>信息熵</td><td>$H(D) = -\sum p_k\log_2 p_k$</td></tr>
+<tr><td>条件熵</td><td>$H(D|A) = \sum\frac{|D_v|}{|D|}H(D_v)$</td></tr>
+<tr><td>信息增益</td><td>$g(D,A) = H(D) - H(D|A)$</td></tr>
+<tr><td>信息增益率</td><td>$g_R = g(D,A)/H_A(D)$</td></tr>
+<tr><td>基尼指数</td><td>$Gini(D) = 1 - \sum p_k^2$</td></tr>
+<tr><td>XGBoost 正则项</td><td>$\Omega = \gamma T + \frac{1}{2}\lambda\|w\|^2$</td></tr>
+<tr><td>XGBoost 叶节点权重</td><td>$w_j^* = -\frac{\sum g_i}{\sum h_i + \lambda}$</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>SVM 公式</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>硬间隔优化</td><td>$\min\frac{1}{2}\|w\|^2$, s.t. $y_i(w^Tx_i+b)\geq 1$</td></tr>
+<tr><td>软间隔优化</td><td>$\min\frac{1}{2}\|w\|^2 + C\sum\xi_i$</td></tr>
+<tr><td>对偶问题</td><td>$\max\sum\alpha_i - \frac{1}{2}\sum\alpha_i\alpha_jy_iy_jK(x_i,x_j)$</td></tr>
+<tr><td>高斯核</td><td>$K(x,z) = \exp(-\gamma\|x-z\|^2)$</td></tr>
+<tr><td>Hinge 损失</td><td>$L = \max(0, 1-yf(x))$</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>无监督与评价指标公式</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>K-means 目标</td><td>$J = \sum_k\sum_{x_i\in C_k}\|x_i-\mu_k\|^2$</td></tr>
+<tr><td>GMM</td><td>$P(x) = \sum_k\pi_k\mathcal{N}(x|\mu_k,\Sigma_k)$</td></tr>
+<tr><td>PCA 投影方差</td><td>$\text{Var} = w^TCw$，$Cw=\lambda w$</td></tr>
+<tr><td>Precision</td><td>$TP/(TP+FP)$</td></tr>
+<tr><td>Recall</td><td>$TP/(TP+FN)$</td></tr>
+<tr><td>F1</td><td>$2PR/(P+R)$</td></tr>
+<tr><td>AUC</td><td>$\int_0^1 TPR\,d(FPR)$</td></tr>
+<tr><td>偏差-方差分解</td><td>$\text{Error} = \text{Bias}^2 + \text{Variance} + \text{Noise}$</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>贝叶斯与优化公式</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>贝叶斯定理</td><td>$P(y|x) = \frac{P(x|y)P(y)}{P(x)}$</td></tr>
+<tr><td>MLE</td><td>$\hat\theta = \arg\max P(X|\theta)$</td></tr>
+<tr><td>MAP</td><td>$\hat\theta = \arg\max [P(X|\theta)P(\theta)]$</td></tr>
+<tr><td>梯度下降</td><td>$w \leftarrow w - \eta\nabla J$</td></tr>
+<tr><td>Momentum</td><td>$v \leftarrow \beta v + \nabla J$; $w \leftarrow w - \eta v$</td></tr>
+<tr><td>Adam</td><td>$m\leftarrow\beta_1 m+(1-\beta_1)g$; $v\leftarrow\beta_2 v+(1-\beta_2)g^2$</td></tr>
+</table>
+</div>
+</details>
+</section>
+
+<!-- ==================== 算法对比表 ==================== -->
+<section id="comparison">
+<h2><span class="num">21</span>算法对比表</h2>
+
+<details>
+<summary>监督学习算法全面对比</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>算法</th><th>任务</th><th>核心思想</th><th>优点</th><th>缺点</th></tr>
+<tr><td>线性回归</td><td>回归</td><td>最小二乘</td><td>简单可解释</td><td>只能线性</td></tr>
+<tr><td>逻辑回归</td><td>分类</td><td>Sigmoid+交叉熵</td><td>输出概率，可解释</td><td>线性决策边界</td></tr>
+<tr><td>KNN</td><td>分类/回归</td><td>近邻投票</td><td>无需训练，非参数</td><td>慢，需归一化</td></tr>
+<tr><td>朴素贝叶斯</td><td>分类</td><td>贝叶斯+条件独立</td><td>快，适合文本</td><td>独立假设强</td></tr>
+<tr><td>决策树</td><td>分类/回归</td><td>信息增益/基尼</td><td>可解释，处理非线性</td><td>易过拟合</td></tr>
+<tr><td>随机森林</td><td>分类/回归</td><td>Bagging+树</td><td>抗过拟合，并行</td><td>不可解释，慢</td></tr>
+<tr><td>GBDT</td><td>分类/回归</td><td>Boosting+残差</td><td>精度高</td><td>串行慢，易过拟合</td></tr>
+<tr><td>XGBoost</td><td>分类/回归</td><td>GBDT+二阶导+正则</td><td>精度高，可并行</td><td>调参复杂</td></tr>
+<tr><td>SVM</td><td>分类/回归</td><td>最大间隔+核</td><td>小样本强，非线性</td><td>大样本慢</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Bagging vs Boosting vs Stacking 对比</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>维度</th><th>Bagging</th><th>Boosting</th><th>Stacking</th></tr>
+<tr><td>训练方式</td><td>并行</td><td>串行</td><td>分层（先基模型后元模型）</td></tr>
+<tr><td>数据使用</td><td>Bootstrap 采样</td><td>全量+权重调整</td><td>交叉验证生成新特征</td></tr>
+<tr><td>主要作用</td><td>降方差</td><td>降偏差</td><td>综合提升</td></tr>
+<tr><td>基模型</td><td>强模型（深树）</td><td>弱模型（浅树）</td><td>异质模型</td></tr>
+<tr><td>过拟合</td><td>不易</td><td>较易</td><td>可能</td></tr>
+<tr><td>代表</td><td>随机森林</td><td>GBDT/XGBoost</td><td>—</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>无监督学习算法对比</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>算法</th><th>类型</th><th>需要指定K</th><th>形状假设</th><th>优点</th><th>缺点</th></tr>
+<tr><td>K-means</td><td>划分聚类</td><td>是</td><td>球形</td><td>快</td><td>对异常值敏感</td></tr>
+<tr><td>层次聚类</td><td>层次聚类</td><td>否</td><td>—</td><td>层次结构</td><td>$O(n^2)$</td></tr>
+<tr><td>DBSCAN</td><td>密度聚类</td><td>否</td><td>任意</td><td>抗噪，任意形状</td><td>对参数敏感</td></tr>
+<tr><td>GMM</td><td>模型聚类</td><td>是</td><td>高斯椭圆</td><td>软聚类，概率</td><td>假设强</td></tr>
+<tr><td>PCA</td><td>降维</td><td>—</td><td>线性</td><td>快，去冗余</td><td>只线性</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>是否需要特征缩放？是否需要正则化？</summary>
+<div class="ans">
+<table class="cmp">
+<tr><th>算法</th><th>需要特征缩放?</th><th>需要正则化?</th><th>原因</th></tr>
+<tr><td>KNN</td><td>是</td><td>—</td><td>基于距离</td></tr>
+<tr><td>K-means</td><td>是</td><td>—</td><td>基于距离</td></tr>
+<tr><td>SVM (RBF核)</td><td>是</td><td>是(C参数)</td><td>距离计算+间隔</td></tr>
+<tr><td>逻辑回归</td><td>建议</td><td>是</td><td>梯度收敛+防过拟合</td></tr>
+<tr><td>线性回归</td><td>建议</td><td>可选</td><td>梯度收敛+共线性</td></tr>
+<tr><td>神经网络</td><td>是</td><td>是</td><td>梯度稳定+防过拟合</td></tr>
+<tr><td>决策树</td><td>否</td><td>否(剪枝代替)</td><td>基于阈值分裂</td></tr>
+<tr><td>随机森林</td><td>否</td><td>否</td><td>基于阈值分裂</td></tr>
+<tr><td>朴素贝叶斯</td><td>视模型</td><td>否</td><td>概率计算</td></tr>
+<tr><td>PCA</td><td>是</td><td>—</td><td>方差受量纲影响</td></tr>
+</table>
+</div>
+</details>
+</section>
+
+<!-- ==================== 经典追问链 ==================== -->
+<section id="chains">
+<h2><span class="num">22</span>经典追问链</h2>
+<p>面试官常从基础问题开始，逐步深入追问。以下是高频追问链，模拟真实面试的递进节奏。</p>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 1：逻辑回归深度链</h3>
+<div class="step"><div class="q">逻辑回归是什么？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">为什么用 Sigmoid？（最大熵 / log-odds线性 / GLM）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">损失函数怎么来的？（最大似然 → 交叉熵）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">为什么用交叉熵不用 MSE？（梯度消失 + 凸性）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">怎么防止过拟合？（L1/L2 正则化）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">L1 和 L2 区别？为什么 L1 稀疏？（几何/梯度/贝叶斯）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">L1 不可导怎么办？（次梯度/近端梯度）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 2：树模型 → 集成学习链</h3>
+<div class="step"><div class="q">决策树原理？分裂准则有哪些？（信息增益/增益率/基尼）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">ID3/C4.5/CART 区别？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">决策树为什么容易过拟合？怎么剪枝？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">随机森林怎么解决过拟合？（Bagging降方差）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">Bagging 和 Boosting 区别？（降方差 vs 降偏差）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">GBDT 原理？拟合什么？（负梯度/残差）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">GBDT 和 XGBoost 区别？（二阶导/正则化/并行）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">XGBoost 怎么防过拟合？（正则项/列采样/早停）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 3：SVM 深度链</h3>
+<div class="step"><div class="q">SVM 原理？为什么最大化间隔？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">什么是支持向量？为什么只依赖支持向量？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">数据线性不可分怎么办？（软间隔 / 核函数）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">软间隔的 C 参数有什么作用？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">核函数解决什么问题？高斯核为什么映射到无穷维？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">为什么用对偶问题？（核函数/高维/支持向量）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">SVM 和逻辑回归区别？（Hinge vs 交叉熵 / 支持向量 vs 全部样本）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 4：正则化与贝叶斯链</h3>
+<div class="step"><div class="q">什么是过拟合？怎么解决？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">什么是正则化？为什么要正则化？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">L1 和 L2 区别？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">为什么 L1 能产生稀疏性？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">正则化的贝叶斯解释是什么？（MAP + 先验）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">MLE 和 MAP 的区别？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">偏差-方差分解？正则化怎么影响偏差和方差？（增偏差降方差）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 5：无监督学习链</h3>
+<div class="step"><div class="q">K-means 流程？目标函数？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">K 怎么确定？（肘部法/轮廓系数）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">K-means 局限性？（球形假设/异常值/初始值）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">K-means 和 GMM 关系？（GMM是K-means泛化）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">GMM 怎么求解？（EM 算法）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">EM 原理？Jensen 不等式？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">PCA 为什么最大化方差？（特征值分解）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 6：KNN 与距离链</h3>
+<div class="step"><div class="q">KNN 原理？K 怎么选？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">KNN 为什么需要特征归一化？（距离量纲）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">KNN 的复杂度？怎么优化？（KD树）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">距离度量有哪些？什么时候用余弦？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">KNN 和 K-means 区别？（监督 vs 无监督）</div></div>
+</div>
+
+<div class="chain">
+<h3 style="margin-bottom:10px;color:var(--accent)">追问链 7：模型评价链</h3>
+<div class="step"><div class="q">Accuracy、Precision、Recall、F1 是什么？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">Precision 和 Recall 怎么权衡？（场景选择）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">ROC 和 AUC 是什么？怎么算？</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">类别不平衡时用什么指标？（AUC/F1/PR曲线）</div></div>
+<div class="step"><span class="arrow">→</span><div class="q">交叉验证为什么有效？K 折怎么选？</div></div>
+</div>
+</section>
+
+<!-- ==================== 面试前速刷清单 ==================== -->
+<section id="checklist">
+<h2><span class="num">23</span>面试前速刷清单</h2>
+<p>面试前 30 分钟快速过一遍，勾选已掌握的题目。未勾选的需重点复习。</p>
+
+<div class="checklist" id="cl1">
+<h3 style="margin:0 0 10px;color:var(--accent)">基础概念（必须秒答）</h3>
+<label><input type="checkbox"> 监督/无监督/半监督学习区别</label>
+<label><input type="checkbox"> 过拟合与欠拟合的区别和解决方法</label>
+<label><input type="checkbox"> 偏差-方差分解及权衡</label>
+<label><input type="checkbox"> 训练集/验证集/测试集的作用</label>
+<label><input type="checkbox"> 参数与超参数的区别</label>
+<label><input type="checkbox"> 生成模型与判别模型区别</label>
+<label><input type="checkbox"> 交叉验证原理与作用</label>
+</div>
+
+<div class="checklist" style="margin-top:14px" id="cl2">
+<h3 style="margin:0 0 10px;color:var(--accent)">监督学习核心算法（必须能推导）</h3>
+<label><input type="checkbox"> 线性回归最小二乘解析解推导</label>
+<label><input type="checkbox"> 逻辑回归 Sigmoid + 交叉熵推导</label>
+<label><input type="checkbox"> 为什么逻辑回归用 Sigmoid（3个角度）</label>
+<label><input type="checkbox"> 决策树 ID3/C4.5/CART 区别</label>
+<label><input type="checkbox"> 信息增益、信息增益率、基尼指数</label>
+<label><input type="checkbox"> 决策树剪枝（预剪枝/后剪枝）</label>
+<label><input type="checkbox"> 随机森林两个随机性 + 为什么有效</label>
+<label><input type="checkbox"> Bagging vs Boosting 区别</label>
+<label><input type="checkbox"> GBDT 拟合残差原理</label>
+<label><input type="checkbox"> GBDT vs XGBoost 区别（6个维度）</label>
+<label><input type="checkbox"> XGBoost 二阶导数 + 正则项</label>
+<label><input type="checkbox"> SVM 最大化间隔推导</label>
+<label><input type="checkbox"> SVM 软间隔与 C 参数</label>
+<label><input type="checkbox"> SVM 对偶问题为什么用</label>
+<label><input type="checkbox"> 核函数原理 + 高斯核无穷维</label>
+<label><input type="checkbox"> SVM vs 逻辑回归</label>
+<label><input type="checkbox"> KNN 原理 + 为什么需归一化</label>
+<label><input type="checkbox"> 朴素贝叶斯 + 拉普拉斯平滑</label>
+</div>
+
+<div class="checklist" style="margin-top:14px" id="cl3">
+<h3 style="margin:0 0 10px;color:var(--accent)">无监督学习（必须掌握）</h3>
+<label><input type="checkbox"> K-means 流程 + K 确定 + 局限性</label>
+<label><input type="checkbox"> K-means 与 EM/GMM 关系</label>
+<label><input type="checkbox"> EM 算法 E步/M步 + Jensen 不等式</label>
+<label><input type="checkbox"> GMM 求解过程</label>
+<label><input type="checkbox"> PCA 步骤 + 为什么最大化方差</label>
+<label><input type="checkbox"> PCA 特征值分解推导</label>
+</div>
+
+<div class="checklist" style="margin-top:14px" id="cl4">
+<h3 style="margin:0 0 10px;color:var(--accent)">优化与正则化（极高频追问）</h3>
+<label><input type="checkbox"> L1 vs L2 区别（6个维度）</label>
+<label><input type="checkbox"> 为什么 L1 稀疏（3个角度）</label>
+<label><input type="checkbox"> L1 不可导怎么办</label>
+<label><input type="checkbox"> 正则化的贝叶斯解释（MAP + 先验）</label>
+<label><input type="checkbox"> MLE vs MAP 区别</label>
+<label><input type="checkbox"> 梯度下降三种变体</label>
+<label><input type="checkbox"> SGD/Momentum/Adam 区别</label>
+<label><input type="checkbox"> 凸优化概念 + 哪些是凸的</label>
+</div>
+
+<div class="checklist" style="margin-top:14px" id="cl5">
+<h3 style="margin:0 0 10px;color:var(--accent)">模型评价（必考）</h3>
+<label><input type="checkbox"> 混淆矩阵 + P/R/F1 公式</label>
+<label><input type="checkbox"> ROC/AUC 原理与计算</label>
+<label><input type="checkbox"> 类别不平衡解决方法</label>
+<label><input type="checkbox"> 为什么分类用交叉熵不用 MSE</label>
+<label><input type="checkbox"> MSE/MAE/RMSE 区别</label>
+</div>
+
+<div class="checklist" style="margin-top:14px" id="cl6">
+<h3 style="margin:0 0 10px;color:var(--accent)">一句话核心总结（能脱口而出）</h3>
+<label><input type="checkbox"> 线性回归 = 最小化平方误差 = 高斯噪声 MLE</label>
+<label><input type="checkbox"> 逻辑回归 = 线性回归 + Sigmoid = 伯努利 MLE</label>
+<label><input type="checkbox"> 决策树 = 递归选最大信息增益特征分裂</label>
+<label><input type="checkbox"> 随机森林 = Bagging + 随机特征 + 深树</label>
+<label><input type="checkbox"> GBDT = 串行拟合负梯度的浅回归树</label>
+<label><input type="checkbox"> XGBoost = GBDT + 二阶泰勒 + 正则化 + 并行</label>
+<label><input type="checkbox"> SVM = 最大化间隔 + 核技巧 + 支持向量</label>
+<label><input type="checkbox"> KNN = 距离投票 + 惰性学习</label>
+<label><input type="checkbox"> 朴素贝叶斯 = 贝叶斯 + 条件独立</label>
+<label><input type="checkbox"> K-means = 最小化簇内方差 = 硬分配 GMM</label>
+<label><input type="checkbox"> EM = 猜隐变量(E) + 优化参数(M)</label>
+<label><input type="checkbox"> PCA = 协方差矩阵特征值分解 = 最大方差投影</label>
+<label><input type="checkbox"> L1 = 拉普拉斯先验 = 稀疏; L2 = 高斯先验 = 岭</label>
+<label><input type="checkbox"> Bagging 降方差, Boosting 降偏差</label>
+</div>
+</section>
+
+</div><!-- content -->
+</div><!-- layout -->
+
+<script>
+const navLinks = document.querySelectorAll('nav.sidebar a');
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.pageYOffset >= sec.offsetTop - 80) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
